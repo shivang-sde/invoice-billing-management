@@ -249,7 +249,7 @@ function Admins() {
     const nextStatus = currentStatus === "inactive" ? "active" : "inactive";
     toast(
       (t) => (
-        <div className="flex min-w-[280px] flex-col gap-3">
+        <div className="flex min-w-0 max-w-full flex-col gap-3">
           <div>
             <p className="font-semibold text-slate-800 dark:text-slate-100">
               {nextStatus === "active"
@@ -304,15 +304,15 @@ function Admins() {
     );
   };
   return (
-    <div className="w-full max-w-full min-w-0 space-y-5 overflow-x-hidden">
+    <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-hidden sm:space-y-5">
       <div className="px-1">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-              <Crown size={17} />
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+              <Crown size={17} className="shrink-0" />
               Workspace / Admins
             </div>
-            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
               Manage Company Admins
             </h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -322,14 +322,14 @@ function Admins() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="flex w-fit items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-0 active:ring-0"
+            className="flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-0 active:ring-0 sm:w-fit"
           >
             <UserPlus size={17} />
             Add Admin
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         <StatsCard
           title="Total Admins"
           value={stats.total}
@@ -356,9 +356,9 @@ function Admins() {
         />
       </div>
       <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-        <div className="border-b border-slate-200 dark:border-slate-800 p-4">
+        <div className="border-b border-slate-200 dark:border-slate-800 p-3 sm:p-4">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                 All Admins
               </h2>
@@ -366,8 +366,8 @@ function Admins() {
                 Current admin records and company assignments.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <div className="relative w-full sm:w-80">
+            <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap xl:w-auto xl:flex-nowrap">
+              <div className="relative min-w-0 w-full sm:flex-1 xl:w-80 xl:flex-none">
                 <Search
                   size={16}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
@@ -383,7 +383,7 @@ function Admins() {
                   className="admin-input !pl-10"
                 />
               </div>
-              <div className="w-full sm:w-44">
+              <div className="w-full sm:w-44 sm:shrink-0">
                 <CustomDropdown
                   value={statusFilter}
                   onChange={(value) => {
@@ -493,12 +493,14 @@ function StatsCard({ title, value, icon, color }) {
   };
   return (
     <div
-      className={`flex min-w-0 items-center gap-3 rounded-2xl border bg-gradient-to-br to-white p-4 shadow-sm dark:to-slate-900 ${tones[color] || "border-slate-200 from-slate-50 dark:border-slate-800"}`}
+      className={`flex min-w-0 items-center gap-3 rounded-2xl border bg-gradient-to-br to-white p-3 shadow-sm dark:to-slate-900 sm:p-4 ${tones[color] || "border-slate-200 from-slate-50 dark:border-slate-800"}`}
     >
-      <span className={`shrink-0 rounded-xl p-3 ${color}`}>{icon}</span>
+      <span className={`shrink-0 rounded-xl p-2.5 sm:p-3 ${color}`}>
+        {icon}
+      </span>
       <div className="min-w-0">
         <p className="text-sm text-slate-500 dark:text-slate-400">{title}</p>
-        <h2 className="mt-1 text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+        <h2 className="mt-1 text-xl font-semibold tabular-nums text-slate-900 dark:text-white sm:text-2xl">
           {value}
         </h2>
       </div>
@@ -508,17 +510,100 @@ function StatsCard({ title, value, icon, color }) {
 
 function AdminsTable({ admins, onView, onEdit, onToggleStatus }) {
   return (
-    <div className="w-[1200px] min-w-0">
-      <table className="w-[1150px]  table-fixed text-left text-sm [&_td]:align-middle">
+    <div
+      className="admin-table-container min-w-0"
+      style={{ containerType: "inline-size" }}
+    >
+      {/* Container query: table/card switch follows the available width (sidebar included) */}
+      <style>{`
+        .admin-table-desktop { display: none; }
+        .admin-cards-mobile { display: grid; }
+        @container (min-width: 860px) {
+          .admin-table-desktop { display: table; }
+          .admin-cards-mobile { display: none; }
+        }
+      `}</style>
+
+      {/* Mobile / tablet: cards */}
+      <div className="admin-cards-mobile grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-4">
+        {admins.map((admin) => {
+          const isInactive = admin.status === "inactive";
+          return (
+            <div
+              key={admin.id}
+              className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"
+            >
+              <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="break-words font-semibold text-slate-900 dark:text-white">
+                    {admin.name || "-"}
+                  </p>
+                  <p className="mt-1 break-all text-sm text-slate-600 dark:text-slate-300">
+                    {admin.email || "-"}
+                  </p>
+                </div>
+                <StatusBadge status={admin.status} />
+              </div>
+              <div className="mt-3 min-w-0 border-t border-slate-100 pt-3 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Company Name
+                </p>
+                <p className="mt-1 break-words text-sm font-medium text-slate-700 dark:text-slate-200">
+                  {admin.company_name || admin.name_company || "-"}
+                </p>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <IconButton
+                  label="View admin"
+                  icon={<Eye size={16} />}
+                  className="bg-blue-50 text-blue-700 hover:bg-blue-100"
+                  onClick={() => onView(admin)}
+                />
+                <IconButton
+                  label="Edit admin"
+                  icon={<Pencil size={16} />}
+                  className="bg-amber-50 text-amber-700 hover:bg-amber-100"
+                  onClick={() => onEdit(admin)}
+                />
+                <button
+                  type="button"
+                  onClick={() => onToggleStatus(admin)}
+                  className={`inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-sm font-medium ${
+                    isInactive
+                      ? "bg-green-50 text-green-700 hover:bg-green-100"
+                      : "bg-red-50 text-red-700 hover:bg-red-100"
+                  }`}
+                >
+                  {isInactive ? "Active" : "Inactive"}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+        {admins.length === 0 && (
+          <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400 sm:col-span-2">
+            No admins found. Try changing search or status filter.
+          </div>
+        )}
+      </div>
+
+      {/* Desktop: table */}
+      <table className="admin-table-desktop w-full table-fixed text-left text-sm [&_td]:align-middle">
         <colgroup>
-          {[22, 24, 20, 10, 24].map((width, index) => (
+          {[20, 23, 23, 12, 22].map((width, index) => (
             <col key={index} style={{ width: `${width}%` }} />
           ))}
         </colgroup>
 
         <thead className="bg-blue-50 dark:bg-blue-950/40">
           <tr>
-            {["Admin Name", "Admin Email", "Company Name", "Status", "Actions"].map((head) => (
+            {[
+              "Admin Name",
+              "Admin Email",
+              "Company Name",
+              "Status",
+              "Actions",
+            ].map((head) => (
               <th
                 key={head}
                 className="px-3 py-4 text-left text-sm font-semibold text-blue-800 dark:text-blue-200 first:pl-5 last:pr-5"
@@ -623,19 +708,19 @@ function AdminsTable({ admins, onView, onEdit, onToggleStatus }) {
 function AdminFormModal({ title, children, onClose }) {
   const isEdit = title?.toLowerCase().includes("update");
   return createPortal(
-    <div className="fixed inset-0 z-[50000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
-          <div className="flex items-start gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+    <div className="fixed inset-0 z-[50000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 min-w-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:h-12 sm:w-12">
               {isEdit ? (
-                <Pencil size={24} strokeWidth={2.2} />
+                <Pencil size={22} strokeWidth={2.2} />
               ) : (
-                <UserPlus size={24} strokeWidth={2.2} />
+                <UserPlus size={22} strokeWidth={2.2} />
               )}
             </div>
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 {title}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -646,12 +731,15 @@ function AdminFormModal({ title, children, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl p-2 text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-700 dark:text-slate-200"
+            aria-label="Close dialog"
+            className="shrink-0 rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="overflow-auto p-4">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
+          {children}
+        </div>
       </div>
     </div>,
     document.body,
@@ -721,14 +809,14 @@ function AdminForm({
         <button
           type="button"
           onClick={onCancel}
-          className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white sm:w-auto"
         >
           <X size={16} />
           Cancel
         </button>
         <button
           type="submit"
-          className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-0 active:ring-0"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-0 active:ring-0 sm:w-auto"
         >
           {editId ? <Save size={17} /> : <UserPlus size={17} />}
           {editId ? "Save Changes" : "Create Admin"}
@@ -746,16 +834,16 @@ function CompanyQuickModal({
   onSave,
 }) {
   return createPortal(
-    <div className="fixed inset-0 z-[60000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-start gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
-              <Building2 size={24} />
+    <div className="fixed inset-0 z-[60000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-6xl min-w-0 flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 min-w-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 sm:h-12 sm:w-12">
+              <Building2 size={22} />
             </div>
 
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 Add New Company
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -774,8 +862,8 @@ function CompanyQuickModal({
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-5">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <InputWrapper
               label={
                 <>
@@ -919,7 +1007,7 @@ function CompanyQuickModal({
               />
             </InputWrapper>
 
-            <div className="md:col-span-2 xl:col-span-4">
+            <div className="sm:col-span-2 lg:col-span-4">
               <InputWrapper label="Address" icon={<MapPin size={16} />}>
                 <textarea
                   name="address"
@@ -933,11 +1021,11 @@ function CompanyQuickModal({
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:justify-end">
+        <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:justify-end sm:p-5">
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:w-auto"
           >
             <X size={16} />
             Cancel
@@ -947,7 +1035,7 @@ function CompanyQuickModal({
             type="button"
             onClick={onSave}
             disabled={loading}
-            className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 sm:w-auto"
           >
             <Plus size={17} />
             {loading ? "Saving..." : "Save Company"}
@@ -961,15 +1049,15 @@ function CompanyQuickModal({
 
 function AdminViewModal({ admin, onClose }) {
   return createPortal(
-    <div className="fixed inset-0 z-[60000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <ShieldCheck size={28} />
+    <div className="fixed inset-0 z-[60000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-3xl min-w-0 flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[90dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:h-12 sm:w-12">
+              <ShieldCheck size={24} />
             </div>
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 {admin.name || "-"}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -978,13 +1066,15 @@ function AdminViewModal({ admin, onClose }) {
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-500 dark:text-slate-400 hover:bg-white dark:bg-slate-900"
+            aria-label="Close dialog"
+            className="shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="max-h-[70vh] overflow-auto p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <ViewField label="Admin Name" value={admin.name} />
             <ViewField
@@ -1010,11 +1100,11 @@ function AdminViewModal({ admin, onClose }) {
 }
 function ViewField({ label, value }) {
   return (
-    <div>
+    <div className="min-w-0">
       <p className="mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
         {label}
       </p>
-      <div className="min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 break-words text-sm font-normal text-slate-700 dark:text-slate-200">
+      <div className="min-h-[42px] break-words rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-normal text-slate-700 [overflow-wrap:anywhere] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
         {value || "-"}
       </div>
     </div>
@@ -1351,7 +1441,7 @@ function StatusBadge({ status }) {
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium capitalize shadow-sm ${
+      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-xs font-medium capitalize shadow-sm sm:px-3 sm:text-sm ${
         styles[value] || styles.active
       }`}
     >
@@ -1368,11 +1458,11 @@ function Pagination({
   setCurrentPage,
 }) {
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+    <div className="flex min-w-0 flex-col gap-3 border-t border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4 md:flex-row md:items-center md:justify-between">
+      <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-left">
         Total Admins: {total}
       </p>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center justify-center gap-2 md:justify-end">
         <select
           value={limit}
           onChange={(e) => {
@@ -1394,7 +1484,7 @@ function Pagination({
         >
           Prev
         </button>
-        <span className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        <span className="whitespace-nowrap rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
           Page {currentPage} of {totalPages || 1}
         </span>
         <button

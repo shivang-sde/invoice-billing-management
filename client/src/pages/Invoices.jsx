@@ -1238,9 +1238,9 @@ function Invoices({ modalMode = false, onClose, onCreated }) {
       <div className="px-1">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-2 text-sm font-semibold text-blue-700 dark:text-blue-300">
-              <FileText size={17} />
-              Workspace / Invoices
+            <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+              <FileText size={16} className="shrink-0" />
+              <span>Workspace / Invoices</span>
             </div>
 
             <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
@@ -1253,7 +1253,6 @@ function Invoices({ modalMode = false, onClose, onCreated }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-
             {canCreate && (
               <button
                 type="button"

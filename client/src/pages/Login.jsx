@@ -204,8 +204,8 @@ function Login() {
     }
   };
   return (
-    <div className="min-h-screen overflow-x-hidden bg-slate-50 p-3 sm:p-4 lg:h-dvh lg:overflow-hidden">
-      <div className="mx-auto grid min-h-[calc(100vh-24px)] w-full max-w-6xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl sm:min-h-[calc(100vh-32px)] lg:h-[calc(100vh-32px)] lg:min-h-0 lg:grid-cols-[1.05fr_.95fr]">
+    <div className="h-dvh overflow-hidden bg-slate-50 p-2 sm:p-4">
+      <div className="mx-auto grid h-full w-full max-w-6xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl lg:grid-cols-[1.05fr_.95fr]">
         <div className="relative hidden overflow-hidden bg-slate-950 p-10 text-white lg:block">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-600/25 blur-3xl" />
           <div className="absolute -bottom-28 left-10 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
@@ -255,30 +255,44 @@ function Login() {
             </div>
           </div>
         </div>
-        <div className="flex min-h-full items-center overflow-y-hidden p-6 sm:p-10 lg:min-h-0 lg:p-12">
+        <div className="flex min-h-0 items-center justify-center overflow-hidden p-5 sm:p-10 lg:p-12">
           <div className="mx-auto w-full max-w-md">
-            <div className="mb-8">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+            {/* Mobile/tablet platform name (left panel hidden on these screens) */}
+            <div className="mb-5 flex items-center gap-3 sm:mb-8 lg:hidden">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30">
+                <FileText size={22} />
+              </div>
+              <div className="min-w-0">
+                <h1 className="truncate text-lg font-semibold leading-tight text-slate-900">
+                  Smart Billing & Invoice
+                </h1>
+                <p className="text-xs text-slate-500">
+                  SaaS Billing Management
+                </p>
+              </div>
+            </div>
+            <div className="mb-5 sm:mb-8">
+              <div className="mb-3 hidden items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 sm:inline-flex">
                 <CheckCircle2 size={14} />
                 Welcome back
               </div>
-              <h2 className="text-3xl font-semibold tracking-tight text-slate-900">
+              <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
                 Login to Dashboard
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-1.5 text-sm leading-5 text-slate-500 sm:mt-2 sm:leading-6">
                 Enter your credentials to continue managing your billing
                 workspace.
               </p>
             </div>
             <form
               onSubmit={handleLogin}
-              className="relative space-y-5"
+              className="relative space-y-4 sm:space-y-5"
               noValidate
             >
               <div className="relative">
                 <label
                   htmlFor="login-email"
-                  className="mb-2 block text-sm font-medium text-slate-700"
+                  className="mb-1.5 block text-sm font-medium text-slate-700 sm:mb-2"
                 >
                   Email Address
                 </label>
@@ -295,7 +309,7 @@ function Login() {
                     placeholder="Enter your email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full rounded-xl border bg-white py-3.5 pl-12 pr-4 text-sm font-normal outline-none transition focus:ring-2 ${
+                    className={`w-full rounded-xl border bg-white py-3 pl-12 pr-4 text-sm font-normal outline-none transition focus:ring-2 sm:py-3.5 ${
                       errors.email
                         ? "border-red-400 focus:border-red-500 focus:ring-red-100"
                         : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
@@ -317,7 +331,7 @@ function Login() {
               <div className="relative">
                 <label
                   htmlFor="login-password"
-                  className="mb-2 block text-sm font-medium text-slate-700"
+                  className="mb-1.5 block text-sm font-medium text-slate-700 sm:mb-2"
                 >
                   Password
                 </label>
@@ -376,12 +390,12 @@ function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400 sm:py-3.5"
               >
                 {loading ? "Logging In..." : "Login to Dashboard"}
                 {!loading && <ArrowRight size={19} />}
               </button>
-              <div className="relative py-2">
+              <div className="relative py-1 sm:py-2">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-slate-200" />
                 </div>
@@ -400,7 +414,7 @@ function Login() {
                 Create Company Account
               </button>
             </form>
-            <p className="mt-6 text-center text-xs font-medium text-slate-400">
+            <p className="mt-4 text-center text-xs font-medium text-slate-400 sm:mt-6">
               By continuing, you agree to use Smart Invoice securely for your
               billing operations.
             </p>

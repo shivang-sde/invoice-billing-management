@@ -414,43 +414,44 @@ function BillingTemplate() {
   }
   return (
     <div className="w-full min-w-0 space-y-6 text-sm text-slate-700 dark:text-slate-200">
-      <div className="px-1">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-start gap-4">
-            <div>
-              <p className="mb-1 text-sm font-medium text-slate-500 dark:text-slate-400">
-                Workspace / Billing Template
-              </p>
-              <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
-                Billing Template
-              </h1>
-              <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-                Company profile, settings and main branch are synced in live
-                preview.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={resetTemplate}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
-            >
-              <RotateCcw size={15} />
-              Reset
-            </button>
-            <button
-              type="button"
-              onClick={saveTemplate}
-              disabled={saving}
-              className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <Save size={15} />
-              {saving ? "Saving..." : "Save Template"}
-            </button>
-          </div>
+      <header className="flex flex-col justify-between gap-4 py-1 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <p className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <FileText size={16} className="shrink-0" />
+            <span>Workspace / Billing Template</span>
+          </p>
+
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            Billing Template
+          </h1>
+
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            Company profile, settings and main branch are synced in live
+            preview.
+          </p>
         </div>
-      </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={resetTemplate}
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
+          >
+            <RotateCcw size={15} />
+            Reset
+          </button>
+
+          <button
+            type="button"
+            onClick={saveTemplate}
+            disabled={saving}
+            className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <Save size={15} />
+            {saving ? "Saving..." : "Save Template"}
+          </button>
+        </div>
+      </header>
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[380px_minmax(0,1fr)]">
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-4">
@@ -515,6 +516,7 @@ function BillingTemplate() {
 
           <div className="max-h-[1000px] min-w-0 overflow-auto rounded-2xl border border-slate-200 bg-slate-100 p-3 sm:p-5 shadow-inner dark:border-slate-800 dark:bg-slate-950">
             <DocumentRenderer
+              className="dark:bg-transparent"
               type={previewType}
               template={settings}
               company={previewCompany}
@@ -525,7 +527,6 @@ function BillingTemplate() {
               items={previewItems}
             />
           </div>
-
         </section>
       </div>
       {showPreviewModal &&
@@ -557,6 +558,7 @@ function BillingTemplate() {
               </div>
               <div className="min-h-0 flex-1 overflow-auto overscroll-contain p-3 sm:p-6 dark:bg-slate-950">
                 <DocumentRenderer
+                  className="dark:bg-transparent"
                   type={previewType}
                   template={settings}
                   company={previewCompany}
@@ -598,7 +600,7 @@ function ToggleCard({ option, checked, onToggle }) {
       onClick={onToggle}
       className={`flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left outline-none ring-0 transition focus:outline-none focus:ring-2 focus:ring-blue-200 ${
         checked
-          ? "border-blue-200 bg-gradient-to-br from-blue-50 to-white dark:border-blue-900/50 dark:bg-blue-950/30"
+          ? "border-blue-200 bg-gradient-to-br from-blue-50 to-white dark:border-blue-900/50 dark:from-blue-950/40 dark:to-slate-900"
           : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600 dark:hover:bg-slate-800"
       }`}
       aria-pressed={checked}

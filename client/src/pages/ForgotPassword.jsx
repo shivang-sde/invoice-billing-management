@@ -60,9 +60,9 @@ function ForgotPassword() {
   };
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 py-6">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40">
-        <div className="bg-slate-950 px-8 py-7 text-white">
+    <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 py-6 dark:bg-slate-950">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
+        <div className="bg-slate-950 px-8 py-7 text-white dark:border-b dark:border-slate-800">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600">
             <Mail size={24} />
           </div>
@@ -81,15 +81,18 @@ function ForgotPassword() {
           {sent ? (
             <div
               role="status"
-              className="rounded-xl border border-emerald-200 bg-emerald-50 p-5"
+              className="rounded-xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/30"
             >
-              <CheckCircle2 className="mb-3 text-emerald-600" size={30} />
+              <CheckCircle2
+                className="mb-3 text-emerald-600 dark:text-emerald-400"
+                size={30}
+              />
 
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                 Reset link request submitted
               </h2>
 
-              <p className="mt-2 text-sm leading-6 text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 If this email is registered, you will receive a reset password
                 link shortly.
               </p>
@@ -101,7 +104,7 @@ function ForgotPassword() {
                   setEmail("");
                   setError("");
                 }}
-                className="mt-5 w-full rounded-xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2"
+                className="mt-5 w-full rounded-xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:bg-slate-700 dark:hover:bg-slate-600 dark:focus-visible:ring-offset-slate-900"
               >
                 Try another email
               </button>
@@ -111,7 +114,7 @@ function ForgotPassword() {
               <div>
                 <label
                   htmlFor="forgot-email"
-                  className="mb-2 block text-sm font-medium text-slate-700"
+                  className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   Registered Email
                 </label>
@@ -119,7 +122,7 @@ function ForgotPassword() {
                 <div className="relative">
                   <Mail
                     size={18}
-                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
                   />
 
                   <input
@@ -135,10 +138,10 @@ function ForgotPassword() {
                     placeholder="admin@company.com"
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? "email-error" : undefined}
-                    className={`w-full rounded-xl border bg-white py-3 pl-12 pr-4 text-sm font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:ring-2 ${
+                    className={`w-full rounded-xl border bg-white py-3 pl-12 pr-4 text-sm font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:ring-2 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 ${
                       error
-                        ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-                        : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+                        ? "border-red-400 focus:border-red-500 focus:ring-red-100 dark:border-red-500/70 dark:focus:ring-red-950/50"
+                        : "border-slate-200 focus:border-blue-500 focus:ring-blue-100 dark:border-slate-700 dark:focus:border-blue-500 dark:focus:ring-blue-950/50"
                     }`}
                   />
                 </div>
@@ -147,7 +150,7 @@ function ForgotPassword() {
                   <p
                     id="email-error"
                     role="alert"
-                    className="mt-1.5 text-sm font-medium text-red-600"
+                    className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400"
                   >
                     {error}
                   </p>
@@ -157,7 +160,7 @@ function ForgotPassword() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-900"
               >
                 {loading ? (
                   <>
@@ -173,7 +176,7 @@ function ForgotPassword() {
 
           <Link
             to="/"
-            className="mt-6 flex items-center justify-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-700"
+            className="mt-6 flex items-center justify-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-700 dark:text-slate-400 dark:hover:text-blue-300"
           >
             <ArrowLeft size={16} />
             Back to Login

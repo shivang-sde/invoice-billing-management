@@ -281,23 +281,23 @@ function Profile() {
     }
   };
   return (
-    <div className="flex w-full min-w-0 max-w-full flex-col gap-6 text-sm text-slate-700 dark:text-slate-200">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-4 overflow-x-hidden text-sm text-slate-700 dark:text-slate-200 sm:gap-6">
       {/* Header */}
       <div className="shrink-0 px-1">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-              <UserRoundPen size={16} />
+            <div className="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
+              <UserRoundPen size={16} className="shrink-0" />
               Workspace / Profile
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
               Profile
             </h1>
             <p className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400">
               Manage your personal account information, photo and password.
             </p>
           </div>
-          <div className="flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <div className="flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
             <ShieldCheck
               size={16}
               className="text-blue-600 dark:text-blue-300"
@@ -307,25 +307,25 @@ function Profile() {
         </div>
       </div>
       {/* Content */}
-      <div className="grid min-w-0 items-stretch gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="grid min-w-0 items-stretch gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {/* Left card */}
-        <div className="grid min-h-0 gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-0">
-          <div className="flex min-h-0 flex-col border-slate-200 dark:border-slate-800 md:border-r md:pr-5">
+        <div className="grid min-h-0 min-w-0 gap-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-0">
+          <div className="flex min-h-0 min-w-0 flex-col border-b border-slate-200 pb-5 dark:border-slate-800 md:border-b-0 md:border-r md:pb-0 md:pr-5">
             <SectionTitle
               icon={<Camera size={18} />}
               title="Profile Photo"
               description="Upload JPG, PNG or WEBP image up to 2MB."
             />
-            <div className="flex flex-1 flex-col items-center justify-center py-4">
+            <div className="flex flex-1 flex-col items-center justify-center py-2 sm:py-4">
               <div className="relative">
                 {visibleImage ? (
                   <img
                     src={visibleImage}
                     alt={user?.name || "User"}
-                    className="h-28 w-28 rounded-2xl border-4 border-white object-cover shadow-sm ring-1 ring-slate-200 dark:border-slate-800 dark:ring-slate-700"
+                    className="h-24 w-24 rounded-2xl border-4 border-white object-cover shadow-sm ring-1 ring-slate-200 dark:border-slate-800 dark:ring-slate-700 sm:h-28 sm:w-28"
                   />
                 ) : (
-                  <div className="flex h-28 w-28 items-center justify-center rounded-2xl bg-blue-600 text-3xl font-semibold text-white shadow-lg ring-1 ring-slate-200 dark:ring-slate-700">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-blue-600 text-3xl font-semibold text-white shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 sm:h-28 sm:w-28">
                     {initials}
                   </div>
                 )}
@@ -338,12 +338,12 @@ function Profile() {
                   Preview
                 </span>
               )}
-              <div className="mt-5 w-full max-w-sm space-y-3">
-                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm transition hover:border-blue-400 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-500 dark:hover:bg-blue-950/30">
-                  <span className="font-semibold text-slate-800 dark:text-slate-100">
+              <div className="mt-4 w-full min-w-0 max-w-sm space-y-3 sm:mt-5">
+                <label className="flex min-w-0 cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm transition hover:border-blue-400 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-500 dark:hover:bg-blue-950/30">
+                  <span className="shrink-0 font-semibold text-slate-800 dark:text-slate-100">
                     Choose File
                   </span>
-                  <span className="max-w-40 truncate text-sm font-medium text-slate-600 dark:text-slate-400">
+                  <span className="min-w-0 truncate text-sm font-medium text-slate-600 dark:text-slate-400">
                     {selectedFileName || "No file selected"}
                   </span>
                   <input
@@ -365,7 +365,7 @@ function Profile() {
               </div>
             </div>
           </div>
-          <div className="flex min-h-0 flex-col md:pl-5">
+          <div className="flex min-h-0 min-w-0 flex-col md:pl-5">
             <SectionTitle
               icon={<UserRoundPen size={18} />}
               title="Profile Information"
@@ -400,7 +400,7 @@ function Profile() {
           </div>
         </div>
         {/* Right card */}
-        <div className="flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex min-h-0 min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
           <SectionTitle
             icon={<KeyRound size={20} />}
             title="Change Password"
@@ -413,6 +413,7 @@ function Profile() {
             <div className="space-y-3">
               <PasswordField
                 label="Current Password"
+                placeholder="Enter current password"
                 name="currentPassword"
                 value={passwordData.currentPassword}
                 visible={showPasswords.currentPassword}
@@ -426,6 +427,7 @@ function Profile() {
               />
               <PasswordField
                 label="New Password"
+                placeholder="Enter new password"
                 name="newPassword"
                 value={passwordData.newPassword}
                 visible={showPasswords.newPassword}
@@ -439,6 +441,7 @@ function Profile() {
               />
               <PasswordField
                 label="Confirm Password"
+                placeholder="Confirm new password"
                 name="confirmPassword"
                 value={passwordData.confirmPassword}
                 visible={showPasswords.confirmPassword}
@@ -466,7 +469,7 @@ function Profile() {
       {isSuperAdmin && (
         <form
           onSubmit={handleSmtpSave}
-          className="shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+          className="min-w-0 shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5"
         >
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <SectionTitle
@@ -476,7 +479,7 @@ function Profile() {
               className="mb-0"
             />
             <span
-              className={`w-fit shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${
+              className={`w-fit shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold ${
                 smtpConfigured
                   ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
                   : "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
@@ -491,7 +494,7 @@ function Profile() {
             </div>
           ) : (
             <>
-              <div className="grid min-w-0 gap-4 lg:grid-cols-3">
+              <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {/* Server */}
                 <SmtpGroup
                   title="Server"
@@ -518,7 +521,7 @@ function Profile() {
                       name="smtp_secure"
                       checked={smtpForm.smtp_secure}
                       onChange={handleSmtpChange}
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                     />
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
                       Secure connection (SSL/TLS)
@@ -537,7 +540,7 @@ function Profile() {
                     onChange={handleSmtpChange}
                     placeholder="email@example.com"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">
                       SMTP Password
                     </label>
@@ -547,11 +550,7 @@ function Profile() {
                         name="smtp_pass"
                         value={smtpForm.smtp_pass}
                         onChange={handleSmtpChange}
-                        placeholder={
-                          smtpConfigured
-                            ? "Blank means keep current password"
-                            : "Enter SMTP password"
-                        }
+                        placeholder={smtpConfigured ? "••••••••" : ""}
                         autoComplete="new-password"
                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-blue-950/50"
                       />
@@ -574,6 +573,7 @@ function Profile() {
                 <SmtpGroup
                   title="Sender"
                   description="What recipients will see."
+                  className="md:col-span-2 xl:col-span-1"
                 >
                   <SmtpField
                     label="From Email"
@@ -602,7 +602,7 @@ function Profile() {
               </div>
               {/* Footer: test + save */}
               <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-4 dark:border-slate-800 lg:flex-row lg:items-end lg:justify-between">
-                <div className="w-full lg:max-w-md">
+                <div className="w-full min-w-0 lg:max-w-md">
                   <SmtpField
                     label="Test Email Address"
                     type="email"
@@ -616,7 +616,7 @@ function Profile() {
                     type="button"
                     onClick={handleSmtpTest}
                     disabled={smtpTesting || !smtpConfigured}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:w-auto"
                     title={
                       smtpConfigured ? "" : "Save SMTP settings before testing"
                     }
@@ -627,7 +627,7 @@ function Profile() {
                   <button
                     type="submit"
                     disabled={smtpSaving}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   >
                     <Save size={16} />
                     {smtpSaving ? "Saving..." : "Save SMTP Settings"}
@@ -805,7 +805,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
   return (
     <form
       onSubmit={handleSave}
-      className="shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+      className="min-w-0 shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5"
     >
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <SectionTitle
@@ -816,7 +816,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
         />
 
         <span
-          className={`w-fit shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${
+          className={`w-fit shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold ${
             configured
               ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
               : "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
@@ -832,7 +832,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
         </div>
       ) : (
         <>
-          <div className="grid min-w-0 gap-4 lg:grid-cols-3">
+          <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-3">
             <SmtpGroup
               title="Server"
               description="Default SMTP server details."
@@ -860,7 +860,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
                   name="smtp_secure"
                   checked={formData.smtp_secure}
                   onChange={handleChange}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                 />
 
                 <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
@@ -881,7 +881,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
                 placeholder="email@example.com"
               />
 
-              <div>
+              <div className="min-w-0">
                 <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">
                   SMTP Password
                 </label>
@@ -892,11 +892,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
                     name="smtp_pass"
                     value={formData.smtp_pass}
                     onChange={handleChange}
-                    placeholder={
-                      configured
-                        ? "Blank means keep current password"
-                        : "Enter SMTP password"
-                    }
+                    placeholder={configured ? "••••••••" : ""}
                     autoComplete="new-password"
                     className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-blue-950/50"
                   />
@@ -916,6 +912,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
             <SmtpGroup
               title="Sender"
               description="Sender details visible to recipients."
+              className="md:col-span-2 xl:col-span-1"
             >
               <SmtpField
                 label="From Email"
@@ -946,7 +943,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
           </div>
 
           <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-4 dark:border-slate-800 lg:flex-row lg:items-end lg:justify-between">
-            <div className="w-full lg:max-w-md">
+            <div className="w-full min-w-0 lg:max-w-md">
               <SmtpField
                 label="Test Email Address"
                 type="email"
@@ -964,7 +961,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
                 title={
                   configured ? "" : "Save default email settings before testing"
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:w-auto"
               >
                 <Send size={16} />
                 {testing ? "Sending..." : "Send Test Email"}
@@ -973,7 +970,7 @@ function DefaultEmailSettings({ defaultTestEmail }) {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 <Save size={16} />
                 {saving ? "Saving..." : "Save Default Email"}
@@ -988,14 +985,14 @@ function DefaultEmailSettings({ defaultTestEmail }) {
 
 function SectionTitle({ icon, title, description, className = "mb-4" }) {
   return (
-    <div className={`flex shrink-0 items-start gap-3 ${className}`}>
+    <div className={`flex min-w-0 shrink-0 items-start gap-3 ${className}`}>
       {icon && (
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
           {icon}
         </div>
       )}
       <div className="min-w-0">
-        <h2 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
+        <h2 className="break-words text-base font-semibold tracking-tight text-slate-900 dark:text-white sm:text-lg">
           {title}
         </h2>
         <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
@@ -1007,22 +1004,26 @@ function SectionTitle({ icon, title, description, className = "mb-4" }) {
 }
 function ReadOnlyField({ label, value, icon }) {
   return (
-    <div>
+    <div className="min-w-0">
       <label className="mb-1 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
-        <span className="text-slate-500 dark:text-slate-400">{icon}</span>
+        <span className="shrink-0 text-slate-500 dark:text-slate-400">
+          {icon}
+        </span>
         {label}
       </label>
       <input
-        className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700 opacity-90 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        className="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700 opacity-90 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
         value={value || ""}
         readOnly
       />
     </div>
   );
 }
-function SmtpGroup({ title, description, children }) {
+function SmtpGroup({ title, description, children, className = "" }) {
   return (
-    <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/30">
+    <div
+      className={`flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/30 sm:p-4 ${className}`}
+    >
       <div>
         <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
           {title}
@@ -1044,7 +1045,7 @@ function SmtpField({
   placeholder = "",
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">
         {label}
       </label>
@@ -1059,11 +1060,19 @@ function SmtpField({
     </div>
   );
 }
-function PasswordField({ label, name, value, visible, onToggle, onChange }) {
+function PasswordField({
+  label,
+  name,
+  value,
+  visible,
+  onToggle,
+  onChange,
+  placeholder,
+}) {
   return (
-    <div>
+    <div className="min-w-0">
       <label className="mb-1 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
-        <span className="text-slate-500 dark:text-slate-400">
+        <span className="shrink-0 text-slate-500 dark:text-slate-400">
           <Lock size={16} />
         </span>
         {label}
@@ -1074,6 +1083,7 @@ function PasswordField({ label, name, value, visible, onToggle, onChange }) {
           name={name}
           value={value}
           onChange={onChange}
+          placeholder={placeholder}
           className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 pr-11 text-sm font-medium text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-500 dark:focus:ring-blue-950/50"
           autoComplete="new-password"
         />

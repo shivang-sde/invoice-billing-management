@@ -15,7 +15,6 @@ import {
   XCircle,
 } from "lucide-react";
 
-
 const DEFAULT_TEMPLATE = {
   show_logo: true,
   show_company_gst_pan: true,
@@ -30,7 +29,6 @@ const DEFAULT_TEMPLATE = {
   show_signature: true,
 };
 
-
 function safeJson(value) {
   if (!value) return {};
   if (typeof value === "string") {
@@ -43,7 +41,6 @@ function safeJson(value) {
   return value || {};
 }
 
-
 function safeTemplate(snapshot, fallback) {
   const parsedSnapshot = safeJson(snapshot);
   return {
@@ -52,7 +49,6 @@ function safeTemplate(snapshot, fallback) {
     ...(parsedSnapshot.template || parsedSnapshot),
   };
 }
-
 
 function ViewInvoice() {
   const { id } = useParams();
@@ -63,14 +59,12 @@ function ViewInvoice() {
     user?.role,
   );
 
-
   const [invoice, setInvoice] = useState(null);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [emailing, setEmailing] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [downloading, setDownloading] = useState(false);
-
 
   const fetchInvoice = async () => {
     try {
@@ -88,7 +82,6 @@ function ViewInvoice() {
   useEffect(() => {
     fetchInvoice();
   }, [id]);
-
 
   const [searchParams] = useSearchParams();
   const isPrint = searchParams.get("print") === "true";
@@ -135,7 +128,6 @@ function ViewInvoice() {
     }
   };
 
-
   const confirmAction = ({ title, description, confirmText, onConfirm }) => {
     toast(
       (t) => (
@@ -177,7 +169,6 @@ function ViewInvoice() {
     );
   };
 
-
   const handleCancel = async () => {
     if (!invoice) return;
     confirmAction({
@@ -198,7 +189,6 @@ function ViewInvoice() {
       },
     });
   };
-
 
   const handlePushToCrm = async () => {
     try {
@@ -266,7 +256,6 @@ function ViewInvoice() {
       currency: invoice?.currency || bank.currency || "INR",
     };
   }, [snapshot, invoice]);
-
 
   const rendererCustomer = useMemo(
     () => ({
@@ -512,7 +501,6 @@ function ViewInvoice() {
     </div>
   );
 }
-
 
 function StatusBadge({ status }) {
   const styles = {

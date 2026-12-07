@@ -287,7 +287,10 @@ function Branches() {
     <div className="branch-workspace w-full min-w-0 space-y-5 text-[15px] text-slate-700 dark:text-slate-200">
       <header className="flex flex-col justify-between gap-4 py-1 sm:flex-row sm:items-center">
         <div>
-          <p className="mb-2 text-sm text-slate-400">Business / Branches</p>
+          <p className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <GitBranch size={16} className="shrink-0" />
+            <span>Business / Branches</span>
+          </p>
           <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Branches
           </h1>
@@ -448,8 +451,8 @@ function BranchTable({
   canDeactivateBranch,
 }) {
   return (
-    <div className="w-[1200px] overflow-x-auto">
-      <table className="w-full min-w-[800px] table-auto text-left text-sm">
+    <div className="w-full min-w-0 max-w-full overflow-x-auto">
+      <table className="w-full min-w-[1200px] table-auto text-left text-sm">
         <colgroup>
           {[25, 17, 14, 12, 9, 23].map((width, index) => (
             <col key={index} style={{ width: `${width}%` }} />
@@ -614,7 +617,7 @@ function BranchForm({
             value={formData.email}
             onChange={handleChange}
             className={`input ${errors.email ? "input-error" : ""}`}
-            placeholder="branch\@company.com"
+            placeholder="branch@company.com"
           />
         </Field>
         <Field icon={<Phone size={16} />} label="Phone" error={errors.phone}>
@@ -913,41 +916,43 @@ function BranchRecordList({ branch, category }) {
       <div className="px-3 py-2 text-sm text-slate-500">
         {category} ({rows.length})
       </div>
-      <table
-        className="w-full text-left text-xs sm:text-sm"
-        aria-label={`Branch ${key}`}
-      >
-        <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <tr>
-            {columns.map(([label, field]) => (
-              <th
-                key={field}
-                scope="col"
-                className="whitespace-nowrap px-5 py-4 text-left font-medium"
-              >
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.slice(start, start + pageSize).map((row) => (
-            <tr
-              key={row.id}
-              className="border-t border-slate-100 align-top dark:border-slate-800"
-            >
-              {columns.map(([, field]) => (
-                <td
+      <div className="w-full overflow-x-auto">
+        <table
+          className="w-full min-w-[640px] text-left text-xs sm:text-sm"
+          aria-label={`Branch ${key}`}
+        >
+          <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
+            <tr>
+              {columns.map(([label, field]) => (
+                <th
                   key={field}
-                 className="whitespace-nowrap px-5 py-4 align-middle"
+                  scope="col"
+                  className="whitespace-nowrap px-5 py-4 text-left font-medium"
                 >
-                  {formatBranchRecord(field, row[field])}
-                </td>
+                  {label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.slice(start, start + pageSize).map((row) => (
+              <tr
+                key={row.id}
+                className="border-t border-slate-100 align-top dark:border-slate-800"
+              >
+                {columns.map(([, field]) => (
+                  <td
+                    key={field}
+                    className="whitespace-nowrap px-5 py-4 align-middle"
+                  >
+                    {formatBranchRecord(field, row[field])}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {lastPage > 1 && (
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 p-3 text-sm dark:border-slate-800">
           <button

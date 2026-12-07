@@ -277,15 +277,15 @@ function CompanyKyc() {
   const canManageKyc = Boolean(company);
   const canUnblock = currentKycStatus === "blocked";
   return (
-    <div className="w-full min-w-0 space-y-5 overflow-x-hidden text-slate-900 dark:text-slate-100">
+    <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-hidden text-slate-900 dark:text-slate-100 sm:space-y-5">
       <div className="px-1">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-              <ShieldCheck size={17} />
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+              <ShieldCheck size={17} className="shrink-0" />
               Workspace / Company KYC
             </div>
-            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
               Company KYC
             </h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -295,10 +295,10 @@ function CompanyKyc() {
           </div>
         </div>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-200 p-4 dark:border-slate-800">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200 p-3 dark:border-slate-800 sm:p-4">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                 KYC Requests
               </h2>
@@ -306,8 +306,8 @@ function CompanyKyc() {
                 Current company KYC records and verification status.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="relative">
+            <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:w-auto lg:flex-nowrap">
+              <div className="relative w-full min-w-0 sm:min-w-[200px] sm:flex-1 lg:w-64 lg:flex-none">
                 <Search
                   size={16}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
@@ -316,10 +316,10 @@ function CompanyKyc() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search company/admin"
-                  className="h-10 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:ring-blue-950/50 sm:w-64"
+                  className="h-10 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:ring-blue-950/50"
                 />
               </div>
-              <div className="w-full sm:w-48">
+              <div className="w-full sm:w-48 sm:shrink-0">
                 <CustomSelect
                   value={status}
                   onChange={setStatus}
@@ -332,7 +332,7 @@ function CompanyKyc() {
                 type="button"
                 onClick={fetchRequests}
                 disabled={loading}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {loading ? (
                   <Loader2 size={15} className="animate-spin" />
@@ -344,10 +344,53 @@ function CompanyKyc() {
             </div>
           </div>
         </div>
-        <div className="w-full min-w-0">
-          <table className="w-full table-fixed text-left text-sm [&_td]:align-middle">
+        <div
+          className="w-full min-w-0"
+          style={{ containerType: "inline-size" }}
+        >
+          {/* Container query: table/card switch follows the available width (sidebar included) */}
+          <style>{`
+            @container (max-width: 899px) {
+              .kyc-responsive-table, .kyc-responsive-table tbody,
+              .kyc-responsive-table tr, .kyc-responsive-table td {
+                display: block;
+                width: 100%;
+              }
+              .kyc-responsive-table colgroup, .kyc-responsive-table thead { display: none; }
+              .kyc-responsive-table tbody { padding: 12px; }
+              .kyc-responsive-table tr:not(.kyc-state-row) {
+                margin-bottom: 12px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                overflow: hidden;
+              }
+              .dark .kyc-responsive-table tr:not(.kyc-state-row) { border-color: #334155; }
+              .kyc-responsive-table td[data-label] {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 12px;
+                text-align: right;
+                overflow-wrap: anywhere;
+              }
+              .kyc-responsive-table td[data-label]::before {
+                content: attr(data-label);
+                flex: 0 0 75px;
+                text-align: left;
+                color: #64748b;
+                font-weight: 600;
+              }
+              .kyc-responsive-table td[data-label] > * { min-width: 0; }
+              .kyc-responsive-table td[data-label="Company"],
+              .kyc-responsive-table td[data-label="Admin"] { align-items: flex-start; }
+            }
+            @container (max-width: 400px) {
+              .kyc-responsive-table td[data-label]::before { flex-basis: 64px; }
+            }
+          `}</style>
+          <table className="kyc-responsive-table w-full table-fixed text-left text-sm [&_td]:align-middle">
             <colgroup>
-              {[28, 27, 18, 9, 8, 10].map((width, index) => (
+              {[29, 28, 17, 8, 8, 10].map((width, index) => (
                 <col key={index} style={{ width: `${width}%` }} />
               ))}
             </colgroup>
@@ -365,7 +408,7 @@ function CompanyKyc() {
             </thead>
             <tbody>
               {loading ? (
-                <tr>
+                <tr className="kyc-state-row">
                   <td colSpan="6" className="p-10 text-center">
                     <Loader2 className="mx-auto animate-spin text-blue-600" />
                   </td>
@@ -376,7 +419,7 @@ function CompanyKyc() {
                     key={item.company_id}
                     className="border-t border-slate-100 align-top transition hover:bg-blue-50/40 dark:border-slate-800 dark:hover:bg-slate-800"
                   >
-                    <td className="px-3 py-3">
+                    <td data-label="Company" className="px-3 py-3">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <div className="hidden shrink-0 rounded-xl xl:block bg-blue-50 p-2 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
                           <Building2 size={15} />
@@ -391,7 +434,7 @@ function CompanyKyc() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-3">
+                    <td data-label="Admin" className="px-3 py-3">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <div className="hidden shrink-0 rounded-xl xl:block bg-slate-100 p-2 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                           <User size={15} />
@@ -406,20 +449,20 @@ function CompanyKyc() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-3">
+                    <td data-label="Status" className="px-3 py-3">
                       <StatusBadge status={item.kyc_status} />
                     </td>
-                    <td className="px-3 py-3">
+                    <td data-label="Attempts" className="px-3 py-3">
                       <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                         {item.kyc_attempts || 0}
                       </span>
                     </td>
-                    <td className="px-3 py-3">
+                    <td data-label="Docs" className="px-3 py-3">
                       <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                         {item.document_count || 0}
                       </span>
                     </td>
-                    <td className="px-3 py-3 text-left">
+                    <td data-label="View" className="px-3 py-3 text-left">
                       <button
                         type="button"
                         onClick={() => fetchDetails(item.company_id)}
@@ -432,9 +475,9 @@ function CompanyKyc() {
                   </tr>
                 ))
               ) : (
-                <tr>
-                  <td colSpan="6" className="p-10 text-center">
-                    <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800">
+                <tr className="kyc-state-row">
+                  <td colSpan="6" className="p-6 text-center sm:p-10">
+                    <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800 sm:p-6">
                       <ShieldCheck
                         className="mx-auto text-slate-400 dark:text-slate-500"
                         size={34}
@@ -452,8 +495,8 @@ function CompanyKyc() {
             </tbody>
           </table>
         </div>
-        <div className="flex flex-col gap-3 border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+        <div className="flex flex-col gap-3 border-t border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4 md:flex-row md:items-center md:justify-between">
+          <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-left">
             Showing{" "}
             <span className="text-slate-900 dark:text-white">
               {filteredRequests.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1}
@@ -467,12 +510,12 @@ function CompanyKyc() {
               {filteredRequests.length}
             </span>
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               disabled={page === 1}
               onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:flex-none"
             >
               <ChevronLeft size={16} className="inline" /> Previous
             </button>
@@ -480,7 +523,7 @@ function CompanyKyc() {
               type="button"
               disabled={page === totalPages}
               onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:flex-none"
             >
               Next <ChevronRight size={16} className="inline" />
             </button>
@@ -529,14 +572,14 @@ function KycDetailModal({
   closeModal,
 }) {
   return createPortal(
-    <div className="fixed inset-0 z-[60000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between border-b border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <ShieldCheck size={26} />
+    <div className="fixed inset-0 z-[60000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-5xl min-w-0 flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 min-w-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:h-11 sm:w-11">
+              <ShieldCheck size={24} />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                 KYC Details
               </h2>
@@ -548,31 +591,34 @@ function KycDetailModal({
           <button
             type="button"
             onClick={closeModal}
+            aria-label="Close dialog"
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="overflow-y-auto overflow-x-hidden p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
           {detailLoading ? (
-            <div className="flex min-h-[420px] items-center justify-center">
+            <div className="flex min-h-[180px] items-center justify-center sm:min-h-[420px]">
               <Loader2 className="animate-spin text-blue-600" size={34} />
             </div>
           ) : company ? (
-            <div className="space-y-5">
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="space-y-4 sm:space-y-5">
+              <div className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+                  <div className="min-w-0">
+                    <h3 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                       {company.name || "-"}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 break-all text-sm text-slate-500 dark:text-slate-400">
                       {company.email || "-"}
                     </p>
                   </div>
-                  <StatusBadge status={company.kyc_status} />
+                  <div className="shrink-0">
+                    <StatusBadge status={company.kyc_status} />
+                  </div>
                 </div>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-4 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
                   <InfoBox
                     icon={<Building2 size={16} />}
                     label="Company Status"
@@ -595,13 +641,13 @@ function KycDetailModal({
                   />
                 </div>
                 {company.kyc_rejection_reason && (
-                  <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">
+                  <div className="mt-4 break-words rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">
                     Reason: {company.kyc_rejection_reason}
                   </div>
                 )}
               </div>
               <SectionCard title="KYC Profile Details">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
                   <InfoBox
                     icon={<FileText size={16} />}
                     label="PAN Number"
@@ -634,7 +680,7 @@ function KycDetailModal({
                     documents.map((doc) => (
                       <div
                         key={doc.id}
-                        className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
@@ -645,7 +691,7 @@ function KycDetailModal({
                             {formatDate(doc.created_at)}
                           </p>
                         </div>
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex shrink-0 flex-wrap items-center gap-2">
                           <StatusBadge status={doc.verification_status} />
                           {doc.document_path && (
                             <a
@@ -674,13 +720,13 @@ function KycDetailModal({
                 </div>
               </SectionCard>
               <SectionCard title="Actions">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                   {canManageKyc && (
                     <button
                       type="button"
                       onClick={openKycDetails}
                       disabled={Boolean(actionLoading)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                       <FileText size={16} />
                       Add / Update KYC Details
@@ -691,7 +737,7 @@ function KycDetailModal({
                       type="button"
                       onClick={unblockCompany}
                       disabled={Boolean(actionLoading)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-800 dark:hover:bg-slate-700"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-800 dark:hover:bg-slate-700 sm:w-auto"
                     >
                       {actionLoading === "unblock" ? (
                         <Loader2 size={16} className="animate-spin" />
@@ -714,10 +760,10 @@ function KycDetailModal({
                     logs.map((log, index) => (
                       <div
                         key={log.id}
-                        className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:border-blue-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-600"
+                        className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition-all duration-200 hover:border-blue-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-600 sm:p-4"
                       >
-                        <div className="flex items-start gap-4">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                        <div className="flex items-start gap-3 sm:gap-4">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 sm:h-11 sm:w-11">
                             <ShieldCheck size={18} />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -725,14 +771,14 @@ function KycDetailModal({
                               <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                                 {formatLabel(log.action)}
                               </h4>
-                              <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                              <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 sm:text-sm">
                                 #{index + 1}
                               </span>
                             </div>
-                            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                            <p className="mt-2 break-words text-sm leading-6 text-slate-600 dark:text-slate-300">
                               {log.remarks || "No remarks available"}
                             </p>
-                            <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+                            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:mt-4 sm:gap-3 sm:text-sm">
                               <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 dark:bg-slate-900">
                                 <User size={13} />
                                 {formatLabel(log.performed_role)}
@@ -747,7 +793,7 @@ function KycDetailModal({
                       </div>
                     ))
                   ) : (
-                    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center dark:border-slate-700 dark:bg-slate-800">
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-800 sm:px-6 sm:py-10">
                       <Clock
                         size={34}
                         className="mb-3 text-slate-400 dark:text-slate-500"
@@ -948,8 +994,8 @@ function CustomSelect({
 }
 function SectionCard({ title, children }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
-      <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800">
+    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 sm:p-4">
+      <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-200 pb-3 dark:border-slate-800 sm:mb-4">
         <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
           {title}
         </h3>
@@ -960,12 +1006,12 @@ function SectionCard({ title, children }) {
 }
 function InfoBox({ icon, label, value }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
+    <div className="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
       <div className="mb-1.5 flex items-center gap-2 text-sm font-normal text-slate-500 dark:text-slate-400">
         {icon}
         {label}
       </div>
-      <p className="break-words text-sm font-medium text-slate-800 dark:text-slate-100">
+      <p className="break-words text-sm font-medium text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">
         {value ?? "-"}
       </p>
     </div>
@@ -1000,7 +1046,7 @@ function StatusBadge({ status }) {
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-sm font-medium capitalize shadow-sm ${
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium capitalize shadow-sm sm:text-sm ${
         map[value] ||
         "border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       }`}
@@ -1041,11 +1087,11 @@ function KycDetailsModal({
   onSubmit,
 }) {
   return createPortal(
-    <div className="fixed inset-0 z-[70000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-4">
-      <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 p-5 dark:border-slate-800">
+    <div className="fixed inset-0 z-[70000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+      <div className="flex max-h-[94dvh] w-full max-w-3xl min-w-0 flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 min-w-0 items-start justify-between gap-3 border-b border-slate-200 p-4 dark:border-slate-800 sm:p-5">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:h-11 sm:w-11">
               <FileText size={21} />
             </div>
             <div className="min-w-0">
@@ -1068,11 +1114,11 @@ function KycDetailsModal({
             <X size={18} />
           </button>
         </div>
-        <div className="overflow-y-auto p-5">
-          <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
+          <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50 sm:p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <p className="font-semibold text-slate-900 dark:text-white">
+                <p className="break-words font-semibold text-slate-900 dark:text-white">
                   {company?.name || "-"}
                 </p>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -1083,7 +1129,9 @@ function KycDetailsModal({
                     : "Saving these details will complete SuperAdmin KYC verification."}
                 </p>
               </div>
-              <StatusBadge status={company?.kyc_status} />
+              <div className="shrink-0 self-start sm:self-center">
+                <StatusBadge status={company?.kyc_status} />
+              </div>
             </div>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -1160,12 +1208,12 @@ function KycDetailsModal({
             per document.
           </p>
         </div>
-        <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-end">
+        <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-end sm:p-5">
           <button
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:w-auto"
           >
             Cancel
           </button>
@@ -1173,7 +1221,7 @@ function KycDetailsModal({
             type="button"
             onClick={onSubmit}
             disabled={loading}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {loading ? (
               <>
@@ -1231,22 +1279,22 @@ function KycDocumentInput({
 }) {
   return (
     <label className="block min-w-0">
-      <div className="mb-2 flex items-center gap-2">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
           {label}
         </span>
         {required ? (
-          <span className="rounded-full bg-red-50 px-2 py-0.5 text-sm font-semibold text-red-600 dark:bg-red-950/40 dark:text-red-300">
+          <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-600 dark:bg-red-950/40 dark:text-red-300 sm:text-sm">
             Required
           </span>
         ) : (
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-sm font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400 sm:text-sm">
             Optional
           </span>
         )}
       </div>
       <div
-        className={`rounded-xl border border-dashed p-4 transition ${
+        className={`min-w-0 rounded-xl border border-dashed p-3 transition sm:p-4 ${
           file
             ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900/60 dark:bg-emerald-950/20"
             : "border-slate-300 bg-slate-50 hover:border-blue-400 hover:bg-blue-50/50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-700 dark:hover:bg-blue-950/20"
@@ -1258,7 +1306,7 @@ function KycDocumentInput({
           accept=".pdf,.jpg,.jpeg,.png,.webp"
           disabled={disabled}
           onChange={onChange}
-          className="block w-full cursor-pointer text-sm text-slate-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-700 disabled:cursor-not-allowed dark:text-slate-400 dark:file:bg-slate-900 dark:file:text-slate-200"
+          className="block w-full min-w-0 cursor-pointer text-sm text-slate-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-semibold file:text-slate-700 disabled:cursor-not-allowed dark:text-slate-400 dark:file:bg-slate-900 dark:file:text-slate-200"
         />
         <div className="mt-3 flex min-w-0 items-center gap-2">
           {file ? (

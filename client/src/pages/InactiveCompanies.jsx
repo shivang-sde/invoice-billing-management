@@ -103,15 +103,15 @@ function InactiveCompanies() {
   }, [currentPage, limit, search, bucket]);
   const stats = statsData;
   return (
-    <div className="w-full min-w-0 space-y-5 overflow-x-hidden">
+    <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-hidden sm:space-y-5">
       <div className="px-1">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-              <AlertTriangle size={17} />
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+              <AlertTriangle size={17} className="shrink-0" />
               Workspace / Inactive Companies
             </div>
-            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
               Inactive Companies
             </h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -120,7 +120,7 @@ function InactiveCompanies() {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         <StatsCard
           title="Total Companies"
           value={stats.total}
@@ -146,10 +146,10 @@ function InactiveCompanies() {
           color="bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300"
         />
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-200 p-4 dark:border-slate-800">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200 p-3 dark:border-slate-800 sm:p-4">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
                 Company Activity List
               </h2>
@@ -157,8 +157,8 @@ function InactiveCompanies() {
                 Current company records and platform activity status.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <div className="relative w-full sm:w-80">
+            <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap xl:w-auto xl:flex-nowrap">
+              <div className="relative w-full min-w-0 sm:min-w-[200px] sm:flex-1 xl:w-80 xl:flex-none">
                 <Search
                   size={16}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
@@ -174,7 +174,7 @@ function InactiveCompanies() {
                   className="inactive-company-input !pl-10"
                 />
               </div>
-              <div className="w-full sm:w-52">
+              <div className="w-full min-w-0 sm:w-52 sm:shrink-0">
                 <CustomDropdown
                   value={bucket}
                   onChange={(value) => {
@@ -250,17 +250,21 @@ function InactiveCompanies() {
   );
 }
 
+// Below xl: every <tr> becomes a card. At xl and above: normal table.
 function InactiveCompaniesTable({ companies, loading, onView }) {
+  const labelClass =
+    "mb-1 block text-xs font-semibold text-blue-800 dark:text-blue-200 xl:hidden";
+
   return (
-    <div className="w-full min-w-0">
-      <table className="w-full table-fixed text-left text-sm">
-        <colgroup>
-          {[21, 21, 20, 15, 18, 17, 8].map((width, index) => (
+    <div className="w-full min-w-0 p-3 sm:p-4 xl:p-0">
+      <table className="block w-full min-w-0 text-left text-sm xl:table xl:table-fixed">
+        <colgroup className="hidden xl:table-column-group">
+          {[20, 22, 16, 11, 14, 11, 6].map((width, index) => (
             <col key={index} style={{ width: `${width}%` }} />
           ))}
         </colgroup>
 
-        <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
+        <thead className="hidden bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200 xl:table-header-group">
           <tr>
             {[
               "Company",
@@ -284,10 +288,13 @@ function InactiveCompaniesTable({ companies, loading, onView }) {
           </tr>
         </thead>
 
-        <tbody>
+        <tbody className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:table-row-group xl:gap-0">
           {loading ? (
-            <tr>
-              <td colSpan={7} className="p-10 text-center">
+            <tr className="block md:col-span-2 xl:table-row">
+              <td
+                colSpan={7}
+                className="block p-6 text-center xl:table-cell xl:p-10"
+              >
                 <div className="flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
                   <Loader2 size={18} className="animate-spin text-blue-600" />
                   Loading companies...
@@ -298,9 +305,11 @@ function InactiveCompaniesTable({ companies, loading, onView }) {
             companies.map((company) => (
               <tr
                 key={company.id}
-                className="border-t border-slate-100 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/70"
+                className="grid min-w-0 grid-cols-2 gap-3 rounded-xl border border-slate-200 p-3 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/70 sm:p-4 xl:table-row xl:rounded-none xl:border-x-0 xl:border-b-0 xl:border-t xl:border-slate-100 xl:p-0 xl:hover:bg-slate-50"
               >
-                <td className="py-3 pl-5 pr-3 align-middle">
+                {/* Company */}
+                <td className="col-span-2 min-w-0 py-0 align-top xl:table-cell xl:py-3 xl:pl-5 xl:pr-3 xl:align-middle">
+                  <span className={labelClass}>Company</span>
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 xl:flex">
                       <Building2 size={18} />
@@ -312,7 +321,9 @@ function InactiveCompaniesTable({ companies, loading, onView }) {
                   </div>
                 </td>
 
-                <td className="px-3 py-3 align-middle text-slate-600 dark:text-slate-300">
+                {/* Contact */}
+                <td className="col-span-2 min-w-0 py-0 align-top text-slate-600 dark:text-slate-300 xl:table-cell xl:px-3 xl:py-3 xl:align-middle">
+                  <span className={labelClass}>Contact</span>
                   <div className="space-y-1 leading-5">
                     <p className="[overflow-wrap:anywhere]">
                       {company.email || "-"}
@@ -323,47 +334,60 @@ function InactiveCompaniesTable({ companies, loading, onView }) {
                   </div>
                 </td>
 
-                <td className="px-3 py-3 align-middle leading-5 text-slate-600 dark:text-slate-300">
+                {/* Last activity */}
+                <td className="col-span-1 min-w-0 break-words py-0 align-top leading-5 text-slate-600 dark:text-slate-300 xl:table-cell xl:px-3 xl:py-3 xl:align-middle">
+                  <span className={labelClass}>Last Activity</span>
                   {company.last_activity_at
                     ? new Date(company.last_activity_at).toLocaleString()
                     : "Never"}
                 </td>
 
-                <td className="px-3 py-3 text-center align-middle font-medium text-slate-700 dark:text-slate-200">
+                {/* Inactive days */}
+                <td className="col-span-1 min-w-0 py-0 align-top font-medium text-slate-700 dark:text-slate-200 xl:table-cell xl:px-3 xl:py-3 xl:text-center xl:align-middle">
+                  <span className={labelClass}>Inactive Days</span>
                   {company.inactive_days != null
                     ? `${company.inactive_days} days`
                     : "-"}
                 </td>
 
-                <td className="px-3 py-3 text-center align-middle">
-                  <div className="flex justify-center [&>span]:max-w-full [&>span]:items-center [&>span]:justify-center [&>span]:text-center [&>span]:leading-5">
+                {/* Activity status */}
+                <td className="col-span-1 min-w-0 py-0 align-top xl:table-cell xl:px-3 xl:py-3 xl:text-center xl:align-middle">
+                  <span className={labelClass}>Activity Status</span>
+                  <div className="flex justify-start xl:justify-center [&>span]:max-w-full [&>span]:items-center [&>span]:justify-center [&>span]:text-center [&>span]:leading-5">
                     <ActivityBadge status={company.inactivity_status} />
                   </div>
                 </td>
 
-                <td className="px-3 py-3 text-center align-middle">
-                  <div className="flex justify-center [&>span]:max-w-full [&>span]:items-center [&>span]:justify-center [&>span]:text-center [&>span]:leading-5">
+                {/* Company status */}
+                <td className="col-span-1 min-w-0 py-0 align-top xl:table-cell xl:px-3 xl:py-3 xl:text-center xl:align-middle">
+                  <span className={labelClass}>Company Status</span>
+                  <div className="flex justify-start xl:justify-center [&>span]:max-w-full [&>span]:items-center [&>span]:justify-center [&>span]:text-center [&>span]:leading-5">
                     <CompanyStatusBadge status={company.status} />
                   </div>
                 </td>
 
-                <td className="px-2 py-3 text-center align-middle">
+                {/* Action */}
+                <td className="col-span-2 min-w-0 border-t border-slate-100 pt-3 align-top dark:border-slate-800 xl:table-cell xl:border-0 xl:px-2 xl:py-3 xl:pt-3 xl:text-center xl:align-middle">
                   <button
                     type="button"
                     aria-label="View company"
                     title="View company"
                     onClick={() => onView(company)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-700 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950"
+                    className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-blue-100 bg-blue-50 text-sm font-medium text-blue-700 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950 xl:w-9"
                   >
                     <Eye size={16} />
+                    <span className="xl:hidden">View details</span>
                   </button>
                 </td>
               </tr>
             ))
           ) : (
-            <tr>
-              <td colSpan={7} className="p-10 text-center">
-                <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800">
+            <tr className="block md:col-span-2 xl:table-row">
+              <td
+                colSpan={7}
+                className="block p-2 text-center xl:table-cell xl:p-10"
+              >
+                <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800 sm:p-6">
                   <Building2 size={34} className="mx-auto text-slate-400" />
 
                   <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
@@ -398,12 +422,14 @@ function StatsCard({ title, value, icon, color }) {
 
   return (
     <div
-      className={`flex min-w-0 items-center gap-3 rounded-2xl border bg-gradient-to-br to-white p-4 shadow-sm dark:to-slate-900 ${tones[title] || "border-slate-200 from-slate-50 dark:border-slate-800"}`}
+      className={`flex min-w-0 items-center gap-3 rounded-2xl border bg-gradient-to-br to-white p-3 shadow-sm dark:to-slate-900 sm:p-4 ${tones[title] || "border-slate-200 from-slate-50 dark:border-slate-800"}`}
     >
-      <span className={`shrink-0 rounded-xl p-3 ${color}`}>{icon}</span>
+      <span className={`shrink-0 rounded-xl p-2.5 sm:p-3 ${color}`}>
+        {icon}
+      </span>
       <div className="min-w-0">
         <p className="text-sm text-slate-500 dark:text-slate-400">{title}</p>
-        <h2 className="mt-1 text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+        <h2 className="mt-1 text-xl font-semibold tabular-nums text-slate-900 dark:text-white sm:text-2xl">
           {value}
         </h2>
       </div>
@@ -430,7 +456,7 @@ function ActivityBadge({ status }) {
   };
   return (
     <span
-      className={`inline-flex rounded-full border px-2.5 py-1 text-sm font-medium shadow-sm ${
+      className={`inline-flex shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium shadow-sm sm:text-sm ${
         styles[value] ||
         "border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       }`}
@@ -444,7 +470,7 @@ function CompanyStatusBadge({ status }) {
   const isActive = status === "active";
   return (
     <span
-      className={`inline-flex rounded-full border px-2.5 py-1 text-sm font-medium capitalize shadow-sm ${
+      className={`inline-flex shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium capitalize shadow-sm sm:text-sm ${
         isActive
           ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300"
           : "border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300"
@@ -463,12 +489,12 @@ function Pagination({
   setCurrentPage,
 }) {
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+    <div className="flex min-w-0 flex-col gap-3 border-t border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4 md:flex-row md:items-center md:justify-between">
+      <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-left">
         Total Companies:{" "}
         <span className="text-slate-900 dark:text-white">{total}</span>
       </p>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center justify-center gap-2 md:justify-end">
         <select
           value={limit}
           onChange={(e) => {
@@ -490,7 +516,7 @@ function Pagination({
         >
           Prev
         </button>
-        <span className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        <span className="whitespace-nowrap rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:px-4">
           Page {currentPage} of {totalPages || 1}
         </span>
         <button
@@ -509,15 +535,15 @@ function Pagination({
 }
 function CompanyViewModal({ company, onClose }) {
   return createPortal(
-    <div className="fixed inset-0 z-[60000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between shrink-0 border-b border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <AlertTriangle size={28} />
+    <div className="fixed inset-0 z-[60000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full min-w-0 max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:h-11 sm:w-11">
+              <AlertTriangle size={24} />
             </div>
             <div className="min-w-0">
-              <h2 className="break-words text-xl font-semibold text-slate-900 dark:text-white">
+              <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 {company.name || "-"}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -534,19 +560,10 @@ function CompanyViewModal({ company, onClose }) {
             <X size={20} />
           </button>
         </div>
-        <div className="grid min-h-0 grid-cols-1 gap-4 overflow-y-auto p-5 md:grid-cols-2">
+        <div className="grid min-h-0 min-w-0 grid-cols-1 gap-3 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-4 sm:p-5 md:grid-cols-2">
           <ViewField label="Company Name" value={company.name} />
           <ViewField label="Email" value={company.email} />
           <ViewField label="Phone" value={company.phone} />
-          <ViewField
-            label="Branch Limit"
-            value={
-              company.branch_limit !== null &&
-              company.branch_limit !== undefined
-                ? company.branch_limit
-                : "Default (2)"
-            }
-          />
           <ViewField
             label="Last Activity"
             value={
@@ -558,7 +575,7 @@ function CompanyViewModal({ company, onClose }) {
           <ViewField
             label="Inactive Days"
             value={
-              company.inactive_days !== null
+              company.inactive_days != null
                 ? `${company.inactive_days} days`
                 : "-"
             }
@@ -579,11 +596,11 @@ function CompanyViewModal({ company, onClose }) {
 }
 function ViewField({ label, value }) {
   return (
-    <div>
+    <div className="min-w-0">
       <p className="mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
         {label}
       </p>
-      <div className="min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 break-words text-sm font-normal text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+      <div className="min-h-[42px] break-words rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-normal text-slate-700 [overflow-wrap:anywhere] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
         {value ?? "-"}
       </div>
     </div>

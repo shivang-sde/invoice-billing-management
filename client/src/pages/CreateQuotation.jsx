@@ -2488,6 +2488,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
 
           <button
             type="button"
+            aria-label={modalMode ? "Close" : "Back to Quotations"}
             onClick={() => {
               if (modalMode) {
                 onClose?.();
@@ -2495,10 +2496,18 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                 navigate("/dashboard/quotations");
               }
             }}
-            className="flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className={`flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 text-sm font-semibold text-slate-700 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 ${
+              modalMode ? "h-10 w-10 shrink-0" : "w-fit px-4 py-2.5"
+            }`}
           >
-            {modalMode ? <X size={17} /> : <ArrowLeft size={17} />}
-            {modalMode ? "Close" : "Back to Quotations"}
+            {modalMode ? (
+              <X size={17} />
+            ) : (
+              <>
+                <ArrowLeft size={17} />
+                Back to Quotations
+              </>
+            )}
           </button>
         </div>
       </header>
@@ -2769,67 +2778,66 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
           </div>
 
           <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
-  <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-    Quotation Summary
-  </h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              Quotation Summary
+            </h2>
 
-  <div className="mt-4 space-y-3">
-    <TotalRow label="Subtotal" value={subtotal} />
-    <TotalRow label="Tax" value={taxAmount} />
+            <div className="mt-4 space-y-3">
+              <TotalRow label="Subtotal" value={subtotal} />
+              <TotalRow label="Tax" value={taxAmount} />
 
-    <div className="flex items-center justify-between gap-3">
-      <label
-        htmlFor="quotation-discount"
-        className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300"
-      >
-        <IndianRupee size={16} />
-        Discount
-      </label>
+              <div className="flex items-center justify-between gap-3">
+                <label
+                  htmlFor="quotation-discount"
+                  className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300"
+                >
+                  <IndianRupee size={16} />
+                  Discount
+                </label>
 
-      <div className="w-30 shrink-0">
-        <input
-          id="quotation-discount"
-          type="number"
-          name="discount_amount"
-          value={formData.discount_amount}
-          onChange={handleFormChange}
-          className="input text-right"
-        />
-      </div>
-    </div>
+                <div className="w-30 shrink-0">
+                  <input
+                    id="quotation-discount"
+                    type="number"
+                    name="discount_amount"
+                    value={formData.discount_amount}
+                    onChange={handleFormChange}
+                    className="input text-right"
+                  />
+                </div>
+              </div>
 
-    <div className="border-t border-slate-200 pt-3 dark:border-slate-800">
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-base font-semibold text-slate-900 dark:text-white">
-          Total
-        </span>
-        <span className="text-right text-xl font-bold text-blue-700 dark:text-blue-300">
-          ₹ {Number(total || 0).toFixed(2)}
-        </span>
-      </div>
-    </div>
-  </div>
+              <div className="border-t border-slate-200 pt-3 dark:border-slate-800">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-base font-semibold text-slate-900 dark:text-white">
+                    Total
+                  </span>
+                  <span className="text-right text-xl font-bold text-blue-700 dark:text-blue-300">
+                    ₹ {Number(total || 0).toFixed(2)}
+                  </span>
+                </div>
+              </div>
+            </div>
 
-  <button
-    type="submit"
-    disabled={saving || submissionComplete || loadingQuotation}
-    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-  >
-    <Save size={17} />
-    {saving
-      ? isEditMode
-        ? "Updating..."
-        : "Saving..."
-      : submissionComplete
-        ? isEditMode
-          ? "Updated"
-          : "Saved"
-        : isEditMode
-          ? "Update Quotation"
-          : "Save Quotation"}
-  </button>
-</div>
-
+            <button
+              type="submit"
+              disabled={saving || submissionComplete || loadingQuotation}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Save size={17} />
+              {saving
+                ? isEditMode
+                  ? "Updating..."
+                  : "Saving..."
+                : submissionComplete
+                  ? isEditMode
+                    ? "Updated"
+                    : "Saved"
+                  : isEditMode
+                    ? "Update Quotation"
+                    : "Save Quotation"}
+            </button>
+          </div>
         </div>
       </form>
 
@@ -2848,6 +2856,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<User size={16} />}
               label="Customer Name"
               name="customer_name"
+              placeholder="Enter customer name"
               value={customerForm.customer_name}
               onChange={handleCustomerFormChange}
               error={customerErrors.customer_name}
@@ -2858,6 +2867,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Building2 size={16} />}
               label="Company Name"
               name="company_name"
+              placeholder="Enter company name"
               value={customerForm.company_name}
               onChange={handleCustomerFormChange}
               error={customerErrors.company_name}
@@ -2910,6 +2920,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Tag size={16} />}
               label="Customer Group"
               name="customer_group"
+              placeholder="Enter customer group"
               value={customerForm.customer_group}
               onChange={handleCustomerFormChange}
             />
@@ -2938,6 +2949,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Mail size={16} />}
               label="Email"
               name="email"
+              placeholder="Enter customer email"
               type="email"
               value={customerForm.email}
               onChange={handleCustomerFormChange}
@@ -2949,6 +2961,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Phone size={16} />}
               label="Phone"
               name="phone"
+              placeholder="Enter 10-digit phone number"
               value={customerForm.phone}
               onChange={handleCustomerFormChange}
               error={customerErrors.phone}
@@ -2963,6 +2976,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<BadgePercent size={16} />}
               label="GSTIN"
               name="gstin"
+              placeholder="Enter GSTIN"
               value={customerForm.gstin}
               onChange={handleCustomerFormChange}
               error={customerErrors.gstin}
@@ -2992,6 +3006,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Landmark size={16} />}
               label="Currency"
               name="currency"
+              placeholder="Enter currency code (e.g. INR)"
               value={customerForm.currency}
               onChange={handleCustomerFormChange}
               error={customerErrors.currency}
@@ -3001,6 +3016,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Wallet size={16} />}
               label="Opening Balance"
               name="opening_balance"
+              placeholder="Enter opening balance"
               type="number"
               value={customerForm.opening_balance}
               onChange={handleCustomerFormChange}
@@ -3011,6 +3027,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<CreditCard size={16} />}
               label="Credit Limit"
               name="credit_limit"
+              placeholder="Enter credit limit"
               type="number"
               value={customerForm.credit_limit}
               onChange={handleCustomerFormChange}
@@ -3026,6 +3043,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="Billing Address"
               name="billing_address"
+              placeholder="Enter billing address"
               value={customerForm.billing_address}
               onChange={handleCustomerFormChange}
             />
@@ -3034,6 +3052,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="Shipping Address"
               name="shipping_address"
+              placeholder="Enter shipping address"
               value={customerForm.shipping_address}
               onChange={handleCustomerFormChange}
             />
@@ -3111,6 +3130,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                 icon={<Package size={16} />}
                 label="Product Name"
                 name="product_name"
+                placeholder="Enter product name"
                 value={productForm.product_name}
                 onChange={handleProductFormChange}
                 error={productErrors.product_name}
@@ -3186,6 +3206,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Barcode size={16} />}
               label="SKU"
               name="sku"
+              placeholder="Enter product SKU"
               value={productForm.sku}
               onChange={handleProductFormChange}
               error={productErrors.sku}
@@ -3215,6 +3236,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Tag size={16} />}
               label="Category"
               name="category"
+              placeholder="Enter category"
               value={productForm.category}
               onChange={handleProductFormChange}
               error={productErrors.category}
@@ -3386,6 +3408,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                             <input
                               type="text"
                               className="input"
+                              placeholder="Enter variant SKU"
                               value={variant.sku}
                               onChange={(event) =>
                                 setNewProductVariants((previous) =>
@@ -3408,6 +3431,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                               min="0"
                               step="0.01"
                               className="input"
+                              placeholder="Enter variant price"
                               value={variant.unit_price}
                               onChange={(event) =>
                                 setNewProductVariants((previous) =>
@@ -3430,6 +3454,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                               min="0"
                               step="1"
                               className="input"
+                              placeholder="Enter variant stock"
                               value={variant.quantity}
                               onChange={(event) =>
                                 setNewProductVariants((previous) =>
@@ -3567,6 +3592,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                     : "Unit Price"
                 }
                 name="unit_price"
+                placeholder="Enter unit price"
                 type="number"
                 disabled={variantMode}
                 value={
@@ -3585,6 +3611,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                 icon={<Percent size={16} />}
                 label="Tax Rate %"
                 name="tax_rate"
+                placeholder="Enter tax rate (%)"
                 type="number"
                 value={productForm.tax_rate}
                 onChange={handleProductFormChange}
@@ -3599,6 +3626,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
                     : "Quantity"
                 }
                 name="quantity"
+                placeholder="Enter quantity"
                 type="number"
                 disabled={variantMode}
                 value={
@@ -3657,6 +3685,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
 
             <textarea
               name="description"
+              placeholder="Enter product description"
               value={productForm.description}
               onChange={handleProductFormChange}
               rows="3"
@@ -3697,6 +3726,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<BadgePercent size={16} />}
               label="Tax Name"
               name="tax_name"
+              placeholder="Enter tax name"
               value={taxForm.tax_name}
               onChange={handleTaxChange}
               error={taxErrors.tax_name}
@@ -3751,6 +3781,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Percent size={16} />}
               label="Tax Percentage"
               name="tax_percentage"
+              placeholder="Enter tax percentage"
               type="number"
               value={taxForm.tax_percentage}
               onChange={handleTaxChange}
@@ -3762,6 +3793,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Hash size={16} />}
               label="HSN / SAC Code"
               name="hsn_sac_code"
+              placeholder="Enter 4 to 8 digit code"
               value={taxForm.hsn_sac_code}
               onChange={handleTaxChange}
               error={taxErrors.hsn_sac_code}
@@ -3811,6 +3843,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
 
               <textarea
                 name="description"
+                placeholder="Enter tax rule description"
                 value={taxForm.description}
                 onChange={handleTaxChange}
                 rows="3"
@@ -3852,6 +3885,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Building2 size={16} />}
               label="Branch Name"
               name="branch_name"
+              placeholder="Enter branch name"
               value={branchForm.branch_name}
               onChange={handleBranchFormChange}
               error={branchErrors.branch_name}
@@ -3862,6 +3896,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Hash size={16} />}
               label="Branch Code"
               name="branch_code"
+              placeholder="Enter branch code"
               value={branchForm.branch_code}
               onChange={handleBranchFormChange}
               error={branchErrors.branch_code}
@@ -3872,6 +3907,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Mail size={16} />}
               label="Email"
               name="email"
+              placeholder="Enter branch email"
               type="email"
               value={branchForm.email}
               onChange={handleBranchFormChange}
@@ -3882,6 +3918,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Phone size={16} />}
               label="Phone"
               name="phone"
+              placeholder="Enter 10-digit phone number"
               value={branchForm.phone}
               onChange={handleBranchFormChange}
               error={branchErrors.phone}
@@ -3891,6 +3928,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<BadgePercent size={16} />}
               label="GST Number"
               name="gst_number"
+              placeholder="Enter GST number"
               value={branchForm.gst_number}
               onChange={handleBranchFormChange}
               error={branchErrors.gst_number}
@@ -3900,6 +3938,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="City"
               name="city"
+              placeholder="Enter city"
               value={branchForm.city}
               onChange={handleBranchFormChange}
             />
@@ -3908,6 +3947,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="State"
               name="state"
+              placeholder="Enter state"
               value={branchForm.state}
               onChange={handleBranchFormChange}
             />
@@ -3916,6 +3956,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Globe size={16} />}
               label="Country"
               name="country"
+              placeholder="Enter country"
               value={branchForm.country}
               onChange={handleBranchFormChange}
               error={branchErrors.country}
@@ -3925,6 +3966,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
               icon={<Hash size={16} />}
               label="ZIP Code"
               name="zip_code"
+              placeholder="Enter ZIP code"
               value={branchForm.zip_code}
               onChange={handleBranchFormChange}
               error={branchErrors.zip_code}
@@ -3958,6 +4000,7 @@ function CreateQuotation({ modalMode = false, onClose, onCreated }) {
 
               <textarea
                 name="address"
+                placeholder="Enter branch address"
                 value={branchForm.address}
                 onChange={handleBranchFormChange}
                 rows="3"
@@ -4276,6 +4319,7 @@ function ModalInput({
   required = false,
   error,
   disabled = false,
+  placeholder,
 }) {
   return (
     <div className="min-w-0">
@@ -4288,6 +4332,7 @@ function ModalInput({
       <input
         type={type}
         name={name}
+        placeholder={placeholder}
         value={value || ""}
         onChange={onChange}
         disabled={disabled}

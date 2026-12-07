@@ -809,7 +809,7 @@ function CompanySettings() {
                   </p>
 
                   <p className="mt-1 text-xs font-medium leading-5 text-slate-500 dark:text-slate-400">
-                    Use the email configured by SuperAdmin. 
+                    Use the email configured by SuperAdmin.
                   </p>
 
                   {!emailForm.default_email_configured && (

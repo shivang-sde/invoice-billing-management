@@ -312,21 +312,21 @@ function KycVerification() {
     }
   };
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6">
+    <div className="min-h-screen bg-slate-50 px-4 py-6 dark:bg-slate-950 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <div className="mb-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
                 <ShieldCheck size={14} />
                 Company Verification
               </div>
-              <h1 className="text-2xl font-semibold text-slate-900">
+              <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
                 {isManualKyc
                   ? "Manual Company KYC"
                   : "Complete KYC Verification"}
               </h1>
-              <p className="mt-1 max-w-2xl text-sm font-normal leading-6 text-slate-500">
+              <p className="mt-1 max-w-2xl text-sm font-normal leading-6 text-slate-500 dark:text-slate-400">
                 {isManualKyc
                   ? "Upload company documents and manually complete verification."
                   : "Upload documents and verify Aadhaar + PAN to activate your Smart Invoice account."}
@@ -335,8 +335,8 @@ function KycVerification() {
             <div
               className={`rounded-xl px-4 py-3 text-sm font-semibold ${
                 canComplete
-                  ? "bg-emerald-50 text-emerald-700"
-                  : "bg-amber-50 text-amber-700"
+                  ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                  : "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
               }`}
             >
               {canComplete ? "Ready to complete" : "Verification pending"}
@@ -465,7 +465,7 @@ function KycVerification() {
                   onClick={verifyGst}
                   loading={loadingAction === "verify_gst"}
                   disabled={isLoading || gstVerified}
-                  className="bg-slate-900 hover:bg-slate-800"
+                  className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
                 >
                   {gstVerified ? "Verified" : "Verify GST"}
                 </ActionButton>
@@ -496,20 +496,20 @@ function KycVerification() {
                   onClick={verifyTan}
                   loading={loadingAction === "verify_tan"}
                   disabled={isLoading || tanVerified}
-                  className="bg-slate-900 hover:bg-slate-800"
+                  className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
                 >
                   {tanVerified ? "Verified" : "Verify TAN"}
                 </ActionButton>
               </div>
             </div>
           </KycSection>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                   Submit KYC
                 </h3>
-                <p className="mt-1 text-sm font-normal leading-6 text-slate-500">
+                <p className="mt-1 text-sm font-normal leading-6 text-slate-500 dark:text-slate-400">
                   Required: Aadhaar document, PAN document, Aadhaar verification
                   and PAN verification.
                 </p>
@@ -550,18 +550,20 @@ function KycSection({
   completed,
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              {title}
+            </h2>
             {required && (
-              <span className="rounded-full bg-red-50 px-2.5 py-1 text-sm font-semibold text-red-600">
+              <span className="rounded-full bg-red-50 px-2.5 py-1 text-sm font-semibold text-red-600 dark:bg-red-950/40 dark:text-red-300">
                 Required
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm font-normal leading-6 text-slate-500">
+          <p className="mt-1 text-sm font-normal leading-6 text-slate-500 dark:text-slate-400">
             {description}
           </p>
         </div>
@@ -576,8 +578,8 @@ function StatusBadge({ completed }) {
     <span
       className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${
         completed
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-slate-100 text-slate-500"
+          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+          : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
       }`}
     >
       {completed && <CheckCircle2 size={14} />}
@@ -588,18 +590,18 @@ function StatusBadge({ completed }) {
 function FileInput({ label, name, file, onChange }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium text-slate-700">
+      <span className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
         {label}
       </span>
-      <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-3 transition hover:border-blue-300 hover:bg-blue-50">
+      <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-3 transition hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-700 dark:hover:bg-blue-950/20">
         <input
           type="file"
           name={name}
           onChange={onChange}
           accept=".pdf,.jpg,.jpeg,.png,.webp"
-          className="block w-full min-w-0 text-sm font-normal text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-slate-700"
+          className="block w-full min-w-0 text-sm font-normal text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-slate-700 dark:text-slate-400 dark:file:bg-slate-900 dark:file:text-slate-200"
         />
-        <p className="mt-2 break-all text-sm font-normal text-slate-400">
+        <p className="mt-2 break-all text-sm font-normal text-slate-400 dark:text-slate-500">
           {file?.name || "PDF, JPG, PNG or WEBP"}
         </p>
       </div>
@@ -616,7 +618,7 @@ function TextInput({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-slate-700">
+      <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
         {label}
       </label>
       <input
@@ -625,7 +627,7 @@ function TextInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         disabled={disabled}
-        className="h-[46px] w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+        className="h-[46px] w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-normal text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:ring-blue-950/50 dark:disabled:bg-slate-800/50 dark:disabled:text-slate-500 dark:[color-scheme:dark]"
       />
     </div>
   );
@@ -642,7 +644,7 @@ function ActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled || loading}
-      className={`inline-flex shrink-0 whitespace-nowrap min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-sm transition disabled:cursor-not-allowed disabled:bg-slate-300 ${className}`}
+      className={`inline-flex shrink-0 whitespace-nowrap min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-sm transition disabled:cursor-not-allowed disabled:bg-slate-300 dark:disabled:bg-slate-700 dark:disabled:text-slate-400 ${className}`}
     >
       {loading && <Loader2 size={16} className="animate-spin" />}
       {children}

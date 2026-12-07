@@ -448,27 +448,22 @@ function BillingSubscription() {
   }
   return (
     <div className="w-full min-w-0 space-y-6 text-sm text-slate-700 dark:text-slate-200">
-      <div className="px-1">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-start gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
-              <WalletCards size={25} />
-            </div>
-            <div>
-              <p className="mb-1 text-sm font-medium text-slate-500 dark:text-slate-400">
-                Workspace / Billing
-              </p>
-              <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
-                Billing Center
-              </h1>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Track your subscription plan, billing invoices and payment
-                history.
-              </p>
-            </div>
-          </div>
+      <header className="flex flex-col justify-between gap-4 py-1 sm:flex-row sm:items-center">
+        <div>
+          <p className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <WalletCards size={16} className="shrink-0" />
+            <span>Workspace / Billing</span>
+          </p>
+
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            Billing Center
+          </h1>
+
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            Track your subscription plan, billing invoices and payment history.
+          </p>
         </div>
-      </div>
+      </header>
       {!subscription ? (
         <EmptySubscription onManage={() => setShowPlansModal(true)} />
       ) : (

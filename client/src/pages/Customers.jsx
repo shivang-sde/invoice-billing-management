@@ -751,8 +751,9 @@ function Customers() {
         <>
           <header className="flex flex-col justify-between gap-4 py-1 sm:flex-row sm:items-center">
             <div>
-              <p className="mb-2 text-sm text-slate-400">
-                Business / Customers
+              <p className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                <Users size={16} className="shrink-0" />
+                <span>Business / Customers</span>
               </p>
               <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 Customers
@@ -1268,6 +1269,32 @@ function CustomerTable({
     </div>
   );
 }
+const BRANCH_INPUT_PLACEHOLDERS = {
+  branch_name: "Enter branch name",
+  branch_code: "Enter branch code",
+  email: "Enter branch email",
+  phone: "Enter 10-digit phone number",
+  gst_number: "Enter GST number",
+  city: "Enter city",
+  state: "Enter state",
+  country: "Enter country",
+  zip_code: "Enter ZIP code",
+};
+
+const CUSTOMER_INPUT_PLACEHOLDERS = {
+  customer_name: "Enter customer name",
+  company_name: "Enter company name",
+  customer_group: "Enter customer group",
+  email: "Enter email address",
+  phone: "Enter 10-digit phone number",
+  gstin: "Enter GSTIN",
+  currency: "Enter currency code (e.g. INR)",
+  opening_balance: "Enter opening balance",
+  credit_limit: "Enter credit limit",
+  billing_address: "Enter billing address",
+  shipping_address: "Enter shipping address",
+};
+
 function BranchMiniForm({
   branchForm,
   branchErrors,
@@ -1392,6 +1419,7 @@ function BranchMiniForm({
 
           <textarea
             name="address"
+            placeholder="Enter branch address"
             value={branchForm.address}
             onChange={handleBranchChange}
             rows="3"
@@ -1634,6 +1662,7 @@ function CustomerForm({
 
         <textarea
           name="notes"
+          placeholder="Enter customer notes (optional)"
           value={formData.notes || ""}
           onChange={handleChange}
           className="input"
@@ -1690,6 +1719,7 @@ function ModalInput({
       <input
         type={type}
         id={`branch-${name}`}
+        placeholder={BRANCH_INPUT_PLACEHOLDERS[name]}
         aria-invalid={Boolean(error)}
         name={name}
         value={value}
@@ -2088,7 +2118,7 @@ function CustomerDetail({ customer, onClose, onEdit }) {
     </div>
   );
   return (
-    <div className="min-w-0 space-y-5 text-slate-900 dark:text-slate-100">
+    <div className="w-full min-w-0 max-w-full space-y-4 overflow-x-hidden text-slate-900 dark:text-slate-100 sm:space-y-5">
       <button
         type="button"
         onClick={onClose}
@@ -2096,12 +2126,12 @@ function CustomerDetail({ customer, onClose, onEdit }) {
       >
         <ArrowLeft size={16} /> Back to Customers
       </button>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="mb-1 text-sm text-slate-500">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="min-w-0">
+          <p className="mb-1 text-xs text-slate-500 sm:text-sm">
             Customers / Customer Details
           </p>
-          <h1 className="text-2xl font-semibold">
+          <h1 className="break-words text-xl font-semibold sm:text-2xl">
             {customer.company_name || customer.customer_name}
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -2112,16 +2142,16 @@ function CustomerDetail({ customer, onClose, onEdit }) {
           <button
             type="button"
             onClick={() => onEdit(customer)}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 sm:w-auto"
           >
             <Pencil size={16} /> Edit Customer
           </button>
         )}
       </div>
-      <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[235px_minmax(0,1fr)]">
-        <aside className={`${card} overflow-hidden`}>
-          <div className="border-b border-slate-100 p-5 dark:border-slate-800">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-xl font-semibold text-blue-600 dark:bg-blue-950">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-5 lg:grid-cols-[235px_minmax(0,1fr)]">
+        <aside className={`${card} min-w-0 overflow-hidden`}>
+          <div className="border-b border-slate-100 p-4 dark:border-slate-800 sm:p-5">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-lg font-semibold text-blue-600 dark:bg-blue-950 sm:h-16 sm:w-16 sm:text-xl">
               {String(customer.customer_name || "C")
                 .split(" ")
                 .map((word) => word[0])
@@ -2137,8 +2167,8 @@ function CustomerDetail({ customer, onClose, onEdit }) {
             </p>
             <StatusBadge status={customer.status} />
           </div>
-          <div className="space-y-5 p-5">
-            <div>
+          <div className="grid grid-cols-1 gap-5 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-1">
+            <div className="min-w-0">
               <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">
                 Contact Information
               </h3>
@@ -2146,7 +2176,7 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                 <Mail size={15} className="mt-1 shrink-0 text-slate-400" />
                 {customer.email ? (
                   <a
-                    className="break-all text-blue-600"
+                    className="min-w-0 break-all text-blue-600"
                     href={`mailto:${customer.email}`}
                   >
                     {customer.email}
@@ -2168,7 +2198,7 @@ function CustomerDetail({ customer, onClose, onEdit }) {
               ["Billing Address", customer.billing_address],
               ["Shipping Address", customer.shipping_address],
             ].map(([label, value]) => (
-              <div key={label}>
+              <div key={label} className="min-w-0">
                 <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-slate-400">
                   {label}
                 </h3>
@@ -2177,7 +2207,7 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                 </p>
               </div>
             ))}
-            <div className="space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 border-t border-slate-100 pt-4 dark:border-slate-800 sm:col-span-2 lg:col-span-1 lg:grid-cols-1">
               {[
                 ["GSTIN", customer.gstin],
                 ["Type", customer.customer_type],
@@ -2190,15 +2220,17 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                   money(customer.opening_balance, profileCurrency),
                 ],
               ].map(([label, value]) => (
-                <div key={label}>
+                <div key={label} className="min-w-0">
                   <p className="text-sm text-slate-400">{label}</p>
-                  <p className="mt-1 break-words text-sm">{value || "—"}</p>
+                  <p className="mt-1 break-words text-sm capitalize-none [overflow-wrap:anywhere]">
+                    {value || "—"}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </aside>
-        <div className="min-w-0 space-y-5">
+        <div className="min-w-0 space-y-4 sm:space-y-5">
           {!billing && (
             <p role="status" className="text-sm text-slate-500">
               Loading customer billing data…
@@ -2209,20 +2241,20 @@ function CustomerDetail({ customer, onClose, onEdit }) {
               role="status"
               className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 px-4 py-3 text-sm text-slate-600 dark:border-amber-900 dark:text-slate-300"
             >
-              <span>
+              <span className="min-w-0">
                 Could not load: {billing.unavailable.join(", ")}. Check access
                 or retry.
               </span>
               <button
                 type="button"
                 onClick={retry}
-                className="font-medium text-blue-600 dark:text-blue-300"
+                className="shrink-0 font-medium text-blue-600 dark:text-blue-300"
               >
                 Retry
               </button>
             </div>
           )}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
             {[
               [
                 "Total Invoiced",
@@ -2244,17 +2276,19 @@ function CustomerDetail({ customer, onClose, onEdit }) {
               ],
               ["Overdue", "overdue", CalendarDays, "text-red-600 bg-red-50"],
             ].map(([label, field, Icon, color]) => (
-              <div key={field} className={`${card} p-4`}>
-                <div className="flex items-center gap-2">
-                  <span className={`rounded-lg p-2 ${color}`}>
-                    <Icon size={17} />
+              <div key={field} className={`${card} min-w-0 p-3 sm:p-4`}>
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className={`shrink-0 rounded-lg p-1.5 sm:p-2 ${color}`}>
+                    <Icon size={16} />
                   </span>
-                  <p className="text-sm text-slate-500">{label}</p>
+                  <p className="min-w-0 truncate text-xs text-slate-500 sm:text-sm">
+                    {label}
+                  </p>
                 </div>
-                <p className="mt-3 break-words text-xl font-semibold">
+                <p className="mt-2 break-words text-base font-semibold sm:mt-3 sm:text-xl">
                   {money(summary[field])}
                 </p>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-xs text-slate-400 sm:text-sm">
                   {summary[field] == null
                     ? !billing
                       ? "Loading…"
@@ -2278,18 +2312,18 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                 role="tab"
                 aria-selected={tab === name}
                 onClick={() => setTab(name)}
-                className={`whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-medium ${tab === name ? "border-blue-600 text-blue-600" : "border-transparent text-slate-500"}`}
+                className={`shrink-0 whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-medium ${tab === name ? "border-blue-600 text-blue-600" : "border-transparent text-slate-500"}`}
               >
                 {name}
               </button>
             ))}
           </div>
-          <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_260px]">
-            <div className="min-w-0 space-y-5">
+          <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_260px]">
+            <div className="min-w-0 space-y-4 sm:space-y-5">
               {tab === "Overview" && (
-                <section className={card}>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5 dark:border-slate-800">
-                    <div>
+                <section className={`${card} min-w-0 overflow-hidden`}>
+                  <div className="flex flex-col gap-3 border-b border-slate-100 p-4 dark:border-slate-800 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
+                    <div className="min-w-0">
                       <h2 className="font-semibold">Business Overview</h2>
                       <p className="mt-1 text-sm text-slate-500">
                         Monthly billing and collections
@@ -2307,10 +2341,10 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                     </div>
                   </div>
                   {chartRows.length ? (
-                    <div className="overflow-x-auto p-4">
+                    <div className="overflow-x-auto p-3 sm:p-4">
                       <svg
                         viewBox="0 0 710 250"
-                        className="w-full min-w-[400px]"
+                        className="w-full min-w-[480px]"
                         role="img"
                         aria-label="Monthly invoiced amounts and payments received"
                       >
@@ -2392,8 +2426,8 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                 </section>
               )}
               {tab !== "Notes" && (
-                <section className={`${card} overflow-hidden`}>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5 dark:border-slate-800">
+                <section className={`${card} min-w-0 overflow-hidden`}>
+                  <div className="flex flex-col gap-3 border-b border-slate-100 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                     <h2 className="font-semibold">
                       Transactions{" "}
                       <span className="ml-1 text-sm font-normal text-slate-400">
@@ -2406,7 +2440,7 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                       onChange={(event) =>
                         setTransactionType(event.target.value)
                       }
-                      className="!font-normal rounded-lg border border-slate-200 bg-transparent px-3 py-2 text-sm dark:border-slate-700"
+                      className="!font-normal w-full rounded-lg border border-slate-200 bg-transparent px-3 py-2 text-sm dark:border-slate-700 sm:w-auto"
                     >
                       {["All", "Quotation", "Invoice", "Payment"].map(
                         (type) => (
@@ -2418,51 +2452,94 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                     </select>
                   </div>
                   {visibleTransactions.length ? (
-                    <div>
-                      <table className="w-full min-w-[525px] text-left text-sm">
-                        <thead className="bg-slate-50 text-sm text-slate-500 dark:bg-slate-800">
-                          <tr>
-                            {[
-                              "Document",
-                              "Type",
-                              "Date",
-                              "Amount",
-                              "Status",
-                            ].map((label) => (
-                              <th key={label} className="px-4 py-3 font-medium">
-                                {label}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {visibleTransactions.map((item, index) => (
-                            <tr
-                              key={`${item.type}-${item.id || index}`}
-                              className="border-t border-slate-100 dark:border-slate-800"
-                            >
-                              <td className="px-4 py-4 font-medium text-blue-600">
+                    <>
+                      {/* Mobile: cards */}
+                      <div className="divide-y divide-slate-100 dark:divide-slate-800 md:hidden">
+                        {visibleTransactions.map((item, index) => (
+                          <div
+                            key={`${item.type}-${item.id || index}`}
+                            className="min-w-0 space-y-2 p-4"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <p className="min-w-0 break-words font-medium text-blue-600">
                                 {item.number || "—"}
-                              </td>
-                              <td className="px-4 py-4 capitalize">
-                                {item.type}
-                              </td>
-                              <td className="px-4 py-4 text-slate-500">
-                                {date(item.date)}
-                              </td>
-                              <td className="px-4 py-4 whitespace-nowrap">
-                                {money(item.amount)}
-                              </td>
-                              <td className="px-4 py-4">
-                                <span className="rounded-full bg-slate-100 px-2 py-1 text-sm capitalize text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                                  {item.status || "—"}
-                                </span>
-                              </td>
+                              </p>
+                              <span className="shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-2 py-1 text-xs capitalize text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                {item.status || "—"}
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-3 gap-2 text-sm">
+                              <div className="min-w-0">
+                                <p className="text-xs text-slate-400">Type</p>
+                                <p className="mt-0.5 capitalize">{item.type}</p>
+                              </div>
+                              <div className="min-w-0">
+                                <p className="text-xs text-slate-400">Date</p>
+                                <p className="mt-0.5 text-slate-500">
+                                  {date(item.date)}
+                                </p>
+                              </div>
+                              <div className="min-w-0">
+                                <p className="text-xs text-slate-400">Amount</p>
+                                <p className="mt-0.5 break-words font-medium">
+                                  {money(item.amount)}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Tablet / desktop: table */}
+                      <div className="hidden w-full overflow-x-auto md:block">
+                        <table className="w-full min-w-[525px] text-left text-sm">
+                          <thead className="bg-slate-50 text-sm text-slate-500 dark:bg-slate-800">
+                            <tr>
+                              {[
+                                "Document",
+                                "Type",
+                                "Date",
+                                "Amount",
+                                "Status",
+                              ].map((label) => (
+                                <th
+                                  key={label}
+                                  className="whitespace-nowrap px-4 py-3 font-medium"
+                                >
+                                  {label}
+                                </th>
+                              ))}
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                          </thead>
+                          <tbody>
+                            {visibleTransactions.map((item, index) => (
+                              <tr
+                                key={`${item.type}-${item.id || index}`}
+                                className="border-t border-slate-100 dark:border-slate-800"
+                              >
+                                <td className="px-4 py-4 font-medium text-blue-600">
+                                  {item.number || "—"}
+                                </td>
+                                <td className="px-4 py-4 capitalize">
+                                  {item.type}
+                                </td>
+                                <td className="whitespace-nowrap px-4 py-4 text-slate-500">
+                                  {date(item.date)}
+                                </td>
+                                <td className="whitespace-nowrap px-4 py-4">
+                                  {money(item.amount)}
+                                </td>
+                                <td className="px-4 py-4">
+                                  <span className="whitespace-nowrap rounded-full bg-slate-100 px-2 py-1 text-sm capitalize text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                    {item.status || "—"}
+                                  </span>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
                   ) : (
                     empty(
                       !billing
@@ -2476,21 +2553,21 @@ function CustomerDetail({ customer, onClose, onEdit }) {
                 </section>
               )}
               {tab === "Notes" && (
-                <section className={`${card} p-5`}>
+                <section className={`${card} p-4 sm:p-5`}>
                   <h2 className="mb-4 font-semibold">Customer Notes</h2>
-                  <p className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-500">
+                  <p className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-500 [overflow-wrap:anywhere]">
                     {customer.notes || "No notes added for this customer."}
                   </p>
                 </section>
               )}
             </div>
-            <aside className={card}>
-              <div className="flex items-center gap-2 border-b border-slate-100 p-5 dark:border-slate-800">
+            <aside className={`${card} min-w-0`}>
+              <div className="flex items-center gap-2 border-b border-slate-100 p-4 dark:border-slate-800 sm:p-5">
                 <Activity size={17} className="text-blue-600" />
                 <h2 className="font-semibold">Billing Activity</h2>
               </div>
               {activities.length ? (
-                <ol className="space-y-0 p-5">
+                <ol className="space-y-0 p-4 sm:p-5">
                   {activities.map((item, index) => (
                     <li
                       key={item.id || index}
@@ -2578,6 +2655,7 @@ function Input({
       <input
         type={type}
         id={`customer-${name}`}
+        placeholder={CUSTOMER_INPUT_PLACEHOLDERS[name]}
         aria-invalid={Boolean(error)}
         name={name}
         value={value ?? ""}

@@ -41,6 +41,30 @@ const ZIP_REGEX = /^\d{5,6}$/;
 const PRODUCT_NAME_REGEX = /^[a-zA-Z0-9\s.&'(),/_-]+$/;
 const SKU_REGEX = /^[a-zA-Z0-9_-]{2,50}$/;
 const HSN_SAC_REGEX = /^[0-9]{4,8}$/;
+const PRODUCT_PLACEHOLDERS = {
+  product_name: "Enter product name",
+  sku: "Enter product SKU",
+  category: "Enter category",
+  unit_price: "Enter unit price",
+  tax_rate: "Enter tax rate (%)",
+  quantity: "Enter quantity",
+};
+
+const MODAL_PLACEHOLDERS = {
+  tax_name: "Enter tax name",
+  tax_percentage: "Enter tax percentage",
+  hsn_sac_code: "Enter 4 to 8 digit code",
+  branch_name: "Enter branch name",
+  branch_code: "Enter branch code",
+  email: "Enter branch email",
+  phone: "Enter 10-digit phone number",
+  gst_number: "Enter GST number",
+  city: "Enter city",
+  state: "Enter state",
+  country: "Enter country",
+  zip_code: "Enter ZIP code",
+};
+
 const makeAttribute = () => ({ name: "", values: "" });
 const makeVariant = (attributes, existing = {}) => ({
   id: existing.id || null,
@@ -1577,7 +1601,10 @@ function Products() {
         <>
           <header className="flex flex-col justify-between gap-4 py-1 sm:flex-row sm:items-center">
             <div>
-              <p className="mb-2 text-sm text-slate-400">Business / Products</p>
+              <p className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                <Package size={16} className="shrink-0" />
+                <span>Business / Products</span>
+              </p>
               <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 Products
               </h1>
@@ -2211,6 +2238,7 @@ function TaxMiniForm({
 
           <textarea
             name="description"
+            placeholder="Enter tax rule description"
             value={taxForm.description}
             onChange={handleTaxChange}
             rows="3"
@@ -2372,6 +2400,7 @@ function BranchMiniForm({
 
           <textarea
             name="address"
+            placeholder="Enter branch address"
             value={branchForm.address}
             onChange={handleBranchChange}
             rows="3"
@@ -2414,6 +2443,7 @@ function ModalInput({
   required = false,
   error,
   disabled = false,
+  placeholder,
 }) {
   return (
     <div className="min-w-0">
@@ -2428,6 +2458,7 @@ function ModalInput({
       <input
         type={type}
         name={name}
+        placeholder={placeholder || MODAL_PLACEHOLDERS[name]}
         value={value || ""}
         onChange={onChange}
         disabled={disabled}
@@ -2940,6 +2971,13 @@ function ProductForm({
                               min={field === "quantity" ? "0" : undefined}
                               step={field === "unit_price" ? "0.01" : undefined}
                               value={variant[field]}
+                              placeholder={
+                                field === "sku"
+                                  ? "Enter variant SKU"
+                                  : field === "unit_price"
+                                    ? "Enter price"
+                                    : "Enter stock"
+                              }
                               onChange={(e) =>
                                 setVariants((old) =>
                                   old.map((v, i) =>
@@ -3129,6 +3167,7 @@ function ProductForm({
 
         <textarea
           name="description"
+          placeholder="Enter product description"
           value={formData.description}
           onChange={handleChange}
           rows="3"
@@ -4065,6 +4104,7 @@ function Input({
   required = false,
   error,
   disabled = false,
+  placeholder,
 }) {
   return (
     <div className="min-w-0">
@@ -4079,6 +4119,7 @@ function Input({
       <input
         type={type}
         name={name}
+        placeholder={placeholder || PRODUCT_PLACEHOLDERS[name]}
         value={value || ""}
         onChange={onChange}
         disabled={disabled}

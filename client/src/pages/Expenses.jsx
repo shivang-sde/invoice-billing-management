@@ -1540,6 +1540,7 @@ function BranchForm({
           icon={<Building2 size={16} />}
           label="Branch Name"
           name="branch_name"
+          placeholder="Enter branch name"
           value={branchForm.branch_name}
           onChange={handleBranchChange}
           required
@@ -1548,6 +1549,7 @@ function BranchForm({
           icon={<Hash size={16} />}
           label="Branch Code"
           name="branch_code"
+          placeholder="Enter branch code"
           value={branchForm.branch_code}
           onChange={handleBranchChange}
         />
@@ -1555,6 +1557,7 @@ function BranchForm({
           icon={<Mail size={16} />}
           label="Email"
           name="email"
+          placeholder="Enter email address"
           type="email"
           value={branchForm.email}
           onChange={handleBranchChange}
@@ -1563,6 +1566,7 @@ function BranchForm({
           icon={<Phone size={16} />}
           label="Phone"
           name="phone"
+          placeholder="Enter 10-digit phone number"
           value={branchForm.phone}
           onChange={handleBranchChange}
         />
@@ -1570,6 +1574,7 @@ function BranchForm({
           icon={<BadgePercent size={16} />}
           label="GST Number"
           name="gst_number"
+          placeholder="Enter GST number"
           value={branchForm.gst_number}
           onChange={handleBranchChange}
         />
@@ -1577,6 +1582,7 @@ function BranchForm({
           icon={<MapPin size={16} />}
           label="City"
           name="city"
+          placeholder="Enter city"
           value={branchForm.city}
           onChange={handleBranchChange}
         />
@@ -1584,6 +1590,7 @@ function BranchForm({
           icon={<MapPin size={16} />}
           label="State"
           name="state"
+          placeholder="Enter state"
           value={branchForm.state}
           onChange={handleBranchChange}
         />
@@ -1591,6 +1598,7 @@ function BranchForm({
           icon={<Globe size={16} />}
           label="Country"
           name="country"
+          placeholder="Enter country"
           value={branchForm.country}
           onChange={handleBranchChange}
         />
@@ -1598,6 +1606,7 @@ function BranchForm({
           icon={<Hash size={16} />}
           label="ZIP Code"
           name="zip_code"
+          placeholder="Enter ZIP code"
           value={branchForm.zip_code}
           onChange={handleBranchChange}
         />
@@ -1629,6 +1638,7 @@ function BranchForm({
 
           <textarea
             name="address"
+            placeholder="Enter branch address"
             value={branchForm.address}
             onChange={handleBranchChange}
             rows="3"
@@ -1661,6 +1671,7 @@ function VendorForm({
           icon={<Truck size={16} />}
           label="Vendor Name"
           name="vendor_name"
+          placeholder="Enter vendor name"
           value={vendorForm.vendor_name}
           onChange={handleVendorChange}
           required
@@ -1669,6 +1680,7 @@ function VendorForm({
           icon={<Building2 size={16} />}
           label="Company Name"
           name="company_name"
+          placeholder="Enter company name"
           value={vendorForm.company_name}
           onChange={handleVendorChange}
         />
@@ -1676,6 +1688,7 @@ function VendorForm({
           icon={<Mail size={16} />}
           label="Email"
           name="email"
+          placeholder="Enter email address"
           type="email"
           value={vendorForm.email}
           onChange={handleVendorChange}
@@ -1684,6 +1697,7 @@ function VendorForm({
           icon={<Phone size={16} />}
           label="Phone"
           name="phone"
+          placeholder="Enter 10-digit phone number"
           value={vendorForm.phone}
           onChange={handleVendorChange}
         />
@@ -1691,6 +1705,7 @@ function VendorForm({
           icon={<BadgePercent size={16} />}
           label="GSTIN"
           name="gstin"
+          placeholder="Enter GSTIN"
           value={vendorForm.gstin}
           onChange={handleVendorChange}
         />
@@ -1718,6 +1733,7 @@ function VendorForm({
           icon={<MapPin size={16} />}
           label="City"
           name="city"
+          placeholder="Enter city"
           value={vendorForm.city}
           onChange={handleVendorChange}
         />
@@ -1725,6 +1741,7 @@ function VendorForm({
           icon={<MapPin size={16} />}
           label="State"
           name="state"
+          placeholder="Enter state"
           value={vendorForm.state}
           onChange={handleVendorChange}
         />
@@ -1732,6 +1749,7 @@ function VendorForm({
           icon={<Globe size={16} />}
           label="Country"
           name="country"
+          placeholder="Enter country"
           value={vendorForm.country}
           onChange={handleVendorChange}
         />
@@ -1739,6 +1757,7 @@ function VendorForm({
           icon={<Hash size={16} />}
           label="ZIP Code"
           name="zip_code"
+          placeholder="Enter ZIP code"
           value={vendorForm.zip_code}
           onChange={handleVendorChange}
         />
@@ -1750,6 +1769,7 @@ function VendorForm({
           </label>
           <textarea
             name="address"
+            placeholder="Enter vendor address"
             value={vendorForm.address}
             onChange={handleVendorChange}
             rows="3"
@@ -1764,6 +1784,7 @@ function VendorForm({
           </label>
           <textarea
             name="notes"
+            placeholder="Enter vendor notes (optional)"
             value={vendorForm.notes}
             onChange={handleVendorChange}
             rows="3"
@@ -1796,6 +1817,7 @@ function CategoryForm({
           icon={<Tag size={16} />}
           label="Category Name"
           name="category_name"
+          placeholder="Enter category name"
           value={categoryName}
           onChange={(e) => setCategoryName(e.target.value)}
           required
@@ -2198,6 +2220,7 @@ function Input({
   icon,
   label,
   name,
+  placeholder,
   value,
   onChange,
   type = "text",
@@ -2214,6 +2237,7 @@ function Input({
       <input
         type={type}
         name={name}
+        placeholder={placeholder}
         value={value || ""}
         onChange={onChange}
         className="input"

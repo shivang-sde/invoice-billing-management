@@ -360,7 +360,10 @@ function Vendors() {
         <>
           <header className="flex flex-col justify-between gap-4 py-1 sm:flex-row sm:items-center">
             <div>
-              <p className="mb-2 text-sm text-slate-400">Business / Vendors</p>
+              <p className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                <Truck size={16} className="shrink-0" />
+                <span>Business / Vendors</span>
+              </p>
               <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 Vendors
               </h1>
@@ -708,6 +711,7 @@ function VendorTable({
     </div>
   );
 }
+
 function VendorForm({
   formData,
   errors,
@@ -723,63 +727,80 @@ function VendorForm({
         aria-label="Vendor form fields"
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
       >
-        <h3 className="font-medium text-slate-900 dark:text-white md:col-span-2">
-          Vendor &amp; Contact Details
-        </h3>
         <Input
           icon={<Truck size={16} />}
           label="Vendor Name"
           name="vendor_name"
+          placeholder="Enter vendor name"
           value={formData.vendor_name}
           onChange={handleChange}
           error={errors.vendor_name}
           required
         />
+
         <Input
           icon={<Building2 size={16} />}
           label="Company Name"
           name="company_name"
+          placeholder="Enter company name"
           value={formData.company_name}
           onChange={handleChange}
           error={errors.company_name}
         />
+
         <Input
           icon={<Mail size={16} />}
           label="Email"
           type="email"
           name="email"
+          placeholder="Enter vendor email address"
           value={formData.email}
           onChange={handleChange}
           error={errors.email}
         />
+
+        <Input
+          icon={<Mail size={16} />}
+          label="Email"
+          type="email"
+          name="email"
+          placeholder="Enter vendor email address"
+          value={formData.email}
+          onChange={handleChange}
+          error={errors.email}
+        />
+
         <Input
           icon={<Phone size={16} />}
           label="Phone"
           name="phone"
+          placeholder="Enter 10-digit phone number"
           value={formData.phone}
           onChange={handleChange}
           error={errors.phone}
         />
-        <h3 className="border-t border-slate-100 pt-4 font-medium text-slate-900 dark:border-slate-800 dark:text-white md:col-span-2">
-          Tax &amp; Billing Details
-        </h3>
+
         <Input
           icon={<BadgePercent size={16} />}
           label="GSTIN / Tax ID"
           name="gstin"
+          placeholder="Enter GSTIN / Tax ID"
           value={formData.gstin}
           onChange={handleChange}
           error={errors.gstin}
         />
+
         <Input
           icon={<Wallet size={16} />}
           label="Opening Balance"
           type="number"
           name="opening_balance"
+          placeholder="Enter opening balance"
           value={formData.opening_balance}
           onChange={handleChange}
           error={errors.opening_balance}
         />
+
         <Field
           icon={<CheckCircle2 size={16} />}
           label="Status"
@@ -810,6 +831,7 @@ function VendorForm({
           >
             <textarea
               name="billing_address"
+              placeholder="Enter billing address"
               value={formData.billing_address}
               onChange={handleChange}
               rows="3"
@@ -850,6 +872,7 @@ function VendorForm({
     </form>
   );
 }
+
 function VendorDetail({ vendor, onClose, onEdit }) {
   const backRef = useRef(null);
   useEffect(() => {
@@ -1087,10 +1110,12 @@ function CustomDropdown({ value, onChange, options, icon }) {
     </div>
   );
 }
+
 function Input({
   icon,
   label,
   name,
+  placeholder,
   value,
   onChange,
   type = "text",
@@ -1102,6 +1127,7 @@ function Input({
       <input
         type={type}
         name={name}
+        placeholder={placeholder}
         value={value || ""}
         onChange={onChange}
         className={`input ${error ? "input-error" : ""}`}
@@ -1109,6 +1135,7 @@ function Input({
     </Field>
   );
 }
+
 function Field({ label, icon, children, error, required = false }) {
   return (
     <div className="min-w-0">

@@ -1,4 +1,5 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
 const APP_URL = API_BASE_URL.replace(/\/api\/?$/, "");
 
@@ -311,15 +312,15 @@ function DocumentRenderer({
 
   return (
     <div
-      className={`mx-auto w-full max-w-[920px] bg-slate-100 text-slate-900 print:max-w-none print:bg-white print:p-0 ${className}`}
+      className={`mx-auto w-full min-w-0 max-w-[920px] bg-slate-100 text-slate-900 print:max-w-none print:bg-white print:p-0 ${className}`}
     >
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white text-[12px] leading-normal shadow-sm print:rounded-none print:border-0 print:shadow-none">
-        <div className="grid grid-cols-1 items-start gap-3 border-b border-slate-200 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_280px] sm:gap-4 sm:px-5 print:grid-cols-[minmax(0,1fr)_340px] print:gap-3 print:px-4 print:py-3">
-          {" "}
+        {/* Header: company + document meta */}
+        <div className="grid grid-cols-1 items-start gap-3 border-b border-slate-200 px-3 py-4 sm:px-5 md:grid-cols-[minmax(0,1fr)_280px] md:gap-4 print:grid-cols-[minmax(0,1fr)_340px] print:gap-3 print:px-4 print:py-3">
           <div className="min-w-0">
             <div className="flex items-start gap-3">
               {settings.show_logo !== false && (
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 print:h-16 print:w-16">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 sm:h-[68px] sm:w-[68px] print:h-16 print:w-16">
                   {companyView.logoUrl ? (
                     <img
                       src={companyView.logoUrl}
@@ -335,7 +336,7 @@ function DocumentRenderer({
               )}
 
               <div className="min-w-0 flex-1">
-                <h2 className="pb-1 text-[19px] font-bold uppercase leading-tight tracking-tight text-slate-950 sm:text-[21px] print:text-[19px]">
+                <h2 className="break-words pb-1 text-[17px] font-bold uppercase leading-tight tracking-tight text-slate-950 sm:text-[21px] print:text-[19px]">
                   {companyView.name}
                 </h2>
 
@@ -345,7 +346,6 @@ function DocumentRenderer({
 
                 {(companyView.email || companyView.phone) && (
                   <div className="text-[12px] font-medium leading-[18px] text-slate-600">
-
                     {companyView.phone && (
                       <p className="py-1">
                         <span className="font-semibold text-slate-800">
@@ -358,7 +358,7 @@ function DocumentRenderer({
                 )}
 
                 {settings.show_company_gst_pan !== false && (
-                  <p className="py-1 text-[12px] font-semibold leading-[18px] text-slate-800">
+                  <p className="break-words py-1 text-[12px] font-semibold leading-[18px] text-slate-800">
                     GSTIN: {companyView.gstNumber || "-"}
                     <span className="mx-2 text-slate-300">|</span>
                     PAN: {companyView.panNumber || "-"}
@@ -367,7 +367,7 @@ function DocumentRenderer({
 
                 {settings.show_branch_details !== false && (
                   <div className="text-[12px] leading-[18px] text-slate-600">
-                    <p className="py-1">
+                    <p className="break-words py-1">
                       <span className="font-bold text-slate-800">Branch:</span>{" "}
                       {branchView.branchName || "Head Office"}
                       {branchView.branchCode
@@ -388,9 +388,9 @@ function DocumentRenderer({
               </div>
             </div>
           </div>
-          <div className="self-start rounded-lg border border-slate-200 bg-slate-50">
+          <div className="min-w-0 self-start rounded-lg border border-slate-200 bg-slate-50">
             <div className="border-b border-slate-200 px-3 py-2 text-center">
-              <h1 className="text-[21px] font-bold uppercase leading-tight text-slate-950 print:text-[20px]">
+              <h1 className="text-[19px] font-bold uppercase leading-tight text-slate-950 sm:text-[21px] print:text-[20px]">
                 {title}
               </h1>
             </div>
@@ -414,6 +414,7 @@ function DocumentRenderer({
           </div>
         </div>
 
+        {/* Bill To / Ship To */}
         <div className="grid grid-cols-1 items-stretch border-b border-slate-200 sm:grid-cols-2 print:grid-cols-2">
           <PartyBox
             title="Bill To"
@@ -437,9 +438,28 @@ function DocumentRenderer({
           />
         </div>
 
-        <div className="px-4 py-3 sm:px-5 print:px-4 print:py-3">
-          <div className="w-full max-w-full overflow-x-auto rounded-lg border border-slate-200 print:overflow-visible">
-            <table className="w-full table-fixed border-collapse text-[11px] print:text-[10px]">
+        <div className="px-3 py-3 sm:px-5 print:px-4 print:py-3">
+          {/* Mobile: item cards (hidden on print) */}
+          <div className="space-y-2.5 md:hidden print:hidden">
+            {itemRows.length > 0 ? (
+              itemRows.map((item, index) => (
+                <ItemCard
+                  key={item.id ?? index}
+                  index={index}
+                  item={item}
+                  settings={settings}
+                />
+              ))
+            ) : (
+              <div className="rounded-lg border border-slate-200 px-4 py-8 text-center text-slate-500">
+                No items found.
+              </div>
+            )}
+          </div>
+
+          {/* Tablet / desktop / print: table */}
+          <div className="hidden w-full max-w-full overflow-x-auto rounded-lg border border-slate-200 md:block print:block print:overflow-visible">
+            <table className="w-full min-w-[640px] table-fixed border-collapse text-[11px] print:min-w-0 print:text-[10px]">
               <colgroup>
                 <col style={{ width: "6%" }} />
 
@@ -590,10 +610,11 @@ function DocumentRenderer({
             </table>
           </div>
 
+          {/* Bank details + totals */}
           <div
-            className={`mt-3 grid grid-cols-1 items-start gap-3 print:mt-3 print:gap-3 ${settings.show_bank_details !== false ? "sm:grid-cols-[minmax(0,1fr)_270px] print:grid-cols-[minmax(0,1fr)_250px]" : ""}`}
+            className={`mt-3 grid grid-cols-1 items-start gap-3 print:mt-3 print:gap-3 ${settings.show_bank_details !== false ? "md:grid-cols-[minmax(0,1fr)_270px] print:grid-cols-[minmax(0,1fr)_250px]" : "md:justify-items-end print:justify-items-end"}`}
           >
-            <div className="space-y-3">
+            <div className="min-w-0 space-y-3">
               {settings.show_bank_details !== false && (
                 <InfoCard title="Payment / Bank Details">
                   {hasBankDetails ? (
@@ -620,7 +641,7 @@ function DocumentRenderer({
               )}
             </div>
 
-            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="w-full min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
               <AmountLine
                 label="Subtotal"
                 value={formatMoney(subtotal, currency)}
@@ -678,11 +699,12 @@ function DocumentRenderer({
             </div>
           </div>
 
+          {/* Terms + notes */}
           {(settings.show_terms !== false || settings.show_notes !== false) && (
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 print:mt-3 print:grid-cols-2 print:gap-3">
               {settings.show_terms !== false && (
                 <InfoCard title="Terms & Conditions">
-                  <p className="whitespace-pre-line">
+                  <p className="whitespace-pre-line break-words [overflow-wrap:anywhere]">
                     {docView.terms ||
                       bankView.invoiceTerms ||
                       "Terms and conditions are subject to final approval."}
@@ -692,7 +714,7 @@ function DocumentRenderer({
 
               {settings.show_notes !== false && (
                 <InfoCard title="Payment Instructions / Notes">
-                  <p className="whitespace-pre-line">
+                  <p className="whitespace-pre-line break-words [overflow-wrap:anywhere]">
                     {docView.notes ||
                       bankView.paymentInstructions ||
                       "Please make payment within the due date."}
@@ -702,8 +724,9 @@ function DocumentRenderer({
             </div>
           )}
 
+          {/* Signature */}
           {settings.show_signature !== false && (
-            <div className="mt-4 grid grid-cols-1 items-end gap-3 sm:grid-cols-[minmax(0,1fr)_215px] print:mt-3 print:grid-cols-[minmax(0,1fr)_200px] print:gap-4">
+            <div className="mt-4 grid grid-cols-1 items-end gap-4 md:grid-cols-[minmax(0,1fr)_215px] print:mt-3 print:grid-cols-[minmax(0,1fr)_200px] print:gap-4">
               <div className="text-[11px] leading-5 text-slate-500">
                 <p className="font-bold text-slate-700">Declaration:</p>
 
@@ -714,10 +737,12 @@ function DocumentRenderer({
                 </p>
               </div>
 
-              <div className="text-center">
-                <p className="text-[12px] font-bold">From {companyView.name}</p>
+              <div className="min-w-0 text-center">
+                <p className="break-words text-[12px] font-bold">
+                  From {companyView.name}
+                </p>
 
-                <p className="mt-1 text-[13px] font-semibold text-slate-700">
+                <p className="mt-1 break-words text-[13px] font-semibold text-slate-700">
                   {companyView.authorizedSignatoryName ||
                     bankView.authorizedSignatoryName ||
                     "Authorized Signatory"}
@@ -729,7 +754,7 @@ function DocumentRenderer({
           )}
         </div>
 
-        <div className="border-t border-slate-200 bg-slate-50 px-6 py-2.5 text-center text-[11px] font-medium text-slate-500 print:px-4 print:py-2">
+        <div className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-center text-[11px] font-medium text-slate-500 sm:px-6 print:px-4 print:py-2">
           This is a computer generated {isInvoice ? "invoice" : "quotation"}.
           Thank you for your business.
         </div>
@@ -738,13 +763,94 @@ function DocumentRenderer({
   );
 }
 
+// Mobile-only version of one item row (hidden on print)
+function ItemCard({ item, index, settings }) {
+  return (
+    <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-2.5">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-900 text-[11px] font-bold text-white">
+            {index + 1}
+          </span>
+
+          <div className="min-w-0 space-y-0.5">
+            <p className="break-words text-[13px] font-semibold leading-5 text-slate-950">
+              {item.name}
+            </p>
+
+            {item.variant && (
+              <p className="break-words text-[12px] font-semibold leading-[17px] text-slate-800">
+                Variant: {item.variant}
+              </p>
+            )}
+
+            {settings.show_item_description !== false && item.description && (
+              <p className="break-words text-[11px] leading-4 text-slate-500">
+                {item.description}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="shrink-0 text-right">
+          <p className="text-[10px] font-semibold uppercase text-slate-400">
+            Amount
+          </p>
+          <p className="text-[13px] font-bold tabular-nums text-slate-950">
+            {Number(item.amount || item.lineTotal || 0).toLocaleString(
+              "en-IN",
+              { minimumFractionDigits: 2 },
+            )}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-slate-100 pt-3 min-[420px]:grid-cols-3">
+        <ItemField label="SKU" value={item.sku} breakAll />
+
+        {settings.show_hsn_sac !== false && (
+          <ItemField label="HSN/SAC" value={item.hsnSac} />
+        )}
+
+        <ItemField label="Qty" value={`${item.quantity} ${item.unit}`} />
+
+        <ItemField
+          label="Rate"
+          value={Number(item.price || 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+          })}
+        />
+
+        {settings.show_tax_breakdown !== false && (
+          <ItemField label="GST" value={`${Number(item.taxRate || 0)}%`} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ItemField({ label, value, breakAll = false }) {
+  return (
+    <div className="min-w-0">
+      <p className="text-[10px] font-semibold uppercase text-slate-400">
+        {label}
+      </p>
+      <p
+        className={`mt-0.5 text-[12px] font-medium text-slate-800 ${breakAll ? "break-all" : "break-words"}`}
+      >
+        {value || "-"}
+      </p>
+    </div>
+  );
+}
+
 function DocMeta({ label, value, capitalize = false }) {
   return (
     <div className="flex items-center justify-between gap-3 border-b border-slate-200 py-1.5 text-[12px] last:border-b-0">
-      <span className="font-semibold text-slate-500">{label}</span>
+      <span className="shrink-0 font-semibold text-slate-500">{label}</span>
 
       <span
-        className={`text-right font-bold text-slate-950 ${capitalize ? "capitalize" : ""}`}
+        className={`min-w-0 break-words text-right font-bold text-slate-950 ${capitalize ? "capitalize" : ""}`}
       >
         {value || "-"}
       </span>
@@ -754,34 +860,36 @@ function DocMeta({ label, value, capitalize = false }) {
 
 function PartyBox({ title, name, companyName, address, gstin, email, phone }) {
   return (
-    <div className="min-w-0 border-b border-slate-200 px-5 py-3 last:border-b-0 sm:border-b-0 sm:border-r sm:px-6 sm:last:border-r-0 print:border-b-0 print:border-r print:px-5 print:py-3 print:last:border-r-0">
+    <div className="min-w-0 border-b border-slate-200 px-3 py-3 last:border-b-0 sm:border-b-0 sm:border-r sm:px-6 sm:last:border-r-0 print:border-b-0 print:border-r print:px-5 print:py-3 print:last:border-r-0">
       {/* Center-aligned heading */}
 
-      <p className="mb-2 text-center text-[15px] font-bold uppercase tracking-[0.12em] text-blue-600">
+      <p className="mb-2 text-center text-[14px] font-bold uppercase tracking-[0.12em] text-blue-600 sm:text-[15px]">
         {title}
       </p>
 
       {/* Left-aligned details */}
 
-      <div className="space-y-1 px-4">
-        <h3 className="text-[14px] font-black uppercase tracking-wide text-slate-950">
+      <div className="min-w-0 space-y-1 px-1 sm:px-4 print:px-4">
+        <h3 className="break-words text-[14px] font-black uppercase tracking-wide text-slate-950">
           {name || "-"}
         </h3>
 
         {companyName && companyName !== name && (
-          <p className="text-[12px] font-semibold text-slate-700">
+          <p className="break-words text-[12px] font-semibold text-slate-700">
             {companyName}
           </p>
         )}
 
         {gstin && (
-          <p className="text-[12px] font-bold text-slate-700">GSTIN: {gstin}</p>
+          <p className="break-words text-[12px] font-bold text-slate-700">
+            GSTIN: {gstin}
+          </p>
         )}
 
         {/* Email first */}
 
         {email && (
-          <p className="break-words text-[12px] leading-5 text-slate-600">
+          <p className="break-all text-[12px] leading-5 text-slate-600">
             <span className="font-semibold text-slate-800">Email:</span> {email}
           </p>
         )}
@@ -795,8 +903,8 @@ function PartyBox({ title, name, companyName, address, gstin, email, phone }) {
         )}
 
         {address && (
-          <p className="whitespace-pre-line text-[12px] leading-5 text-slate-600">
-            <span className="font-semibold text-slate-800">Address:</span>
+          <p className="whitespace-pre-line break-words text-[12px] leading-5 text-slate-600 [overflow-wrap:anywhere]">
+            <span className="font-semibold text-slate-800">Address:</span>{" "}
             {address}
           </p>
         )}
@@ -831,7 +939,7 @@ function PreviewTd({ children, className = "", last = false }) {
 
 function InfoCard({ title, children }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
       <div className="border-b border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-700">
         {title}
       </div>

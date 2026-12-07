@@ -105,15 +105,15 @@ function Notifications() {
     }
   };
   return (
-    <div className="w-full min-w-0 space-y-6 text-sm text-slate-700 dark:text-slate-200">
+    <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-hidden text-sm text-slate-700 dark:text-slate-200 sm:space-y-6">
       <div className="px-1">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-              <Bell size={17} />
+            <div className="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
+              <Bell size={17} className="shrink-0" />
               Workspace / Notifications
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
               Notifications
             </h1>
             <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
@@ -125,7 +125,7 @@ function Notifications() {
             type="button"
             onClick={markAllRead}
             disabled={stats.unread === 0}
-            className="flex w-fit items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 dark:disabled:bg-slate-700 dark:disabled:text-slate-400"
+            className="flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm outline-none ring-0 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 dark:disabled:bg-slate-700 dark:disabled:text-slate-400 sm:w-fit"
           >
             <CheckCircle2 size={17} />
             Mark All Read
@@ -158,8 +158,8 @@ function Notifications() {
           color="bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300"
         />
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-200 p-5 dark:border-slate-800">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200 p-3 dark:border-slate-800 sm:p-5">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="min-w-0">
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -170,7 +170,7 @@ function Notifications() {
                 status.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center xl:w-auto">
               <SmartDropdown
                 value={type}
                 onChange={(value) => {
@@ -222,37 +222,166 @@ function Notifications() {
     </div>
   );
 }
-function NotificationsTable({ notifications, loading, onMarkRead }) {
+
+// Mark Read button / Completed pill (shared by table row and mobile card)
+function ReadAction({ item, onMarkRead, fullWidth = false }) {
+  const isUnread = Number(item.is_read) === 0;
+
+  if (isUnread) {
+    return (
+      <button
+        type="button"
+        onClick={() => onMarkRead(item.id)}
+        className={`rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 shadow-sm transition hover:bg-blue-100 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950 ${
+          fullWidth ? "w-full" : ""
+        }`}
+      >
+        Mark Read
+      </button>
+    );
+  }
+
   return (
-    <div className="w-full min-w-0 overflow-x-auto">
-      <table className="w-full min-w-[1200px] table-auto text-left text-sm [&_th]:whitespace-nowrap [&_td]:align-middle">
-        <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <tr>
-            <th className="p-4 text-left text-sm font-semibold">Alert</th>
-            <th className="p-4 text-left text-sm font-semibold">Type</th>
-            <th className="p-4 text-left text-sm font-semibold">Company</th>
-            <th className="p-4 text-left text-sm font-semibold">User</th>
-            <th className="p-4 text-left text-sm font-semibold">Status</th>
-            <th className="p-4 text-left text-sm font-semibold">Date</th>
-            <th className="p-4 text-left text-sm font-semibold">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {loading && (
-            <tr>
-              <td colSpan="7" className="p-10 text-center">
-                <div className="flex items-center justify-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                  <Loader2
-                    size={18}
-                    className="animate-spin text-blue-600 dark:text-blue-400"
-                  />
-                  Loading notifications...
+    <span className="inline-flex whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-sm font-medium text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300">
+      Completed
+    </span>
+  );
+}
+
+// Below xl: cards. At xl and above: normal table.
+function NotificationsTable({ notifications, loading, onMarkRead }) {
+  if (loading) {
+    return (
+      <div className="p-8 text-center sm:p-10">
+        <div className="flex items-center justify-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <Loader2
+            size={18}
+            className="animate-spin text-blue-600 dark:text-blue-400"
+          />
+          Loading notifications...
+        </div>
+      </div>
+    );
+  }
+
+  if (notifications.length === 0) {
+    return (
+      <div className="p-6 text-center sm:p-10">
+        <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-950 sm:p-6">
+          <Bell
+            className="mx-auto text-slate-400 dark:text-slate-500"
+            size={34}
+          />
+          <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
+            No notifications found
+          </p>
+          <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+            Alerts will appear here when system events are generated.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {/* Mobile / tablet: cards */}
+      <div className="grid grid-cols-1 gap-3 p-3 sm:p-4 md:grid-cols-2 xl:hidden">
+        {notifications.map((item) => {
+          const isUnread = Number(item.is_read) === 0;
+
+          return (
+            <div
+              key={item.id}
+              className={`min-w-0 rounded-xl border p-4 ${
+                isUnread
+                  ? "border-blue-200 bg-blue-50/40 dark:border-blue-900/60 dark:bg-blue-950/20"
+                  : "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
+              }`}
+            >
+              <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="flex min-w-0 items-start gap-3">
+                  <div
+                    className={`mt-0.5 shrink-0 rounded-lg p-2 ${getTypeColor(
+                      item.type,
+                    )}`}
+                  >
+                    {getTypeIcon(item.type)}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="break-words font-semibold text-slate-900 dark:text-white">
+                      {item.title || "-"}
+                    </h3>
+                    <p className="mt-1 break-words text-sm leading-5 text-slate-600 [overflow-wrap:anywhere] dark:text-slate-400">
+                      {item.message || "-"}
+                    </p>
+                  </div>
                 </div>
-              </td>
+                <ReadBadge isRead={item.is_read} />
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Type
+                  </p>
+                  <div className="mt-1">
+                    <TypeBadge type={item.type} />
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Date
+                  </p>
+                  <p className="mt-1 font-medium text-slate-600 dark:text-slate-300">
+                    {formatDate(item.created_at)}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Company
+                  </p>
+                  <p className="mt-1 break-words font-medium text-slate-600 dark:text-slate-300">
+                    {item.company_name || "-"}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    User
+                  </p>
+                  <p className="mt-1 break-words font-medium text-slate-700 dark:text-slate-200">
+                    {item.user_name || "-"}
+                  </p>
+                  <p className="break-all text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {item.user_email || ""}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+                <ReadAction item={item} onMarkRead={onMarkRead} fullWidth />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop: table */}
+      <div className="hidden w-full min-w-0 overflow-x-auto xl:block">
+        <table className="w-full min-w-[1200px] table-auto text-left text-sm [&_th]:whitespace-nowrap [&_td]:align-middle">
+          <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
+            <tr>
+              <th className="p-4 text-left text-sm font-semibold">Alert</th>
+              <th className="p-4 text-left text-sm font-semibold">Type</th>
+              <th className="p-4 text-left text-sm font-semibold">Company</th>
+              <th className="p-4 text-left text-sm font-semibold">User</th>
+              <th className="p-4 text-left text-sm font-semibold">Status</th>
+              <th className="p-4 text-left text-sm font-semibold">Date</th>
+              <th className="p-4 text-left text-sm font-semibold">Action</th>
             </tr>
-          )}
-          {!loading &&
-            notifications.map((item) => {
+          </thead>
+          <tbody>
+            {notifications.map((item) => {
               const isUnread = Number(item.is_read) === 0;
               return (
                 <tr
@@ -265,7 +394,7 @@ function NotificationsTable({ notifications, loading, onMarkRead }) {
                 >
                   <td
                     data-label="Alert"
-                    className="p-4 align-middle whitespace-nowrap"
+                    className="whitespace-nowrap p-4 align-middle"
                   >
                     <div className="flex min-w-0 items-start gap-3">
                       <div
@@ -287,19 +416,19 @@ function NotificationsTable({ notifications, loading, onMarkRead }) {
                   </td>
                   <td
                     data-label="Type"
-                    className="p-4 align-middle whitespace-nowrap"
+                    className="whitespace-nowrap p-4 align-middle"
                   >
                     <TypeBadge type={item.type} />
                   </td>
                   <td
                     data-label="Company"
-                    className="p-4 align-middle whitespace-nowrap font-medium text-slate-600 dark:text-slate-300"
+                    className="whitespace-nowrap p-4 align-middle font-medium text-slate-600 dark:text-slate-300"
                   >
                     {item.company_name || "-"}
                   </td>
                   <td
                     data-label="User"
-                    className="p-4 align-middle whitespace-nowrap"
+                    className="whitespace-nowrap p-4 align-middle"
                   >
                     <p className="font-medium text-slate-700 dark:text-slate-200">
                       {item.user_name || "-"}
@@ -310,58 +439,29 @@ function NotificationsTable({ notifications, loading, onMarkRead }) {
                   </td>
                   <td
                     data-label="Status"
-                    className="p-4 align-middle whitespace-nowrap"
+                    className="whitespace-nowrap p-4 align-middle"
                   >
                     <ReadBadge isRead={item.is_read} />
                   </td>
                   <td
                     data-label="Date"
-                    className="p-4 align-middle whitespace-nowrap font-medium text-slate-600 dark:text-slate-300"
+                    className="whitespace-nowrap p-4 align-middle font-medium text-slate-600 dark:text-slate-300"
                   >
                     {formatDate(item.created_at)}
                   </td>
                   <td
                     data-label="Action"
-                    className="p-4 align-middle whitespace-nowrap"
+                    className="whitespace-nowrap p-4 align-middle"
                   >
-                    {isUnread ? (
-                      <button
-                        type="button"
-                        onClick={() => onMarkRead(item.id)}
-                        className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 shadow-sm transition hover:bg-blue-100 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950"
-                      >
-                        Mark Read
-                      </button>
-                    ) : (
-                      <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-sm font-medium text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300">
-                        Completed
-                      </span>
-                    )}
+                    <ReadAction item={item} onMarkRead={onMarkRead} />
                   </td>
                 </tr>
               );
             })}
-          {!loading && notifications.length === 0 && (
-            <tr>
-              <td colSpan="7" className="p-10 text-center">
-                <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-950">
-                  <Bell
-                    className="mx-auto text-slate-400 dark:text-slate-500"
-                    size={34}
-                  />
-                  <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
-                    No notifications found
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Alerts will appear here when system events are generated.
-                  </p>
-                </div>
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 function SmartDropdown({ value, onChange, options, icon, placeholder }) {
@@ -409,7 +509,7 @@ function SmartDropdown({ value, onChange, options, icon, placeholder }) {
     };
   }, [open]);
   return (
-    <div className="relative w-full sm:w-52">
+    <div className="relative w-full min-w-0 sm:w-52 sm:shrink-0">
       <button
         ref={buttonRef}
         aria-expanded={open}
@@ -478,12 +578,12 @@ function StatsCard({ title, value, icon, color }) {
         : "border-blue-200 from-blue-50 dark:border-blue-900 dark:from-blue-950/40";
   return (
     <div
-      className={`flex min-w-0 items-center gap-3 rounded-xl border bg-gradient-to-br to-white px-4 py-3 shadow-sm dark:to-slate-900 ${tone}`}
+      className={`flex min-w-0 items-center gap-3 rounded-xl border bg-gradient-to-br to-white px-3 py-3 shadow-sm dark:to-slate-900 sm:px-4 ${tone}`}
     >
       <span className={`shrink-0 rounded-lg p-2.5 ${color}`}>{icon}</span>
       <div className="min-w-0">
         <p className="text-sm text-slate-500 dark:text-slate-400">{title}</p>
-        <h2 className="mt-1 text-2xl font-semibold leading-tight text-slate-900 dark:text-white">
+        <h2 className="mt-1 text-xl font-semibold leading-tight text-slate-900 dark:text-white sm:text-2xl">
           {value}
         </h2>
       </div>
@@ -507,7 +607,7 @@ function TypeBadge({ type }) {
   };
   return (
     <span
-      className={`inline-flex rounded-full border px-2.5 py-1 text-sm font-medium capitalize shadow-sm ${
+      className={`inline-flex shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium capitalize shadow-sm sm:text-sm ${
         styles[value] || styles.alert
       }`}
     >
@@ -519,7 +619,7 @@ function ReadBadge({ isRead }) {
   const read = Number(isRead) === 1;
   return (
     <span
-      className={`inline-flex rounded-full border px-2.5 py-1 text-sm font-medium shadow-sm ${
+      className={`inline-flex shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium shadow-sm sm:text-sm ${
         read
           ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300"
           : "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300"
@@ -572,11 +672,11 @@ function Pagination({
   setCurrentPage,
 }) {
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 md:flex-row md:items-center md:justify-between">
-      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+    <div className="flex min-w-0 flex-col gap-3 border-t border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4 md:flex-row md:items-center md:justify-between">
+      <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-left">
         Total Notifications: {total}
       </p>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center justify-center gap-2 md:justify-end">
         <select
           value={limit}
           onChange={(e) => {
@@ -598,7 +698,7 @@ function Pagination({
         >
           Prev
         </button>
-        <span className="rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        <span className="whitespace-nowrap rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
           Page {currentPage} of {totalPages || 1}
         </span>
         <button

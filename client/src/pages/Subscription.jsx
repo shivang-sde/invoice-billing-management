@@ -521,7 +521,7 @@ function Subscriptions() {
   const deletePlan = (id) => {
     toast(
       (t) => (
-        <div className="flex min-w-[300px] flex-col gap-3">
+        <div className="flex min-w-[240px] max-w-full flex-col gap-3 sm:min-w-[300px]">
           <div>
             <p className="font-semibold text-slate-900">Deactivate Plan?</p>
 
@@ -600,16 +600,16 @@ function Subscriptions() {
   ).length;
 
   return (
-    <div className="w-full min-w-0 space-y-5 overflow-x-hidden text-slate-900 dark:text-slate-100">
+    <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-hidden text-slate-900 dark:text-slate-100 sm:space-y-5">
       <div className="px-1">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-              <Crown size={17} />
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+              <Crown size={17} className="shrink-0" />
               Workspace / Subscriptions
             </div>
 
-            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
               Subscription Management
             </h1>
 
@@ -621,7 +621,7 @@ function Subscriptions() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         <StatCard
           icon={<Building2 size={20} />}
           title="Total Subscription Plans"
@@ -657,10 +657,10 @@ function Subscriptions() {
 
       <form
         onSubmit={assignSubscription}
-        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5"
       >
         <FormHeader
-          icon={<CreditCard size={20} className="text-blue-600" />}
+          icon={<CreditCard size={20} className="shrink-0 text-blue-600" />}
           title="Assign Subscription"
           subtitle="Select company, plan and auto-renewal preference."
         />
@@ -726,7 +726,7 @@ function Subscriptions() {
 
           <button
             type="submit"
-            className="flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700"
+            className="flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 md:col-span-2 xl:col-span-1 xl:w-auto"
           >
             <CheckCircle2 size={16} />
             Assign Subscription
@@ -734,10 +734,10 @@ function Subscriptions() {
         </div>
       </form>
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+      <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+        <div className="mb-4 flex flex-col gap-3 sm:mb-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
               Available Plans
             </h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -745,11 +745,11 @@ function Subscriptions() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex w-full flex-wrap gap-2 lg:w-auto">
             <button
               type="button"
               onClick={() => setPlanStatusFilter("active")}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold ${
+              className={`flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold sm:flex-none sm:px-4 ${
                 planStatusFilter === "active"
                   ? "bg-blue-600 text-white"
                   : "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/70"
@@ -761,7 +761,7 @@ function Subscriptions() {
             <button
               type="button"
               onClick={() => setPlanStatusFilter("inactive")}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold ${
+              className={`flex-1 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold sm:flex-none sm:px-4 ${
                 planStatusFilter === "inactive"
                   ? "bg-slate-700 text-white"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -773,7 +773,7 @@ function Subscriptions() {
             <button
               type="button"
               onClick={() => setShowPlanModal(true)}
-              className="flex w-fit items-center gap-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 px-4 py-2 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-950/70"
+              className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70 sm:w-fit"
             >
               <Plus size={16} />
               New Plan
@@ -781,20 +781,20 @@ function Subscriptions() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {visiblePlans.map((plan) => (
             <div
               key={plan.id}
               className="flex h-full min-w-0 flex-col rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm dark:border-slate-800 dark:from-slate-800/40 dark:to-slate-900"
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+                    <h3 className="break-words text-lg font-semibold text-slate-900 dark:text-white">
                       {plan.plan_name}
                     </h3>
                     {isFreePlan(plan) && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-sm font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 sm:text-sm">
                         Default
                       </span>
                     )}
@@ -805,7 +805,7 @@ function Subscriptions() {
                 </div>
 
                 <div
-                  className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold sm:px-3 sm:text-sm ${
                     (plan.status || "active") === "inactive"
                       ? "bg-rose-50 text-rose-600 dark:bg-rose-950/20 dark:text-rose-300"
                       : "bg-green-100 text-green-700"
@@ -872,8 +872,13 @@ function Subscriptions() {
                       key={feature}
                       className="mb-2 flex items-center gap-2 text-sm font-normal text-slate-600 dark:text-slate-300"
                     >
-                      <CheckCircle2 size={14} className="text-emerald-600" />
-                      {feature.trim()}
+                      <CheckCircle2
+                        size={14}
+                        className="shrink-0 text-emerald-600"
+                      />
+                      <span className="min-w-0 break-words">
+                        {feature.trim()}
+                      </span>
                     </p>
                   ))}
 
@@ -887,7 +892,7 @@ function Subscriptions() {
           ))}
 
           {visiblePlans.length === 0 && (
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400 sm:col-span-2 xl:col-span-4">
               {planStatusFilter === "inactive"
                 ? "No inactive plans found."
                 : "No active plans found."}
@@ -896,11 +901,11 @@ function Subscriptions() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
-        <div className="border-b border-slate-200 dark:border-slate-800 p-5">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200 p-4 dark:border-slate-800 sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 Company Subscriptions
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -1019,16 +1024,16 @@ function CreatePlanModal({
   onClose,
 }) {
   return createPortal(
-    <div className="fixed inset-0 z-[60000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl">
-        <div className="flex items-start justify-between shrink-0 border-b border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-start gap-3">
-            <div className="shrink-0 rounded-xl bg-slate-100 p-3 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+    <div className="fixed inset-0 z-[60000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="shrink-0 rounded-xl bg-slate-100 p-2.5 text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:p-3">
               <PackageCheck size={22} />
             </div>
 
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 {editingPlanId ? "Edit Plan" : "Create New Plan"}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -1041,15 +1046,18 @@ function CreatePlanModal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <X size={20} />
           </button>
         </div>
 
-        <form onSubmit={onSubmit} className="overflow-auto p-5">
+        <form
+          onSubmit={onSubmit}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5"
+        >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
-            <div className="md:col-span-3">
+            <div className="min-w-0 md:col-span-3">
               <Input
                 label="Plan Name"
                 name="plan_name"
@@ -1059,7 +1067,7 @@ function CreatePlanModal({
               />
             </div>
 
-            <div className="md:col-span-3">
+            <div className="min-w-0 md:col-span-3">
               <Field label="Plan Type">
                 <CustomSelect
                   value={planForm.plan_type}
@@ -1085,7 +1093,7 @@ function CreatePlanModal({
             </div>
 
             {planForm.plan_type === "paid" && (
-              <div className="md:col-span-3">
+              <div className="min-w-0 md:col-span-3">
                 <Input
                   label="Price"
                   type="number"
@@ -1098,11 +1106,11 @@ function CreatePlanModal({
             )}
 
             <div
-              className={
+              className={`min-w-0 ${
                 planForm.plan_type === "free"
                   ? "md:col-span-2"
                   : "md:col-span-3"
-              }
+              }`}
             >
               <Field label="Plan Duration">
                 <div
@@ -1141,11 +1149,11 @@ function CreatePlanModal({
             </div>
 
             <div
-              className={
+              className={`min-w-0 ${
                 planForm.plan_type === "free"
                   ? "md:col-span-1"
                   : "md:col-span-2"
-              }
+              }`}
             >
               <Input
                 label="Max Branches"
@@ -1162,11 +1170,11 @@ function CreatePlanModal({
             </div>
 
             <div
-              className={
+              className={`min-w-0 ${
                 planForm.plan_type === "free"
                   ? "md:col-span-3"
                   : "md:col-span-4"
-              }
+              }`}
             >
               <Input
                 label="Features"
@@ -1178,11 +1186,11 @@ function CreatePlanModal({
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 dark:border-slate-800 pt-4 sm:flex-row sm:justify-end">
+          <div className="mt-5 flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 dark:border-slate-800 sm:mt-6 sm:flex-row sm:justify-end">
             <button
               type="button"
               onClick={onClose}
-              className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white sm:w-auto"
             >
               <X size={16} />
               Cancel
@@ -1190,7 +1198,7 @@ function CreatePlanModal({
 
             <button
               type="submit"
-              className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 sm:w-auto"
             >
               <Save size={17} />
               {editingPlanId ? "Update Plan" : "Save Plan"}
@@ -1203,6 +1211,88 @@ function CreatePlanModal({
   );
 }
 
+// Auto renewal pill/button (shared by table row and mobile card)
+function AutoRenewalControl({
+  subscription,
+  isCurrent,
+  isFree,
+  toggleAutoRenewal,
+}) {
+  if (!isCurrent) {
+    return (
+      <span className="text-sm font-medium text-slate-400">Not current</span>
+    );
+  }
+
+  if (isFree) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+        <XCircle size={12} />
+        Disabled
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => toggleAutoRenewal(subscription)}
+      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium ${
+        subscription.auto_renewal
+          ? "bg-green-50 text-green-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+          : "bg-rose-50 text-rose-600 dark:bg-rose-950/20 dark:text-rose-300"
+      }`}
+    >
+      {subscription.auto_renewal ? (
+        <RefreshCcw size={12} />
+      ) : (
+        <XCircle size={12} />
+      )}
+
+      {subscription.auto_renewal ? "Enabled" : "Disabled"}
+    </button>
+  );
+}
+
+// Generate / download invoice buttons (shared by table row and mobile card)
+function BillingActions({
+  subscription,
+  invoice,
+  generateInvoice,
+  downloadInvoice,
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+      {!invoice && subscription.status === "pending_payment" && (
+        <button
+          type="button"
+          onClick={() => generateInvoice(subscription.id)}
+          className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"
+        >
+          Generate Invoice
+        </button>
+      )}
+
+      {invoice && (
+        <button
+          type="button"
+          onClick={() => downloadInvoice(invoice)}
+          title="Download invoice"
+          aria-label="Download invoice"
+          className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"
+        >
+          <Download size={16} className="shrink-0" />
+          Invoice
+        </button>
+      )}
+
+      {!invoice && subscription.status !== "pending_payment" && (
+        <span className="text-sm font-semibold text-slate-400">-</span>
+      )}
+    </div>
+  );
+}
+
 function SubscriptionsTable({
   subscriptions,
   toggleAutoRenewal,
@@ -1211,155 +1301,206 @@ function SubscriptionsTable({
   downloadInvoice,
   subscriptionSearch,
 }) {
+  const emptyText = subscriptionSearch
+    ? "No matching subscriptions found."
+    : "No subscriptions found.";
+
   return (
-    <div className="w-full overflow-x-auto">
-      <table className="w-full table-auto text-left text-sm [&_th]:p-4 [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap [&_td]:align-middle">
-        <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <tr>
-            <TableHead title="Company" />
-            <TableHead title="Plan" />
-            <TableHead title="Amount" />
-            <TableHead title="Status" />
-            <TableHead title="Valid Till" />
-            <TableHead title="Auto Renewal" />
-            <TableHead title="Billing Action" />
-          </tr>
-        </thead>
+    <>
+      {/* Mobile / tablet: cards */}
+      <div className="grid grid-cols-1 gap-3 p-3 sm:p-4 md:grid-cols-2 lg:hidden">
+        {subscriptions.map((subscription) => {
+          const invoice = invoices.find(
+            (item) => Number(item.subscription_id) === Number(subscription.id),
+          );
 
-        <tbody>
-          {subscriptions.map((subscription) => {
-            const invoice = invoices.find(
-              (item) =>
-                Number(item.subscription_id) === Number(subscription.id),
-            );
+          const isCurrent = Number(subscription.is_current) === 1;
+          const isPrevious = !isCurrent && subscription.status === "active";
+          const isFree = isFreeSubscription(subscription);
 
-            const isCurrent = Number(subscription.is_current) === 1;
-            const isPrevious = !isCurrent && subscription.status === "active";
-            const isFree = isFreeSubscription(subscription);
-
-            return (
-              <tr
-                key={subscription.id}
-                className="border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700"
-              >
-                <td className="p-4 font-semibold text-slate-900 dark:text-white">
-                  {subscription.company_name || "-"}
-                </td>
-
-                <td className="whitespace-nowrap p-4">
-                  <p className="font-medium text-slate-800 dark:text-slate-100">
+          return (
+            <div
+              key={subscription.id}
+              className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"
+            >
+              <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="break-words font-semibold text-slate-900 dark:text-white">
+                    {subscription.company_name || "-"}
+                  </p>
+                  <p className="mt-1 break-words text-sm font-medium text-slate-800 dark:text-slate-100">
                     {subscription.plan_name || "-"}
                   </p>
-
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     {formatPlanDuration(subscription)}
                   </p>
-                </td>
+                </div>
 
-                <td className="p-4 font-medium text-slate-900 dark:text-white">
-                  {isFree
-                    ? "Free"
-                    : `₹ ${Number(subscription.price || 0).toFixed(2)}`}
-                </td>
+                <StatusBadge
+                  status={
+                    isCurrent
+                      ? "current"
+                      : isPrevious
+                        ? "previous"
+                        : subscription.status
+                  }
+                />
+              </div>
 
-                <td className="p-4">
-                  <StatusBadge
-                    status={
-                      isCurrent
-                        ? "current"
-                        : isPrevious
-                          ? "previous"
-                          : subscription.status
-                    }
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Amount
+                  </p>
+                  <p className="mt-1 font-medium text-slate-900 dark:text-white">
+                    {isFree
+                      ? "Free"
+                      : `₹ ${Number(subscription.price || 0).toFixed(2)}`}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Valid Till
+                  </p>
+                  <p className="mt-1 font-medium text-slate-600 dark:text-slate-300">
+                    {getValidTillDate(subscription)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+                <div className="min-w-0">
+                  <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
+                    Auto Renewal
+                  </p>
+                  <AutoRenewalControl
+                    subscription={subscription}
+                    isCurrent={isCurrent}
+                    isFree={isFree}
+                    toggleAutoRenewal={toggleAutoRenewal}
                   />
-                </td>
+                </div>
 
-                <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
-                  {getValidTillDate(subscription)}
-                </td>
+                <BillingActions
+                  subscription={subscription}
+                  invoice={invoice}
+                  generateInvoice={generateInvoice}
+                  downloadInvoice={downloadInvoice}
+                />
+              </div>
+            </div>
+          );
+        })}
 
-                <td className="p-4">
-                  {!isCurrent ? (
-                    <span className="text-sm font-medium text-slate-400">
-                      Not current
-                    </span>
-                  ) : isFree ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-                      <XCircle size={12} />
-                      Disabled
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => toggleAutoRenewal(subscription)}
-                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium ${
-                        subscription.auto_renewal
-                          ? "bg-green-50 text-green-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-                          : "bg-rose-50 text-rose-600 dark:bg-rose-950/20 dark:text-rose-300"
-                      }`}
-                    >
-                      {subscription.auto_renewal ? (
-                        <RefreshCcw size={12} />
-                      ) : (
-                        <XCircle size={12} />
-                      )}
+        {subscriptions.length === 0 && (
+          <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400 md:col-span-2">
+            {emptyText}
+          </div>
+        )}
+      </div>
 
-                      {subscription.auto_renewal ? "Enabled" : "Disabled"}
-                    </button>
-                  )}
-                </td>
+      {/* Desktop: table */}
+      <div className="hidden w-full overflow-x-auto lg:block">
+        <table className="w-full table-auto text-left text-sm [&_th]:p-4 [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap [&_td]:align-middle">
+          <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
+            <tr>
+              <TableHead title="Company" />
+              <TableHead title="Plan" />
+              <TableHead title="Amount" />
+              <TableHead title="Status" />
+              <TableHead title="Valid Till" />
+              <TableHead title="Auto Renewal" />
+              <TableHead title="Billing Action" />
+            </tr>
+          </thead>
 
-                <td className="p-4">
-                  <div className="flex flex-nowrap items-center gap-2">
-                    {!invoice && subscription.status === "pending_payment" && (
-                      <button
-                        type="button"
-                        onClick={() => generateInvoice(subscription.id)}
-                        className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"
-                      >
-                        Generate Invoice
-                      </button>
-                    )}
+          <tbody>
+            {subscriptions.map((subscription) => {
+              const invoice = invoices.find(
+                (item) =>
+                  Number(item.subscription_id) === Number(subscription.id),
+              );
 
-                    {invoice && (
-                      <button
-                        type="button"
-                        onClick={() => downloadInvoice(invoice)}
-                        title="Download invoice"
-                        aria-label="Download invoice"
-                        className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"
-                      >
-                        <Download size={16} className="shrink-0" />
-                        Invoice
-                      </button>
-                    )}
+              const isCurrent = Number(subscription.is_current) === 1;
+              const isPrevious = !isCurrent && subscription.status === "active";
+              const isFree = isFreeSubscription(subscription);
 
-                    {!invoice && subscription.status !== "pending_payment" && (
-                      <span className="text-sm font-semibold text-slate-400">
-                        -
-                      </span>
-                    )}
-                  </div>
+              return (
+                <tr
+                  key={subscription.id}
+                  className="border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700"
+                >
+                  <td className="p-4 font-semibold text-slate-900 dark:text-white">
+                    {subscription.company_name || "-"}
+                  </td>
+
+                  <td className="whitespace-nowrap p-4">
+                    <p className="font-medium text-slate-800 dark:text-slate-100">
+                      {subscription.plan_name || "-"}
+                    </p>
+
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                      {formatPlanDuration(subscription)}
+                    </p>
+                  </td>
+
+                  <td className="p-4 font-medium text-slate-900 dark:text-white">
+                    {isFree
+                      ? "Free"
+                      : `₹ ${Number(subscription.price || 0).toFixed(2)}`}
+                  </td>
+
+                  <td className="p-4">
+                    <StatusBadge
+                      status={
+                        isCurrent
+                          ? "current"
+                          : isPrevious
+                            ? "previous"
+                            : subscription.status
+                      }
+                    />
+                  </td>
+
+                  <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+                    {getValidTillDate(subscription)}
+                  </td>
+
+                  <td className="p-4">
+                    <AutoRenewalControl
+                      subscription={subscription}
+                      isCurrent={isCurrent}
+                      isFree={isFree}
+                      toggleAutoRenewal={toggleAutoRenewal}
+                    />
+                  </td>
+
+                  <td className="p-4">
+                    <BillingActions
+                      subscription={subscription}
+                      invoice={invoice}
+                      generateInvoice={generateInvoice}
+                      downloadInvoice={downloadInvoice}
+                    />
+                  </td>
+                </tr>
+              );
+            })}
+
+            {subscriptions.length === 0 && (
+              <tr>
+                <td
+                  colSpan="7"
+                  className="p-8 text-center text-slate-500 dark:text-slate-400"
+                >
+                  {emptyText}
                 </td>
               </tr>
-            );
-          })}
-
-          {subscriptions.length === 0 && (
-            <tr>
-              <td
-                colSpan="7"
-                className="p-8 text-center text-slate-500 dark:text-slate-400"
-              >
-                {subscriptionSearch
-                  ? "No matching subscriptions found."
-                  : "No subscriptions found."}
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
@@ -1550,8 +1691,8 @@ function CustomSelect({
 
 function Pagination({ page, totalPages, totalRecords, setPage }) {
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 dark:border-slate-800 p-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-slate-500 dark:text-slate-400">
+    <div className="flex flex-col gap-3 border-t border-slate-200 p-3 dark:border-slate-800 sm:p-4 md:flex-row md:items-center md:justify-between">
+      <p className="text-center text-sm text-slate-500 dark:text-slate-400 md:text-left">
         Total Records: {totalRecords}
       </p>
 
@@ -1560,12 +1701,12 @@ function Pagination({ page, totalPages, totalRecords, setPage }) {
           type="button"
           disabled={page <= 1}
           onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-          className="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 dark:hover:bg-slate-700 dark:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 md:flex-none"
         >
           Prev
         </button>
 
-        <span className="rounded-lg bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <span className="whitespace-nowrap rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:px-4">
           Page {page} of {totalPages}
         </span>
 
@@ -1573,7 +1714,7 @@ function Pagination({ page, totalPages, totalRecords, setPage }) {
           type="button"
           disabled={page >= totalPages}
           onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
-          className="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 dark:hover:bg-slate-700 dark:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 md:flex-none"
         >
           Next
         </button>
@@ -1721,18 +1862,18 @@ function SubscriptionStatsModal({
   const config = configMap[type];
 
   return createPortal(
-    <div className="fixed inset-0 z-[60000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl">
-        <div className="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-          <div className="flex items-start gap-3">
+    <div className="fixed inset-0 z-[60000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-6xl min-w-0 flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
             <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${config.color}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${config.color}`}
             >
               {config.icon}
             </div>
 
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 {config.title}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -1745,15 +1886,15 @@ function SubscriptionStatsModal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <X size={20} />
           </button>
         </div>
 
-        <div className="overflow-auto p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
           {isRevenue ? (
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               <ModalStatsGrid>
                 <ModalStatCard
                   title="Paid Revenue"
@@ -1815,8 +1956,8 @@ function SubscriptionStatsModal({
               />
             </div>
           ) : (
-            <div className="space-y-5">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-700 dark:bg-slate-800">
+            <div className="space-y-4 sm:space-y-5">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm dark:border-slate-700 dark:bg-slate-800 sm:p-4">
                 <p className="font-semibold">
                   {filteredSubscriptions.length} subscription records across{" "}
                   {
@@ -1889,7 +2030,7 @@ function SubscriptionStatsModal({
 
 function SearchBox({ value, setValue }) {
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <Search
         size={17}
         className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
@@ -1906,7 +2047,7 @@ function SearchBox({ value, setValue }) {
 
 function ModalStatsGrid({ children }) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
       {children}
     </div>
   );
@@ -1915,14 +2056,16 @@ function ModalStatsGrid({ children }) {
 function ModalStatCard({ title, value, icon, className }) {
   return (
     <div
-      className={`min-h-[84px] rounded-xl border border-slate-200 dark:border-slate-800 p-4 ${className}`}
+      className={`min-h-[72px] min-w-0 rounded-xl border border-slate-200 p-3 dark:border-slate-800 sm:min-h-[84px] sm:p-4 ${className}`}
     >
-      <div className="flex h-full items-center justify-between gap-3">
+      <div className="flex h-full items-center justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold">{title}</p>
-          <h3 className="mt-1 break-words text-xl font-semibold">{value}</h3>
+          <p className="truncate text-xs font-semibold sm:text-sm">{title}</p>
+          <h3 className="mt-1 break-words text-base font-semibold sm:text-xl">
+            {value}
+          </h3>
         </div>
-        <div className="shrink-0 rounded-xl bg-white dark:bg-slate-900/70 p-2.5">
+        <div className="hidden shrink-0 rounded-xl bg-white p-2 dark:bg-slate-900/70 min-[400px]:block sm:p-2.5">
           {icon}
         </div>
       </div>
@@ -1934,7 +2077,7 @@ function RevenueModalTable({ filteredPayments, revenueTotal }) {
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[900px] table-auto text-left text-sm [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap [&_td]:align-middle">
+        <table className="w-full min-w-[680px] table-auto text-left text-sm [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap [&_td]:align-middle">
           <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
             <tr>
               <TableHead title="Company" />
@@ -1951,21 +2094,21 @@ function RevenueModalTable({ filteredPayments, revenueTotal }) {
                 key={payment.id}
                 className="border-t border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 dark:hover:bg-slate-700 dark:bg-slate-800"
               >
-                <td className="p-4 font-semibold text-slate-900 dark:text-white">
+                <td className="p-3 font-semibold text-slate-900 dark:text-white sm:p-4">
                   {payment.company_name || "-"}
                 </td>
-                <td className="p-4 font-semibold text-slate-600 dark:text-slate-300">
+                <td className="p-3 font-semibold text-slate-600 dark:text-slate-300 sm:p-4">
                   {payment.plan_name || "-"}
                 </td>
-                <td className="p-4 font-semibold text-slate-900 dark:text-white">
+                <td className="p-3 font-semibold text-slate-900 dark:text-white sm:p-4">
                   {getPaymentPaise(payment.amount) === null
                     ? "Invalid amount"
                     : `₹ ${(getPaymentPaise(payment.amount) / 100).toFixed(2)}`}
                 </td>
-                <td className="p-4">
+                <td className="p-3 sm:p-4">
                   <StatusBadge status={payment.payment_status} />
                 </td>
-                <td className="p-4 font-semibold text-slate-600 dark:text-slate-300">
+                <td className="p-3 font-semibold text-slate-600 dark:text-slate-300 sm:p-4">
                   {formatDate(payment.payment_date)}
                 </td>
               </tr>
@@ -1975,7 +2118,7 @@ function RevenueModalTable({ filteredPayments, revenueTotal }) {
               <tr>
                 <td
                   colSpan="5"
-                  className="p-8 text-center text-slate-500 dark:text-slate-400"
+                  className="p-6 text-center text-slate-500 dark:text-slate-400 sm:p-8"
                 >
                   No paid revenue records found.
                 </td>
@@ -1984,10 +2127,10 @@ function RevenueModalTable({ filteredPayments, revenueTotal }) {
           </tbody>
           <tfoot className="border-t border-slate-200 dark:border-slate-700">
             <tr>
-              <td colSpan={2} className="p-4 font-semibold">
+              <td colSpan={2} className="p-3 font-semibold sm:p-4">
                 Filtered paid total
               </td>
-              <td colSpan={3} className="p-4 font-semibold">
+              <td colSpan={3} className="p-3 font-semibold sm:p-4">
                 ₹ {revenueTotal.toFixed(2)}
               </td>
             </tr>
@@ -2001,7 +2144,7 @@ function RevenueModalTable({ filteredPayments, revenueTotal }) {
 function SubscriptionModalTable({ subscriptions }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-      <table className="w-full min-w-[1100px] table-auto text-left text-sm [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+      <table className="w-full min-w-[900px] table-auto text-left text-sm [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
         <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
           <tr>
             {[
@@ -2012,7 +2155,7 @@ function SubscriptionModalTable({ subscriptions }) {
               "Valid Till",
               "Status",
             ].map((label) => (
-              <th key={label} className="p-4 font-semibold">
+              <th key={label} className="p-3 font-semibold sm:p-4">
                 {label}
               </th>
             ))}
@@ -2040,13 +2183,13 @@ function SubscriptionModalTable({ subscriptions }) {
                 key={item.id}
                 className="border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
               >
-                <td className="p-4">
+                <td className="p-3 sm:p-4">
                   <p className="font-semibold">{item.company_name || "—"}</p>
                   <p className="mt-1 text-slate-500">
                     {item.company_email || "—"}
                   </p>
                 </td>
-                <td className="p-4">
+                <td className="p-3 sm:p-4">
                   <div className="flex items-center gap-2">
                     <span className="font-medium">{item.plan_name || "—"}</span>
                     {Number(item.is_default) === 1 && (
@@ -2059,14 +2202,14 @@ function SubscriptionModalTable({ subscriptions }) {
                     {formatPlanDuration(item)}
                   </p>
                 </td>
-                <td className="p-4">{typeLabel}</td>
-                <td className="p-4">{formatDate(item.start_date)}</td>
-                <td className="p-4">
+                <td className="p-3 sm:p-4">{typeLabel}</td>
+                <td className="p-3 sm:p-4">{formatDate(item.start_date)}</td>
+                <td className="p-3 sm:p-4">
                   {kind === "branch_addon"
                     ? "No time expiry"
                     : getValidTillDate(item)}
                 </td>
-                <td className="p-4">
+                <td className="p-3 sm:p-4">
                   <span
                     className={`inline-flex rounded-full px-3 py-1 font-semibold capitalize ${tone}`}
                   >
@@ -2078,7 +2221,7 @@ function SubscriptionModalTable({ subscriptions }) {
           })}
           {subscriptions.length === 0 && (
             <tr>
-              <td colSpan={6} className="p-8 text-center text-slate-500">
+              <td colSpan={6} className="p-6 text-center text-slate-500 sm:p-8">
                 No matching subscription records found.
               </td>
             </tr>
@@ -2091,8 +2234,8 @@ function SubscriptionModalTable({ subscriptions }) {
 
 function FormHeader({ icon, title, subtitle }) {
   return (
-    <div className="mb-5">
-      <h2 className="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-white">
+    <div className="mb-4 sm:mb-5">
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
         {icon}
         {title}
       </h2>
@@ -2105,7 +2248,7 @@ function FormHeader({ icon, title, subtitle }) {
 
 function Field({ label, children }) {
   return (
-    <div>
+    <div className="min-w-0">
       <label className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200">
         {label}
       </label>
@@ -2170,12 +2313,12 @@ function StatCard({
       title={
         Number(badge) > 0 && badgeLabel ? badgeLabel : "Click to view details"
       }
-      className={`flex min-w-0 items-center gap-3 rounded-2xl border bg-gradient-to-br to-white p-4 text-left shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:to-slate-900 ${
+      className={`flex min-w-0 items-center gap-3 rounded-2xl border bg-gradient-to-br to-white p-3 text-left shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:to-slate-900 sm:p-4 ${
         tones[title] || "border-slate-200 from-slate-50 dark:border-slate-800"
       }`}
     >
       <span className="relative shrink-0">
-        <span className={`flex rounded-xl p-3 ${color}`}>{icon}</span>
+        <span className={`flex rounded-xl p-2.5 sm:p-3 ${color}`}>{icon}</span>
         {Number(badge) > 0 && (
           <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-sm text-white">
             {badge > 99 ? "99+" : badge}
@@ -2186,7 +2329,7 @@ function StatCard({
         <span className="block text-sm text-slate-500 dark:text-slate-400">
           {title}
         </span>
-        <span className="mt-1 block break-words text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+        <span className="mt-1 block break-words text-xl font-semibold tabular-nums text-slate-900 dark:text-white sm:text-2xl">
           {value}
         </span>
       </span>
@@ -2245,7 +2388,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex max-w-full items-center justify-center rounded-full border px-2.5 py-1 text-center text-sm font-medium capitalize shadow-sm ${
+      className={`inline-flex max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-2.5 py-1 text-center text-xs font-medium capitalize shadow-sm sm:text-sm ${
         styles[value] ||
         "border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       }`}

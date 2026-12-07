@@ -14,8 +14,6 @@ import {
   XCircle,
 } from "lucide-react";
 
-
-
 function SuperAdminDashboard() {
   const [stats, setStats] = useState({
     total_companies: 0,
@@ -23,6 +21,7 @@ function SuperAdminDashboard() {
     active_companies: 0,
     total_revenue: 0,
   });
+
   const [recentCompanies, setRecentCompanies] = useState([]);
   const [modalType, setModalType] = useState(null);
   const [modalLoading, setModalLoading] = useState(false);
@@ -33,6 +32,7 @@ function SuperAdminDashboard() {
   const [companies, setCompanies] = useState([]);
   const [admins, setAdmins] = useState([]);
   const [payments, setPayments] = useState([]);
+
   const fetchDashboardData = async () => {
     try {
       const res = await api.get("/superadmin/dashboard");
@@ -42,9 +42,11 @@ function SuperAdminDashboard() {
       alert(error.response?.data?.message || "Failed to fetch dashboard");
     }
   };
+
   useEffect(() => {
     fetchDashboardData();
   }, []);
+
   const openModal = async (type) => {
     setModalType(type);
     setSearch("");
@@ -70,10 +72,12 @@ function SuperAdminDashboard() {
       setModalLoading(false);
     }
   };
+
   const closeModal = () => {
     setModalType(null);
     setSearch("");
   };
+
   const openCompanyDetails = async (company) => {
     try {
       setSelectedCompany(company);
@@ -88,7 +92,6 @@ function SuperAdminDashboard() {
       setCompanyDetailsLoading(false);
     }
   };
-
 
   const cards = [
     {
@@ -115,29 +118,37 @@ function SuperAdminDashboard() {
         "bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300",
     },
   ];
+
   return (
-    <div className="w-full max-w-full min-w-0 space-y-5 overflow-x-hidden text-slate-900 dark:text-slate-100">
+    <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-hidden text-slate-900 dark:text-slate-100 sm:space-y-5">
       {/* Page heading matches the other workspace modules. */}
       <div className="px-1">
-        <div className="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+        <div className="mb-2 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
           <Activity size={16} />
           <span>Workspace / Dashboard</span>
         </div>
-        <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
           SuperAdmin Dashboard
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Platform overview, tenants, admins and subscription revenue summary.
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {cards.map((card) => (
-          <SummaryCard key={card.type} {...card} onClick={openModal} />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        {cards.map((card, index) => (
+          <SummaryCard
+            key={card.type}
+            {...card}
+            onClick={openModal}
+            className={
+              index === cards.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""
+            }
+          />
         ))}
       </div>
       <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-800">
-          <div>
+        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
               Recent Companies
             </h2>
@@ -148,13 +159,50 @@ function SuperAdminDashboard() {
           <button
             type="button"
             onClick={() => openModal("companies")}
-            className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="w-full shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:w-auto sm:py-2"
           >
             View All
           </button>
         </div>
-        <div className="w-full overflow-x-auto">
-          <table className="w-full min-w-[760px] text-sm text-left [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+
+        {/* Mobile: card list */}
+        <div className="divide-y divide-slate-100 dark:divide-slate-800 md:hidden">
+          {recentCompanies.map((company) => (
+            <button
+              type="button"
+              key={company.id}
+              onClick={() => openCompanyDetails(company)}
+              className="flex w-full items-start justify-between gap-3 p-4 text-left transition hover:bg-blue-50 dark:hover:bg-slate-800"
+            >
+              <div className="min-w-0">
+                <p className="truncate font-semibold text-slate-900 dark:text-white">
+                  {company.name || company.company_name || "-"}
+                </p>
+                <p className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">
+                  GST: {company.gst_number || "-"}
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Currency: {company.currency || "INR"}
+                </p>
+              </div>
+              <StatusBadge status={company.status} />
+            </button>
+          ))}
+
+          {recentCompanies.length === 0 && (
+            <div className="p-6 text-center">
+              <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800">
+                <p className="font-semibold text-slate-700 dark:text-slate-200">
+                  No recent companies found.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Tablet / desktop: table */}
+        <div className="hidden w-full overflow-x-auto md:block">
+          <table className="w-full min-w-[600px] text-sm text-left [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
             <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
               <tr>
                 <TableHead title="Company" />
@@ -170,16 +218,16 @@ function SuperAdminDashboard() {
                   key={company.id}
                   onClick={() => openCompanyDetails(company)}
                 >
-                  <td className="p-4 font-semibold text-slate-900 dark:text-white">
+                  <td className="p-3 font-semibold text-slate-900 dark:text-white lg:p-4">
                     {company.name || company.company_name || "-"}
                   </td>
-                  <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+                  <td className="p-3 font-medium text-slate-600 dark:text-slate-300 lg:p-4">
                     {company.gst_number || "-"}
                   </td>
-                  <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+                  <td className="p-3 font-medium text-slate-600 dark:text-slate-300 lg:p-4">
                     {company.currency || "INR"}
                   </td>
-                  <td className="p-4">
+                  <td className="p-3 lg:p-4">
                     <StatusBadge status={company.status} />
                   </td>
                 </tr>
@@ -191,6 +239,7 @@ function SuperAdminDashboard() {
           </table>
         </div>
       </div>
+
       {modalType && (
         <DetailsModal
           type={modalType}
@@ -205,6 +254,7 @@ function SuperAdminDashboard() {
           onCompanyClick={openCompanyDetails}
         />
       )}
+
       {selectedCompany && (
         <CompanyDetailsModal
           company={selectedCompany}
@@ -220,9 +270,16 @@ function SuperAdminDashboard() {
   );
 }
 
-
 // Compact cards keep the icon and totals on one line.
-function SummaryCard({ type, title, value, icon, color, onClick }) {
+function SummaryCard({
+  type,
+  title,
+  value,
+  icon,
+  color,
+  onClick,
+  className = "",
+}) {
   const cardTones = {
     companies:
       "border-blue-200 bg-gradient-to-br from-blue-50 to-white dark:border-blue-900/50 dark:from-blue-950/30 dark:to-slate-900",
@@ -236,14 +293,16 @@ function SummaryCard({ type, title, value, icon, color, onClick }) {
     <button
       type="button"
       onClick={() => onClick(type)}
-      className={`flex min-w-0 items-center gap-3 rounded-2xl border p-4 text-left shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${cardTones[type] || ""}`}
+      className={`flex min-w-0 items-center gap-3 rounded-2xl border p-3 text-left shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:p-4 ${cardTones[type] || ""} ${className}`}
     >
-      <span className={`shrink-0 rounded-xl p-3 ${color}`}>{icon}</span>
+      <span className={`shrink-0 rounded-xl p-2.5 sm:p-3 ${color}`}>
+        {icon}
+      </span>
       <span className="min-w-0">
         <span className="block text-sm text-slate-500 dark:text-slate-400">
           {title}
         </span>
-        <span className="mt-1 block break-words text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
+        <span className="mt-1 block break-words text-xl font-semibold tabular-nums text-slate-900 dark:text-white sm:text-2xl">
           {value}
         </span>
       </span>
@@ -263,13 +322,10 @@ function DetailsModal({
   onClose,
   onCompanyClick,
 }) {
-
-
   const safeCompanies = Array.isArray(companies)
     ? companies
     : companies?.companies || [];
   const safeAdmins = Array.isArray(admins) ? admins : admins?.admins || [];
-
 
   const activeCompanies = useMemo(
     () =>
@@ -282,7 +338,6 @@ function DetailsModal({
     [companies],
   );
 
-
   const inactiveCompanies = useMemo(
     () =>
       safeCompanies.filter(
@@ -294,7 +349,6 @@ function DetailsModal({
     [companies],
   );
 
-
   const companyRows =
     type === "active_companies" ? activeCompanies : safeCompanies;
   const filteredCompanies = companyRows.filter((company) =>
@@ -305,8 +359,6 @@ function DetailsModal({
       .includes(search.toLowerCase()),
   );
 
-
-
   const filteredAdmins = safeAdmins.filter((admin) =>
     `${admin.name || ""} ${admin.email || ""} ${admin.company_name || ""} ${
       admin.role || ""
@@ -314,7 +366,6 @@ function DetailsModal({
       .toLowerCase()
       .includes(search.toLowerCase()),
   );
-
 
   const filteredPayments = payments
     .filter((payment) =>
@@ -330,16 +381,13 @@ function DetailsModal({
         new Date(a.payment_date || a.created_at || 0),
     );
 
-
   const activeAdmins = safeAdmins.filter(
     (admin) => admin.status !== "inactive",
   );
 
-
   const inactiveAdmins = safeAdmins.filter(
     (admin) => admin.status === "inactive",
   );
-
 
   const successfulPayments = filteredPayments.filter((item) =>
     ["paid", "success", "completed"].includes(
@@ -347,13 +395,11 @@ function DetailsModal({
     ),
   );
 
-
   const failedPayments = filteredPayments.filter((item) =>
     ["failed", "cancelled", "rejected"].includes(
       String(item.payment_status || "").toLowerCase(),
     ),
   );
-  
 
   const totalRevenue =
     filteredPayments.length > 0
@@ -385,8 +431,6 @@ function DetailsModal({
       .filter(Boolean),
   ).size;
 
-
-
   const modalConfig = {
     companies: {
       title: "Total Companies",
@@ -412,19 +456,18 @@ function DetailsModal({
 
   const config = modalConfig[type];
 
-
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between border-b border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-start gap-3">
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
             <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${config.color}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${config.color}`}
             >
               {config.icon}
             </div>
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 {config.title}
               </h2>
               <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
@@ -436,7 +479,7 @@ function DetailsModal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <X size={20} />
           </button>
@@ -447,10 +490,10 @@ function DetailsModal({
             Loading details...
           </div>
         ) : (
-          <div className="overflow-auto">
-            <div className="border-b border-slate-200 p-4 dark:border-slate-800">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="border-b border-slate-200 p-3 dark:border-slate-800 sm:p-4">
               {type === "revenue" && (
-                <ModalStatsGrid>
+                <ModalStatsGrid cols="lg:grid-cols-3">
                   <ModalStatCard
                     title="Total Revenue"
                     value={`₹ ${totalRevenue.toFixed(2)}`}
@@ -490,7 +533,7 @@ function DetailsModal({
                 </ModalStatsGrid>
               )}
               {(type === "companies" || type === "active_companies") && (
-                <ModalStatsGrid>
+                <ModalStatsGrid cols="lg:grid-cols-4">
                   <ModalStatCard
                     title="Total Companies"
                     value={safeCompanies.length}
@@ -518,7 +561,7 @@ function DetailsModal({
                 </ModalStatsGrid>
               )}
             </div>
-            <div className="border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800">
+            <div className="border-b border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800 sm:p-4">
               <div className="relative">
                 <Search
                   size={17}
@@ -532,7 +575,7 @@ function DetailsModal({
                 />
               </div>
             </div>
-            <div className="space-y-5 p-5">
+            <div className="space-y-4 p-3 sm:space-y-5 sm:p-5">
               {(type === "companies" || type === "active_companies") && (
                 <>
                   <SectionTitle
@@ -566,7 +609,6 @@ function DetailsModal({
   );
 }
 
-
 function CompanyDetailsModal({ company, details, loading, onClose }) {
   const dataCompany = details?.company || company || {};
   const admin = details?.admin || null;
@@ -582,12 +624,13 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
   const userList = details?.lists?.users || [];
   const invoiceList = details?.lists?.invoices || [];
   const paymentList = details?.lists?.payments || [];
+
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl">
         <div className="flex shrink-0 items-start justify-between border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800 sm:p-5">
           <div className="min-w-0">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700 sm:text-sm">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 sm:text-sm">
               <Building2 size={15} />
               Tenant Overview
             </div>
@@ -613,15 +656,15 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
             Loading company details...
           </div>
         ) : (
-          <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 sm:p-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm sm:h-16 sm:w-16">
-                  <Building2 size={28} />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm sm:h-16 sm:w-16">
+                  <Building2 size={26} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="max-w-full truncate text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
+                    <h3 className="max-w-full truncate text-lg font-semibold text-slate-900 dark:text-white sm:text-2xl">
                       {companyName}
                     </h3>
                     <StatusBadge status={dataCompany.status} />
@@ -629,7 +672,7 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
                   <p className="mt-2 line-clamp-2 text-sm font-medium text-slate-500 dark:text-slate-400">
                     {dataCompany.address || "Company address is not available."}
                   </p>
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
                     <CompactDetail
                       label="Company ID"
                       value={`#${dataCompany.id || "-"}`}
@@ -666,7 +709,7 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
                 </div>
               </div>
             </div>
-            <div className="grid gap-4 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               <InfoCard title="Company Admin" icon={<Users size={18} />}>
                 <InfoRow label="Name" value={admin?.name || "N/A"} />
                 <InfoRow label="Email" value={admin?.email || "N/A"} />
@@ -706,7 +749,7 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
               <button
                 type="button"
                 onClick={() => setDrilldownType("branches")}
-                className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
+                className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-blue-300 hover:bg-blue-50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 md:col-span-2 xl:col-span-1"
               >
                 <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                   <span className="rounded-lg bg-blue-50 p-2 text-blue-700">
@@ -732,7 +775,7 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
                 </div>
               </button>
             </div>
-            <div className="grid gap-4 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               <button
                 type="button"
                 onClick={() => setDrilldownType("users")}
@@ -796,7 +839,7 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
               <button
                 type="button"
                 onClick={() => setDrilldownType("subscriptions")}
-                className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
+                className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 md:col-span-2 xl:col-span-1"
               >
                 <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                   <span className="rounded-lg bg-indigo-50 p-2 text-indigo-700">
@@ -824,6 +867,7 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
           </div>
         )}
       </div>
+
       {drilldownType && (
         <DrilldownModal
           type={drilldownType}
@@ -839,21 +883,16 @@ function CompanyDetailsModal({ company, details, loading, onClose }) {
   );
 }
 
-
-
 function CompactDetail({ label, value }) {
   return (
-    <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-800/50">
-      <p className="text-sm font-semibold text-slate-400">{label}</p>
+    <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/50 sm:py-2.5">
+      <p className="text-xs font-semibold text-slate-400 sm:text-sm">{label}</p>
       <p className="mt-1 break-words text-sm font-medium text-slate-800 dark:text-slate-100">
         {value}
       </p>
     </div>
   );
 }
-
-
-
 
 function DrilldownModal({
   type,
@@ -939,20 +978,22 @@ function DrilldownModal({
       ]),
     },
   };
+
   const current = config[type];
   const [listSearch, setListSearch] = useState("");
   const filteredRows = current.rows.filter((row) =>
     row.join(" ").toLowerCase().includes(listSearch.toLowerCase()),
   );
+
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white p-5 dark:border-slate-800 dark:from-slate-800 dark:to-slate-900">
-          <div>
-            <div className="mb-2 inline-flex rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[88dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white p-4 dark:border-slate-800 dark:from-slate-800 dark:to-slate-900 sm:p-5">
+          <div className="min-w-0">
+            <div className="mb-2 inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 sm:text-sm">
               {current.rows.length} Records
             </div>
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+            <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
               {current.title}
             </h2>
             <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
@@ -963,14 +1004,14 @@ function DrilldownModal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="flex-1 overflow-auto bg-slate-50 p-4 dark:bg-slate-950">
+        <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-slate-50 p-3 dark:bg-slate-950 sm:p-4">
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="border-b border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="border-b border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4">
               <div className="relative">
                 <Search
                   size={17}
@@ -980,12 +1021,12 @@ function DrilldownModal({
                   value={listSearch}
                   onChange={(e) => setListSearch(e.target.value)}
                   placeholder={`Search ${current.title.toLowerCase()}...`}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pl-10 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:ring-blue-950/50"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 pl-10 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:ring-blue-950/50 sm:py-3"
                 />
               </div>
             </div>
             <div className="w-full overflow-x-auto">
-              <table className="w-full min-w-[900px] text-sm text-left [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+              <table className="w-full min-w-[720px] text-sm text-left [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
                 <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
                   <tr>
                     {current.headers.map((header) => (
@@ -1003,7 +1044,7 @@ function DrilldownModal({
                         {row.map((cell, cellIndex) => (
                           <td
                             key={cellIndex}
-                            className="p-4 font-medium text-slate-700 dark:text-slate-200"
+                            className="p-3 font-medium text-slate-700 dark:text-slate-200 sm:p-4"
                           >
                             {current.headers[cellIndex] === "Status" ? (
                               <StatusBadge status={cell} />
@@ -1030,8 +1071,6 @@ function DrilldownModal({
   );
 }
 
-
-
 function MiniInfo({ title, value }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800">
@@ -1045,8 +1084,6 @@ function MiniInfo({ title, value }) {
   );
 }
 
-
-
 function InfoCard({ title, icon, children }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
@@ -1059,12 +1096,12 @@ function InfoCard({ title, icon, children }) {
   );
 }
 
-
-
 function InfoRow({ label, value }) {
   return (
     <div className="flex items-center justify-between gap-3 text-sm">
-      <span className="text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="shrink-0 text-slate-500 dark:text-slate-400">
+        {label}
+      </span>
       <span className="min-w-0 break-words text-right font-medium text-slate-900 dark:text-white">
         {value}
       </span>
@@ -1072,36 +1109,33 @@ function InfoRow({ label, value }) {
   );
 }
 
-
-function ModalStatsGrid({ children }) {
+function ModalStatsGrid({ children, cols = "lg:grid-cols-4" }) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className={`grid grid-cols-2 gap-2.5 sm:gap-4 ${cols}`}>
       {children}
     </div>
   );
 }
 
-
-
 function ModalStatCard({ title, value, icon, className }) {
   return (
     <div
-      className={`min-h-[84px] rounded-xl border border-slate-200 p-4 dark:border-slate-800 ${className}`}
+      className={`min-h-[72px] rounded-xl border border-slate-200 p-3 dark:border-slate-800 sm:min-h-[84px] sm:p-4 ${className}`}
     >
-      <div className="flex h-full items-center justify-between gap-3">
+      <div className="flex h-full items-center justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold">{title}</p>
-          <h3 className="mt-2 truncate text-lg font-semibold">{value}</h3>
+          <p className="truncate text-xs font-semibold sm:text-sm">{title}</p>
+          <h3 className="mt-1.5 truncate text-base font-semibold sm:mt-2 sm:text-lg">
+            {value}
+          </h3>
         </div>
-        <div className="shrink-0 rounded-xl bg-white/70 p-2.5 dark:bg-slate-900/70">
+        <div className="hidden shrink-0 rounded-xl bg-white/70 p-2 dark:bg-slate-900/70 min-[400px]:block sm:p-2.5">
           {icon}
         </div>
       </div>
     </div>
   );
 }
-
-
 
 function CompaniesTable({ companies, onCompanyClick }) {
   return (
@@ -1115,19 +1149,19 @@ function CompaniesTable({ companies, onCompanyClick }) {
           onClick={() => onCompanyClick?.(company)}
           className="cursor-pointer border-t border-slate-100 transition hover:bg-blue-50 dark:border-slate-800 dark:hover:bg-slate-800"
         >
-          <td className="p-4 font-semibold text-slate-900 dark:text-white">
+          <td className="p-3 font-semibold text-slate-900 dark:text-white sm:p-4">
             {company.name || company.company_name || "-"}
           </td>
-          <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+          <td className="p-3 font-medium text-slate-600 dark:text-slate-300 sm:p-4">
             {company.email || "-"}
           </td>
-          <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+          <td className="p-3 font-medium text-slate-600 dark:text-slate-300 sm:p-4">
             {company.gst_number || "-"}
           </td>
-          <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+          <td className="p-3 font-medium text-slate-600 dark:text-slate-300 sm:p-4">
             {company.currency || "INR"}
           </td>
-          <td className="p-4">
+          <td className="p-3 sm:p-4">
             <StatusBadge status={company.status} />
           </td>
         </tr>
@@ -1135,8 +1169,6 @@ function CompaniesTable({ companies, onCompanyClick }) {
     />
   );
 }
-
-
 
 function RevenueTable({ payments }) {
   return (
@@ -1149,19 +1181,19 @@ function RevenueTable({ payments }) {
           key={payment.id}
           className="border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800"
         >
-          <td className="p-4 font-semibold text-slate-900 dark:text-white">
+          <td className="p-3 font-semibold text-slate-900 dark:text-white sm:p-4">
             {payment.company_name || "-"}
           </td>
-          <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+          <td className="p-3 font-medium text-slate-600 dark:text-slate-300 sm:p-4">
             {payment.plan_name || "-"}
           </td>
-          <td className="p-4 font-semibold text-emerald-600 dark:text-emerald-300">
+          <td className="p-3 font-semibold text-emerald-600 dark:text-emerald-300 sm:p-4">
             ₹ {Number(payment.amount || payment.paid_amount || 0).toFixed(2)}
           </td>
-          <td className="p-4">
+          <td className="p-3 sm:p-4">
             <StatusBadge status={payment.payment_status || "paid"} />
           </td>
-          <td className="p-4 font-medium text-slate-600 dark:text-slate-300">
+          <td className="p-3 font-medium text-slate-600 dark:text-slate-300 sm:p-4">
             {formatDate(payment.payment_date || payment.created_at)}
           </td>
         </tr>
@@ -1170,11 +1202,10 @@ function RevenueTable({ payments }) {
   );
 }
 
-
 function SectionTitle({ title, subtitle }) {
   return (
     <div>
-      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+      <h3 className="text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
         {title}
       </h3>
       <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
@@ -1184,12 +1215,11 @@ function SectionTitle({ title, subtitle }) {
   );
 }
 
-
 function ResponsiveTable({ headers, rows, emptyText, colSpan }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[780px] text-sm text-left [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
+        <table className="w-full min-w-[680px] text-sm text-left [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
           <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
             <tr>
               {headers.map((header) => (
@@ -1210,23 +1240,19 @@ function ResponsiveTable({ headers, rows, emptyText, colSpan }) {
   );
 }
 
-
-
 function TableHead({ title }) {
   return (
-    <th className="p-4 text-left text-sm font-semibold text-blue-800 dark:text-blue-200">
+    <th className="p-3 text-left text-sm font-semibold text-blue-800 dark:text-blue-200 sm:p-4">
       {title}
     </th>
   );
 }
 
-
-
 function EmptyRow({ colSpan, text }) {
   return (
     <tr>
-      <td colSpan={colSpan} className="p-10 text-center">
-        <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800">
+      <td colSpan={colSpan} className="p-6 text-center sm:p-10">
+        <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800 sm:p-6">
           <p className="font-semibold text-slate-700 dark:text-slate-200">
             {text}
           </p>
@@ -1238,8 +1264,6 @@ function EmptyRow({ colSpan, text }) {
     </tr>
   );
 }
-
-
 
 function StatusBadge({ status }) {
   const value = String(status || "active").toLowerCase();
@@ -1268,14 +1292,12 @@ function StatusBadge({ status }) {
   }
   return (
     <span
-      className={`inline-flex rounded-full border px-2.5 py-1 text-sm font-medium capitalize shadow-sm ${className}`}
+      className={`inline-flex shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium capitalize shadow-sm sm:text-sm ${className}`}
     >
       {status || "active"}
     </span>
   );
 }
-
-
 
 function formatDate(date) {
   if (!date) return "-";
@@ -1285,7 +1307,5 @@ function formatDate(date) {
     year: "numeric",
   });
 }
-
-
 
 export default SuperAdminDashboard;

@@ -479,7 +479,7 @@ function Dashboard() {
       <header className="flex flex-col justify-between gap-4 py-1 lg:flex-row lg:items-center">
         <div>
           <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+            <Building2 size={16} className="shrink-0" />
             Business workspace<span className="text-slate-300">/</span>
             <span className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-blue-600 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-300">
               {isSalesUser

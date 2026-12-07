@@ -1173,7 +1173,6 @@ function InvoiceModal({ invoice, onClose }) {
   );
 }
 
-
 function InvoiceTable({ invoices, onView }) {
   const list = getList(invoices);
   return (
@@ -1263,7 +1262,6 @@ function InvoiceTable({ invoices, onView }) {
     </div>
   );
 }
-
 
 function PaymentTable({ payments }) {
   const list = getList(payments);
@@ -1418,7 +1416,6 @@ function ResponsiveTable({ heads, rows, emptyText }) {
     </div>
   );
 }
-
 
 function Pagination({ page, totalPages, totalRecords, onPageChange }) {
   return (

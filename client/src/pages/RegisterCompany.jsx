@@ -179,8 +179,8 @@ function RegisterCompany() {
     }
   };
   return (
-    <div className="min-h-screen overflow-x-hidden bg-slate-50 p-3 sm:p-4 lg:h-dvh lg:overflow-hidden lg:p-5">
-      <div className="mx-auto grid min-h-[calc(100vh-24px)] w-full max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl sm:min-h-[calc(100vh-32px)] lg:h-[calc(100vh-40px)] lg:min-h-0 lg:grid-cols-[1.05fr_.95fr]">
+    <div className="h-dvh overflow-hidden bg-slate-50 p-2 sm:p-4 lg:p-5">
+      <div className="mx-auto grid h-full w-full max-w-6xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl lg:grid-cols-[1.05fr_.95fr]">
         <section className="relative hidden overflow-hidden bg-slate-950 p-8 text-white lg:block xl:p-10">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-600/25 blur-3xl" />
           <div className="absolute -bottom-28 left-10 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
@@ -228,28 +228,39 @@ function RegisterCompany() {
             </div>
           </div>
         </section>
-        <section className="flex min-h-full items-center overflow-y-auto px-4 py-6 sm:px-8 sm:py-8 lg:min-h-0 lg:overflow-hidden lg:px-9 lg:py-5">
+        <section className="flex min-h-0 items-center overflow-hidden px-4 py-3 sm:px-8 sm:py-8 lg:px-9 lg:py-5">
           <div className="mx-auto w-full max-w-md">
+            {/* Mobile/tablet platform name (left panel hidden on these screens) */}
+            <div className="mb-3 flex items-center gap-3 sm:mb-5 lg:hidden">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30 sm:h-11 sm:w-11">
+                <FileText size={20} />
+              </div>
+              <div className="min-w-0">
+                <h1 className="truncate text-lg font-semibold leading-tight text-slate-900">
+                  Smart Invoice
+                </h1>
+                <p className="text-xs text-slate-500">
+                  SaaS Billing Management
+                </p>
+              </div>
+            </div>
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-blue-700"
+              className="mb-2 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-blue-700 sm:mb-3"
             >
               <ArrowLeft size={16} />
               Back to login
             </button>
-            <div className="mb-3 text-center sm:text-left">
-              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm lg:hidden">
-                <FileText size={28} />
-              </div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+            <div className="mb-2 text-left sm:mb-3">
+              <div className="mb-3 hidden items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 sm:inline-flex">
                 <Building2 size={14} />
                 Company Signup
               </div>
-              <h2 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
+              <h2 className="text-xl font-semibold text-slate-900 sm:text-3xl">
                 Create Company Account
               </h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-1 text-sm leading-5 text-slate-500 sm:mt-2 sm:leading-6">
                 Step {step} of 2 —{" "}
                 {step === 1 ? "Company details" : "Admin details"}
               </p>
@@ -260,7 +271,11 @@ function RegisterCompany() {
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-2.5 sm:space-y-3.5"
+              noValidate
+            >
               {step === 1 ? (
                 <>
                   <Input
@@ -315,7 +330,7 @@ function RegisterCompany() {
                       error={errors.hq_branch_code}
                       required
                     />
-                    <p className="mb-3 text-xs leading-5 text-blue-700">
+                    <p className="mb-2 mt-1 text-xs leading-5 text-blue-700 sm:mb-3">
                       The company name will automatically be used as the Head
                       Office name.
                     </p>
@@ -323,7 +338,7 @@ function RegisterCompany() {
                   <button
                     type="button"
                     onClick={goNext}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:py-3.5"
                   >
                     Continue
                     <ArrowRight size={18} />
@@ -403,18 +418,18 @@ function RegisterCompany() {
                     }
                     required
                   />
-                  <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-3 pt-1">
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="rounded-xl border border-slate-200 bg-white py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      className="rounded-xl border border-slate-200 bg-white py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:py-3.5"
                     >
                       Back
                     </button>
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400"
+                      className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-400 sm:py-3.5"
                     >
                       {loading ? "Creating..." : "Create Account"}
                       {!loading && <ArrowRight size={18} />}
@@ -446,7 +461,7 @@ function Input({
     <div className="relative">
       <label
         htmlFor={name}
-        className="mb-1.5 block text-xs font-medium text-slate-700"
+        className="mb-1 block text-xs font-medium text-slate-700 sm:mb-1.5"
       >
         {label}
         {required && <span className="ml-0.5 text-red-500">*</span>}
@@ -465,7 +480,7 @@ function Input({
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${name}-error` : undefined}
-          className={`w-full rounded-xl border bg-white py-3 pl-11 text-sm font-normal text-slate-800 outline-none transition focus:ring-2 ${
+          className={`w-full rounded-xl border bg-white py-2.5 pl-11 text-sm font-normal text-slate-800 outline-none transition focus:ring-2 sm:py-3 ${
             rightIcon ? "pr-12" : "pr-3"
           } ${
             error
@@ -490,7 +505,7 @@ function Input({
         )}
       </div>
       {!error && helper ? (
-        <p className="mt-1 text-xs font-medium leading-5 text-slate-400">
+        <p className="mt-1 hidden text-xs font-medium leading-5 text-slate-400 sm:block">
           {helper}
         </p>
       ) : null}

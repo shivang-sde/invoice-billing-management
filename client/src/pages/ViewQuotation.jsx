@@ -18,7 +18,6 @@ import {
   Pencil,
 } from "lucide-react";
 
-
 const DEFAULT_TEMPLATE = {
   show_logo: true,
   show_company_gst_pan: true,
@@ -34,7 +33,6 @@ const DEFAULT_TEMPLATE = {
   show_qr_code: false,
 };
 
-
 const ALLOWED_STATUS_OPTIONS = [
   { value: "draft", label: "Draft" },
   { value: "sent", label: "Sent" },
@@ -44,14 +42,12 @@ const ALLOWED_STATUS_OPTIONS = [
   { value: "cancelled", label: "Cancelled" },
 ];
 
-
 const BLOCKED_CONVERT_STATUSES = [
   "converted",
   "cancelled",
   "rejected",
   "expired",
 ];
-
 
 const BLOCKED_EMAIL_STATUSES = ["cancelled", "converted"];
 function safeJson(value) {
@@ -66,7 +62,6 @@ function safeJson(value) {
   return value || {};
 }
 
-
 function safeTemplate(snapshot) {
   const parsed = safeJson(snapshot);
   return {
@@ -75,14 +70,11 @@ function safeTemplate(snapshot) {
   };
 }
 
-
 function safeArray(value) {
   return Array.isArray(value) ? value : [];
 }
 
-
 function ViewQuotation() {
-
   const { id } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -109,7 +101,6 @@ function ViewQuotation() {
   const [downloading, setDownloading] = useState(false);
   const [pushingToCrm, setPushingToCrm] = useState(false);
 
-
   const fetchQuotation = async () => {
     try {
       setLoading(true);
@@ -129,7 +120,6 @@ function ViewQuotation() {
     fetchQuotation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
-
 
   const updateStatus = async (status) => {
     if (!quotation || quotation.status === status) return;
@@ -158,7 +148,6 @@ function ViewQuotation() {
       setStatusUpdating(false);
     }
   };
-
 
   const confirmAction = ({ title, description, confirmText, onConfirm }) => {
     toast(
@@ -201,7 +190,6 @@ function ViewQuotation() {
     );
   };
 
-
   const convertToInvoice = async () => {
     if (!quotation) return;
     if (BLOCKED_CONVERT_STATUSES.includes(quotation.status)) {
@@ -234,7 +222,6 @@ function ViewQuotation() {
     });
   };
 
-
   const sendQuotationEmail = async () => {
     if (!quotation) return;
     if (BLOCKED_EMAIL_STATUSES.includes(quotation.status)) {
@@ -255,7 +242,6 @@ function ViewQuotation() {
       setSendingEmail(false);
     }
   };
-
 
   const downloadQuotationPdf = async () => {
     if (!quotation) return;
@@ -284,7 +270,6 @@ function ViewQuotation() {
     }
   };
 
-
   const handlePushToCrm = async () => {
     if (!quotation || pushingToCrm) return;
     try {
@@ -303,18 +288,15 @@ function ViewQuotation() {
     }
   };
 
-
   const snapshot = useMemo(
     () => safeJson(quotation?.billing_template_snapshot),
     [quotation],
   );
 
-
   const template = useMemo(
     () => safeTemplate(quotation?.billing_template_snapshot),
     [quotation],
   );
-
 
   const rendererCompany = useMemo(() => {
     const company = snapshot.company || {};
@@ -373,7 +355,6 @@ function ViewQuotation() {
     );
   }
 
-
   if (!quotation) {
     return (
       <div className="w-full rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
@@ -397,7 +378,6 @@ function ViewQuotation() {
       </div>
     );
   }
-
 
   const canEdit = ["draft", "sent"].includes(quotation.status);
   const canConvert = !BLOCKED_CONVERT_STATUSES.includes(quotation.status);
@@ -801,7 +781,6 @@ function StatusDropdown({ value, onChange, disabled = false }) {
   );
 }
 
-
 function StatusBadge({ status }) {
   const styles = {
     draft: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
@@ -826,6 +805,5 @@ function StatusBadge({ status }) {
     </span>
   );
 }
-
 
 export default ViewQuotation;

@@ -213,15 +213,15 @@ function AuditLogs() {
     }
   };
   return (
-    <div className="w-full min-w-0 space-y-5 overflow-x-hidden text-slate-900 dark:text-slate-100">
+    <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-hidden text-slate-900 dark:text-slate-100 sm:space-y-5">
       <div className="px-1">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-              <ShieldCheck size={17} />
+            <div className="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
+              <ShieldCheck size={17} className="shrink-0" />
               Workspace / Audit Logs
             </div>
-            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
               Activity History
             </h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -229,15 +229,15 @@ function AuditLogs() {
               activities.
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
               <Activity size={16} />
               {pagination.total || 0} Audit Logs
             </div>
             <button
               type="button"
               onClick={handleExportCSV}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+              className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 sm:w-auto"
             >
               <Download size={16} />
               Export CSV
@@ -245,8 +245,8 @@ function AuditLogs() {
           </div>
         </div>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="border-b border-slate-200 p-4 dark:border-slate-800">
+      <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-slate-200 p-3 dark:border-slate-800 sm:p-4">
           <div className="flex flex-col gap-4">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -287,40 +287,47 @@ function AuditLogs() {
                 placeholder="All Modules"
                 searchable
               />
-              <input
-                type="date"
-                name="from_date"
-                value={filters.from_date}
-                onChange={handleFilterChange}
-                className="input"
-              />
-              <input
-                type="date"
-                name="to_date"
-                value={filters.to_date}
-                onChange={handleFilterChange}
-                className="input"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  setPage(1);
-                  fetchLogs(filters, 1);
-                }}
-                disabled={loading}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <Filter size={15} />
-                {loading ? "Loading..." : "Apply"}
-              </button>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-3 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
-              >
-                <RotateCcw size={15} />
-                Reset
-              </button>
+              {/* Dates stay side-by-side on mobile to save height */}
+              <div className="grid min-w-0 grid-cols-2 gap-3 sm:col-span-2 xl:contents">
+                <input
+                  type="date"
+                  name="from_date"
+                  aria-label="From date"
+                  value={filters.from_date}
+                  onChange={handleFilterChange}
+                  className="input min-w-0"
+                />
+                <input
+                  type="date"
+                  name="to_date"
+                  aria-label="To date"
+                  value={filters.to_date}
+                  onChange={handleFilterChange}
+                  className="input min-w-0"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:col-span-2 xl:contents">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPage(1);
+                    fetchLogs(filters, 1);
+                  }}
+                  disabled={loading}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Filter size={15} />
+                  {loading ? "Loading..." : "Apply"}
+                </button>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-3 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
+                >
+                  <RotateCcw size={15} />
+                  Reset
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -394,6 +401,42 @@ function AuditLogs() {
     </div>
   );
 }
+
+// Shared bits for table row and mobile card
+function IpDevice({ log }) {
+  const device = String(log.user_agent || "").trim() || "Device not recorded";
+  return (
+    <div className="min-w-0 space-y-1">
+      <p className="flex items-center gap-2">
+        <Globe size={14} className="shrink-0" />
+        <span className="min-w-0 break-all">
+          {String(log.ip_address || "").trim() || "Not recorded"}
+        </span>
+      </p>
+      <p className="flex items-start gap-2">
+        <Monitor size={14} className="mt-0.5 shrink-0" />
+        <span className="block min-w-0 max-w-[320px] truncate" title={device}>
+          {device}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+function ActionBadge({ action, getActionClass, getActionIcon, formatLabel }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium shadow-sm ${getActionClass(
+        action,
+      )}`}
+    >
+      {getActionIcon(action)}
+      {formatLabel(action)}
+    </span>
+  );
+}
+
+// Below xl: cards. At xl and above: normal table.
 function AuditTable({
   logs,
   formatDate,
@@ -403,144 +446,226 @@ function AuditTable({
   setViewLog,
 }) {
   return (
-    <div className="w-full overflow-x-auto">
-      <table className="w-full min-w-[1180px] text-left text-sm [&_th]:whitespace-nowrap [&_td:not(:nth-child(7))]:whitespace-nowrap">
-        <thead className="border-b border-blue-200 bg-blue-50 dark:border-blue-900/60 dark:bg-blue-950/40">
-          <tr>
-            {[
-              "Date",
-              "User",
-              "Role",
-              "Company",
-              "Module",
-              "Action",
-              "Description",
-              "IP / Device",
-              "View",
-            ].map((head) => (
-              <th
-                key={head}
-                scope="col"
-                className="whitespace-nowrap px-4 py-4 text-left text-sm font-semibold text-blue-800 first:pl-5 last:pr-5 dark:text-blue-200"
-              >
-                {head}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {logs.map((log) => (
-            <tr
-              key={log.id}
-              className="border-t border-slate-100 align-top transition hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
-            >
-              <td className="whitespace-nowrap p-4 font-medium text-slate-600 dark:text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Clock size={15} />
-                  {formatDate(log.created_at)}
+    <>
+      {/* Mobile / tablet: cards */}
+      <div className="grid grid-cols-1 gap-3 p-3 sm:p-4 md:grid-cols-2 xl:hidden">
+        {logs.map((log) => (
+          <div
+            key={log.id}
+            className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"
+          >
+            <div className="flex min-w-0 items-start justify-between gap-3">
+              <div className="flex min-w-0 items-start gap-2.5">
+                <div className="shrink-0 rounded-lg bg-blue-50 p-2 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+                  <User size={15} />
                 </div>
-              </td>
-              <td className="whitespace-nowrap p-4">
-                <div className="flex items-start gap-2">
-                  <div className="rounded-lg bg-blue-50 p-2 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
-                    <User size={15} />
-                  </div>
-                  <div>
-                    <p className="font-medium text-slate-900 dark:text-white">
-                      {log.user_name || "-"}
-                    </p>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                      {log.user_email || ""}
-                    </p>
-                  </div>
+                <div className="min-w-0">
+                  <p className="break-words font-medium text-slate-900 dark:text-white">
+                    {log.user_name || "-"}
+                  </p>
+                  <p className="break-all text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {log.user_email || ""}
+                  </p>
                 </div>
-              </td>
-              <td className="whitespace-nowrap p-4">
-                <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              </div>
+              <ActionBadge
+                action={log.action}
+                getActionClass={getActionClass}
+                getActionIcon={getActionIcon}
+                formatLabel={formatLabel}
+              />
+            </div>
+
+            <p className="mt-3 break-words text-sm leading-6 text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300">
+              {log.description || "-"}
+            </p>
+
+            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
+              <div className="col-span-2 flex items-center gap-2 font-medium text-slate-600 dark:text-slate-300">
+                <Clock size={15} className="shrink-0" />
+                {formatDate(log.created_at)}
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Module
+                </p>
+                <p className="mt-1 break-words font-medium text-slate-900 dark:text-white">
+                  {formatLabel(log.module_name)}
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Role
+                </p>
+                <span className="mt-1 inline-flex rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   {formatLabel(log.role)}
                 </span>
-              </td>
-              <td className="whitespace-nowrap p-4 font-medium text-slate-600 dark:text-slate-300">
-                <div className="flex items-center gap-2">
+              </div>
+              <div className="col-span-2 min-w-0">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Company
+                </p>
+                <p className="mt-1 flex items-center gap-2 break-words font-medium text-slate-600 dark:text-slate-300">
                   <Building2
                     size={15}
-                    className="text-slate-400 dark:text-slate-500"
+                    className="shrink-0 text-slate-400 dark:text-slate-500"
                   />
                   {log.company_name || "-"}
-                </div>
-              </td>
-              <td className="whitespace-nowrap p-4 font-medium text-slate-900 dark:text-white">
-                {formatLabel(log.module_name)}
-              </td>
-              <td className="whitespace-nowrap p-4">
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium shadow-sm ${getActionClass(
-                    log.action,
-                  )}`}
-                >
-                  {getActionIcon(log.action)}
-                  {formatLabel(log.action)}
-                </span>
-              </td>
-              <td className="w-[320px] min-w-[320px] p-4 font-medium text-slate-600 dark:text-slate-300">
-                <p className="w-[288px] whitespace-normal break-words leading-6 [overflow-wrap:anywhere]">
-                  {log.description || "-"}
                 </p>
-              </td>
-              <td className="p-4 text-sm font-normal text-slate-600 dark:text-slate-300">
-                <div className="space-y-1">
-                  <p className="flex items-center gap-2">
-                    <Globe size={14} />
-                    {String(log.ip_address || "").trim() || "Not recorded"}
-                  </p>
-                  <p className="flex items-start gap-2">
-                    <Monitor size={14} className="mt-0.5 shrink-0" />
-                    <span
-                      className="block max-w-[320px] truncate"
-                      title={
-                        String(log.user_agent || "").trim() ||
-                        "Device not recorded"
-                      }
-                    >
-                      {String(log.user_agent || "").trim() ||
-                        "Device not recorded"}
-                    </span>
-                  </p>
-                </div>
-              </td>
-              <td className="whitespace-nowrap p-4">
-                <button
-                  type="button"
-                  onClick={() => setViewLog(log)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700 shadow-sm transition hover:bg-blue-100 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950"
-                >
-                  <Eye size={14} />
-                  View
-                </button>
-              </td>
-            </tr>
-          ))}
-          {logs.length === 0 && (
+              </div>
+            </div>
+
+            <div className="mt-3 border-t border-slate-100 pt-3 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
+              <IpDevice log={log} />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setViewLog(log)}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 shadow-sm transition hover:bg-blue-100 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950"
+            >
+              <Eye size={14} />
+              View details
+            </button>
+          </div>
+        ))}
+
+        {logs.length === 0 && (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center dark:border-slate-700 dark:bg-slate-950 md:col-span-2">
+            <Activity
+              className="mx-auto text-slate-400 dark:text-slate-500"
+              size={34}
+            />
+            <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
+              No audit logs found
+            </p>
+            <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+              Try changing filters or date range.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop: table */}
+      <div className="hidden w-full overflow-x-auto xl:block">
+        <table className="w-full min-w-[1180px] text-left text-sm [&_th]:whitespace-nowrap [&_td:not(:nth-child(7))]:whitespace-nowrap">
+          <thead className="border-b border-blue-200 bg-blue-50 dark:border-blue-900/60 dark:bg-blue-950/40">
             <tr>
-              <td colSpan="9" className="p-10 text-center">
-                <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-950">
-                  <Activity
-                    className="mx-auto text-slate-400 dark:text-slate-500"
-                    size={34}
-                  />
-                  <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
-                    No audit logs found
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Try changing filters or date range.
-                  </p>
-                </div>
-              </td>
+              {[
+                "Date",
+                "User",
+                "Role",
+                "Company",
+                "Module",
+                "Action",
+                "Description",
+                "IP / Device",
+                "View",
+              ].map((head) => (
+                <th
+                  key={head}
+                  scope="col"
+                  className="whitespace-nowrap px-4 py-4 text-left text-sm font-semibold text-blue-800 first:pl-5 last:pr-5 dark:text-blue-200"
+                >
+                  {head}
+                </th>
+              ))}
             </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {logs.map((log) => (
+              <tr
+                key={log.id}
+                className="border-t border-slate-100 align-top transition hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
+              >
+                <td className="whitespace-nowrap p-4 font-medium text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <Clock size={15} />
+                    {formatDate(log.created_at)}
+                  </div>
+                </td>
+                <td className="whitespace-nowrap p-4">
+                  <div className="flex items-start gap-2">
+                    <div className="rounded-lg bg-blue-50 p-2 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+                      <User size={15} />
+                    </div>
+                    <div>
+                      <p className="font-medium text-slate-900 dark:text-white">
+                        {log.user_name || "-"}
+                      </p>
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        {log.user_email || ""}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+                <td className="whitespace-nowrap p-4">
+                  <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    {formatLabel(log.role)}
+                  </span>
+                </td>
+                <td className="whitespace-nowrap p-4 font-medium text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <Building2
+                      size={15}
+                      className="text-slate-400 dark:text-slate-500"
+                    />
+                    {log.company_name || "-"}
+                  </div>
+                </td>
+                <td className="whitespace-nowrap p-4 font-medium text-slate-900 dark:text-white">
+                  {formatLabel(log.module_name)}
+                </td>
+                <td className="whitespace-nowrap p-4">
+                  <ActionBadge
+                    action={log.action}
+                    getActionClass={getActionClass}
+                    getActionIcon={getActionIcon}
+                    formatLabel={formatLabel}
+                  />
+                </td>
+                <td className="w-[320px] min-w-[320px] p-4 font-medium text-slate-600 dark:text-slate-300">
+                  <p className="w-[288px] whitespace-normal break-words leading-6 [overflow-wrap:anywhere]">
+                    {log.description || "-"}
+                  </p>
+                </td>
+                <td className="p-4 text-sm font-normal text-slate-600 dark:text-slate-300">
+                  <IpDevice log={log} />
+                </td>
+                <td className="whitespace-nowrap p-4">
+                  <button
+                    type="button"
+                    onClick={() => setViewLog(log)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700 shadow-sm transition hover:bg-blue-100 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950"
+                  >
+                    <Eye size={14} />
+                    View
+                  </button>
+                </td>
+              </tr>
+            ))}
+            {logs.length === 0 && (
+              <tr>
+                <td colSpan="9" className="p-10 text-center">
+                  <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-950">
+                    <Activity
+                      className="mx-auto text-slate-400 dark:text-slate-500"
+                      size={34}
+                    />
+                    <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
+                      No audit logs found
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+                      Try changing filters or date range.
+                    </p>
+                  </div>
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 function PaginationControls({ page, setPage, pagination, filters, fetchLogs }) {
@@ -551,8 +676,8 @@ function PaginationControls({ page, setPage, pagination, filters, fetchLogs }) {
     fetchLogs(filters, nextPage);
   };
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+    <div className="flex flex-col gap-3 border-t border-slate-200 p-3 dark:border-slate-800 sm:p-4 md:flex-row md:items-center md:justify-between">
+      <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-left">
         Page {pagination.page || page} of {totalPages} · {pagination.total || 0}{" "}
         total logs
       </p>
@@ -561,7 +686,7 @@ function PaginationControls({ page, setPage, pagination, filters, fetchLogs }) {
           type="button"
           disabled={page <= 1}
           onClick={() => goToPage(page - 1)}
-          className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:flex-none"
         >
           Previous
         </button>
@@ -569,7 +694,7 @@ function PaginationControls({ page, setPage, pagination, filters, fetchLogs }) {
           type="button"
           disabled={page >= totalPages}
           onClick={() => goToPage(page + 1)}
-          className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:flex-none"
         >
           Next
         </button>
@@ -586,14 +711,14 @@ function LogViewModal({
   onClose,
 }) {
   return (
-    <div className="fixed inset-0 z-[50000] flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.45)] dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex items-start justify-between border-b border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
-              <Activity size={26} />
+    <div className="fixed inset-0 z-[50000] flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-3">
+      <div className="flex max-h-[94dvh] w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.45)] dark:border-slate-700 dark:bg-slate-900 sm:max-h-[90dvh] sm:rounded-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 sm:h-16 sm:w-16">
+              <Activity size={24} />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 Audit Log Details
               </h2>
@@ -605,25 +730,24 @@ function LogViewModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            aria-label="Close dialog"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="overflow-y-auto overflow-x-hidden bg-white p-5 dark:bg-slate-900">
+        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] dark:bg-slate-900 sm:p-5">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <ViewField label="Date" value={formatDate(log.created_at)} />
             <ViewField
               label="Action"
               value={
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm ${getActionClass(
-                    log.action,
-                  )}`}
-                >
-                  {getActionIcon(log.action)}
-                  {formatLabel(log.action)}
-                </span>
+                <ActionBadge
+                  action={log.action}
+                  getActionClass={getActionClass}
+                  getActionIcon={getActionIcon}
+                  formatLabel={formatLabel}
+                />
               }
             />
             <ViewField label="Module" value={formatLabel(log.module_name)} />
@@ -656,11 +780,11 @@ function LogViewModal({
 }
 function ViewField({ label, value, full = false }) {
   return (
-    <div className={full ? "md:col-span-2" : ""}>
+    <div className={`min-w-0 ${full ? "md:col-span-2" : ""}`}>
       <p className="mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
         {label}
       </p>
-      <div className="min-h-[44px] break-words rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+      <div className="min-h-[44px] break-words rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700 [overflow-wrap:anywhere] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
         {value || "-"}
       </div>
     </div>
@@ -692,7 +816,11 @@ function CustomSelect({
     const dropdownHeight = searchable
       ? 330
       : Math.min(options.length * 46 + 20, 260);
-    const dropdownWidth = Math.max(rect.width, 220);
+    // Never wider than the screen on small devices
+    const dropdownWidth = Math.min(
+      Math.max(rect.width, 220),
+      viewportWidth - 24,
+    );
     const left = Math.min(
       Math.max(12, rect.left),
       viewportWidth - dropdownWidth - 12,

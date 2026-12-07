@@ -23,9 +23,11 @@ import {
   PartyPopper,
 } from "lucide-react";
 import api from "../services/api";
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL
   ? import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, "")
   : "http://localhost:5000";
+
 const EMPTY_FORM = {
   occasion_name: "",
   email_subject: "",
@@ -34,6 +36,7 @@ const EMPTY_FORM = {
   send_at: "",
   repeat_type: "one_time",
 };
+
 const STATUS_OPTIONS = [
   { value: "all", label: "All statuses" },
   { value: "draft", label: "Draft" },
@@ -43,6 +46,7 @@ const STATUS_OPTIONS = [
   { value: "failed", label: "Failed" },
   { value: "cancelled", label: "Cancelled" },
 ];
+
 const STATUS_STYLES = {
   draft:
     "border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
@@ -58,13 +62,17 @@ const STATUS_STYLES = {
   cancelled:
     "border-slate-200 bg-slate-100 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400",
 };
+
 // Dashboard jaisa common text/input styles
 const LABEL_CLASS =
   "mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300";
+
 const INPUT_CLASS =
   "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-blue-500 dark:focus:ring-blue-950/50";
+
 const VIEW_LABEL_CLASS =
   "text-sm font-medium text-slate-500 dark:text-slate-400";
+
 const createBulkRow = () => ({
   localId: `${Date.now()}-${Math.random()}`,
   occasion_name: "",
@@ -74,6 +82,7 @@ const createBulkRow = () => ({
   time: "09:00",
   banner_path: null,
 });
+
 const getStoredUser = () => {
   try {
     return JSON.parse(localStorage.getItem("user"));
@@ -81,10 +90,12 @@ const getStoredUser = () => {
     return null;
   }
 };
+
 const toDateTimeInput = (value) => {
   if (!value) return "";
   return String(value).replace(" ", "T").slice(0, 16);
 };
+
 const formatDateTime = (value) => {
   if (!value) return "Not scheduled";
   const date = new Date(String(value).replace(" ", "T"));
@@ -97,18 +108,20 @@ const formatDateTime = (value) => {
     minute: "2-digit",
   });
 };
+
 const getAssetUrl = (value) => {
   if (!value) return null;
   if (value.startsWith("http")) return value;
   return `${BASE_URL}${value}`;
 };
+
 function StatusBadge({ status }) {
   const label = String(status || "draft")
     .replaceAll("_", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
   return (
     <span
-      className={`inline-flex items-center whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium ${
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium sm:px-3 sm:py-1.5 sm:text-sm ${
         STATUS_STYLES[status] || STATUS_STYLES.draft
       }`}
     >
@@ -116,6 +129,7 @@ function StatusBadge({ status }) {
     </span>
   );
 }
+
 function Modal({ open, title, description, wide = false, onClose, children }) {
   if (!open) return null;
   return (
@@ -123,16 +137,16 @@ function Modal({ open, title, description, wide = false, onClose, children }) {
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[100000] flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[100000] flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-6"
     >
       <div
-        className={`flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 ${
+        className={`flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl ${
           wide ? "max-w-6xl" : "max-w-2xl"
         }`}
       >
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 p-5 dark:border-slate-700">
-          <div>
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 p-4 dark:border-slate-700 sm:gap-4 sm:p-5">
+          <div className="min-w-0">
+            <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
               {title}
             </h2>
             {description ? (
@@ -144,17 +158,20 @@ function Modal({ open, title, description, wide = false, onClose, children }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="shrink-0 rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             aria-label="Close"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="min-h-0 overflow-y-auto p-5 sm:p-6">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+          {children}
+        </div>
       </div>
     </div>
   );
 }
+
 const confirmWithToast = ({
   title,
   message,
@@ -212,6 +229,7 @@ const confirmWithToast = ({
     );
   });
 };
+
 function SummaryCard({ title, value, icon, color }) {
   const tone = color.includes("emerald")
     ? "border-emerald-200 from-emerald-50 dark:border-emerald-900 dark:from-emerald-950/40"
@@ -222,20 +240,96 @@ function SummaryCard({ title, value, icon, color }) {
         : "border-blue-200 from-blue-50 dark:border-blue-900 dark:from-blue-950/40";
   return (
     <div
-      className={`flex min-w-0 items-start gap-4 rounded-xl border bg-gradient-to-br to-white p-5 shadow-sm dark:to-slate-900 ${tone}`}
+      className={`flex min-w-0 items-center gap-3 rounded-xl border bg-gradient-to-br to-white p-4 shadow-sm dark:to-slate-900 sm:items-start sm:gap-4 sm:p-5 ${tone}`}
     >
-      <span className={`shrink-0 rounded-xl p-3 ${color}`}>{icon}</span>
+      <span className={`shrink-0 rounded-xl p-2.5 sm:p-3 ${color}`}>
+        {icon}
+      </span>
       <div className="min-w-0">
         <p className="text-sm font-medium leading-5 text-slate-600 dark:text-slate-300">
           {title}
         </p>
-        <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+        <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:mt-2 sm:text-3xl">
           {value}
         </p>
       </div>
     </div>
   );
 }
+
+function GreetingActions({ greeting, onView, onEdit, onCancel, onDelete }) {
+  const canEdit = [
+    "draft",
+    "scheduled",
+    "failed",
+    "cancelled",
+    "sent",
+    "partially_sent",
+  ].includes(greeting.status);
+  const canCancel = ["draft", "scheduled"].includes(greeting.status);
+  const canDelete = ["draft", "failed", "cancelled"].includes(greeting.status);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => onView(greeting)}
+        className="rounded-lg bg-blue-50 p-2 text-blue-600 transition hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300"
+        title="View"
+        aria-label="View"
+      >
+        <Eye size={17} />
+      </button>
+      {canEdit ? (
+        <button
+          type="button"
+          onClick={() => onEdit(greeting)}
+          className="rounded-lg bg-indigo-50 p-2 text-indigo-600 transition hover:bg-indigo-100 dark:bg-indigo-950/40 dark:text-indigo-300"
+          title="Edit"
+          aria-label="Edit"
+        >
+          <Edit3 size={17} />
+        </button>
+      ) : null}
+      {canCancel ? (
+        <button
+          type="button"
+          onClick={() => onCancel(greeting)}
+          className="rounded-lg bg-amber-50 p-2 text-amber-700 transition hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300"
+          title="Cancel"
+          aria-label="Cancel"
+        >
+          <XCircle size={17} />
+        </button>
+      ) : null}
+      {canDelete ? (
+        <button
+          type="button"
+          onClick={() => onDelete(greeting)}
+          className="rounded-lg bg-red-50 p-2 text-red-600 transition hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300"
+          title="Delete"
+          aria-label="Delete"
+        >
+          <Trash2 size={17} />
+        </button>
+      ) : null}
+    </>
+  );
+}
+
+function GreetingThumb({ greeting }) {
+  return greeting.banner_path ? (
+    <img
+      src={getAssetUrl(greeting.banner_path)}
+      alt={greeting.occasion_name}
+      className="h-11 w-11 shrink-0 rounded-xl border border-slate-200 object-cover dark:border-slate-700"
+    />
+  ) : (
+    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
+      <Mail size={19} />
+    </div>
+  );
+}
+
 function Greetings() {
   const user = useMemo(() => getStoredUser(), []);
   const role = user?.role;
@@ -250,19 +344,23 @@ function Greetings() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [page, setPage] = useState(1);
+
   const [pagination, setPagination] = useState({
     total: 0,
     totalPages: 1,
   });
+
   const [singleModalOpen, setSingleModalOpen] = useState(false);
   const [bulkModalOpen, setBulkModalOpen] = useState(false);
   const [viewGreeting, setViewGreeting] = useState(null);
   const [editingGreeting, setEditingGreeting] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [bulkRows, setBulkRows] = useState([createBulkRow()]);
+
   const recipientLabel = isSuperAdmin
     ? "All active and inactive Company Admins"
     : "All active and inactive Customers of your company";
+
   const fetchRecipientCount = useCallback(async () => {
     try {
       const response = await api.get("/greetings/recipient-count");
@@ -271,6 +369,7 @@ function Greetings() {
       console.error(error);
     }
   }, []);
+
   const fetchGreetings = useCallback(
     async (showRefreshLoader = false) => {
       try {
@@ -303,6 +402,7 @@ function Greetings() {
     },
     [page, search, statusFilter],
   );
+
   useEffect(() => {
     if (!hasAccess) return;
     const timer = setTimeout(() => {
@@ -310,14 +410,17 @@ function Greetings() {
     }, 250);
     return () => clearTimeout(timer);
   }, [fetchGreetings, hasAccess]);
+
   useEffect(() => {
     if (hasAccess) {
       fetchRecipientCount();
     }
   }, [fetchRecipientCount, hasAccess]);
+
   useEffect(() => {
     setPage(1);
   }, [search, statusFilter]);
+
   const currentPageStats = useMemo(() => {
     return greetings.reduce(
       (result, greeting) => {
@@ -331,6 +434,7 @@ function Greetings() {
       { scheduled: 0, sent: 0, failed: 0 },
     );
   }, [greetings]);
+
   const summaryCards = [
     {
       title: "Total Greetings",
@@ -360,11 +464,13 @@ function Greetings() {
         "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300",
     },
   ];
+
   const openCreateModal = () => {
     setEditingGreeting(null);
     setForm(EMPTY_FORM);
     setSingleModalOpen(true);
   };
+
   const openEditModal = (greeting) => {
     setEditingGreeting(greeting);
     setForm({
@@ -377,12 +483,14 @@ function Greetings() {
     });
     setSingleModalOpen(true);
   };
+
   const closeSingleModal = () => {
     if (saving || uploadingBanner === "single") return;
     setSingleModalOpen(false);
     setEditingGreeting(null);
     setForm(EMPTY_FORM);
   };
+
   const uploadBanner = async (file) => {
     if (!file) return null;
     const formData = new FormData();
@@ -390,6 +498,7 @@ function Greetings() {
     const response = await api.post("/greetings/banner", formData);
     return response.data?.banner_path || null;
   };
+
   const handleSingleBannerUpload = async (file) => {
     if (!file) return;
     try {
@@ -409,6 +518,7 @@ function Greetings() {
       setUploadingBanner(null);
     }
   };
+
   const saveSingleGreeting = async (status) => {
     if (saving) return;
     if (!form.occasion_name.trim()) {
@@ -459,6 +569,7 @@ function Greetings() {
       setSaving(false);
     }
   };
+
   const updateBulkRow = (localId, field, value) => {
     setBulkRows((rows) =>
       rows.map((row) =>
@@ -466,15 +577,18 @@ function Greetings() {
       ),
     );
   };
+
   const addBulkRow = () => {
     setBulkRows((rows) => [...rows, createBulkRow()]);
   };
+
   const removeBulkRow = (localId) => {
     setBulkRows((rows) => {
       if (rows.length === 1) return rows;
       return rows.filter((row) => row.localId !== localId);
     });
   };
+
   const handleBulkBannerUpload = async (localId, file) => {
     if (!file) return;
     try {
@@ -491,6 +605,7 @@ function Greetings() {
       setUploadingBanner(null);
     }
   };
+
   const saveBulkGreetings = async (status) => {
     if (saving) return;
     const invalidIndex = bulkRows.findIndex(
@@ -500,6 +615,7 @@ function Greetings() {
         !row.email_message.trim() ||
         (status === "scheduled" && (!row.date || !row.time)),
     );
+
     if (invalidIndex !== -1) {
       toast.error(`Complete all required fields.`);
       return;
@@ -518,6 +634,7 @@ function Greetings() {
           status,
         })),
       };
+
       const response = await api.post("/greetings/bulk", payload);
       toast.success(
         response.data?.message ||
@@ -534,6 +651,7 @@ function Greetings() {
       setSaving(false);
     }
   };
+
   const cancelGreeting = async (greeting) => {
     const confirmed = await confirmWithToast({
       title: "Cancel greeting?",
@@ -550,6 +668,7 @@ function Greetings() {
       toast.error(error.response?.data?.message || "Unable to cancel greeting");
     }
   };
+
   const deleteGreeting = async (greeting) => {
     const confirmed = await confirmWithToast({
       title: "Delete greeting permanently?",
@@ -557,6 +676,7 @@ function Greetings() {
       confirmLabel: "Delete Greeting",
       confirmColor: "red",
     });
+
     if (!confirmed) return;
     try {
       await api.delete(`/greetings/${greeting.id}`);
@@ -570,6 +690,7 @@ function Greetings() {
       toast.error(error.response?.data?.message || "Unable to delete greeting");
     }
   };
+
   if (!hasAccess) {
     return (
       <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm font-semibold text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
@@ -577,29 +698,32 @@ function Greetings() {
       </div>
     );
   }
+
   return (
-    <div className="greetings-workspace w-full min-w-0 space-y-5">
+    <div className="greetings-workspace w-full min-w-0 max-w-full space-y-4 overflow-x-hidden sm:space-y-5">
       {/* HEADER */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="mb-2 text-sm text-slate-500">Share Greetings to all of your Customers</p>
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+      <div className="flex flex-col gap-4 px-1 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="mb-2 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+            <PartyPopper size={16} className="shrink-0" />
+            <span>Share Greetings to all of your Customers</span>
+          </div>
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white sm:text-2xl">
             Greetings & Occasions
           </h1>
-
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Create, manage and schedule greeting messages for special occasions.
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
           <button
             type="button"
             onClick={() => {
               setBulkRows([createBulkRow()]);
               setBulkModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 sm:w-auto"
           >
             <CalendarDays size={17} />
             Yearly Calendar
@@ -608,31 +732,34 @@ function Greetings() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 sm:w-auto"
           >
             <Plus size={17} />
             Create Greeting
           </button>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-sm text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-200">
+
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-3 text-sm text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-200 sm:gap-3 sm:px-4">
         <Users size={18} className="shrink-0" />
-        <p className="min-w-0 flex-1">
+        <p className="min-w-0 flex-1 basis-48">
           Recipients: <span className="font-medium">{recipientLabel}</span>
         </p>
-        <span className="rounded-full bg-white px-3 py-1 font-medium text-blue-700 dark:bg-blue-900 dark:text-blue-100">
+        <span className="whitespace-nowrap rounded-full bg-white px-3 py-1 font-medium text-blue-700 dark:bg-blue-900 dark:text-blue-100">
           {recipientCount} recipients
         </span>
       </div>
+
       {/* SUMMARY CARDS */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         {summaryCards.map((card) => (
           <SummaryCard key={card.title} {...card} />
         ))}
       </div>
-      {/* TABLE */}
+
+      {/* LIST */}
       <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-slate-200 p-3 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between sm:p-4">
           <div className="relative w-full sm:max-w-sm">
             <Search
               size={17}
@@ -645,11 +772,12 @@ function Greetings() {
               className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-700 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-blue-500 dark:focus:ring-blue-950/50"
             />
           </div>
-          <div className="flex gap-2">
+
+          <div className="flex w-full gap-2 sm:w-auto">
             <select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
-              className="min-w-40 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 sm:min-w-40 sm:flex-none"
             >
               {STATUS_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -657,11 +785,12 @@ function Greetings() {
                 </option>
               ))}
             </select>
+
             <button
               type="button"
               onClick={() => fetchGreetings(true)}
               disabled={refreshing}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
               title="Refresh"
               aria-label="Refresh"
             >
@@ -672,80 +801,120 @@ function Greetings() {
             </button>
           </div>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[980px] text-sm">
-            <thead className="bg-blue-50/70 text-blue-800 dark:bg-blue-950/30 dark:text-blue-200">
-              <tr>
-                <th className="p-4 text-left text-sm font-semibold">Occasion</th>
-                <th className="p-4 text-left text-sm font-semibold">Schedule</th>
-                <th className="p-4 text-left text-sm font-semibold">Repeat</th>
-                <th className="p-4 text-left text-sm font-semibold">Delivery</th>
-                <th className="p-4 text-left text-sm font-semibold">Status</th>
-                <th className="p-4 text-right text-sm font-semibold">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white dark:bg-slate-900">
-              {loading ? (
-                <tr>
-                  <td colSpan={6} className="p-8 text-center">
-                    <LoaderCircle
-                      className="mx-auto animate-spin text-blue-600"
-                      size={24}
+
+        {loading ? (
+          <div className="p-8 text-center">
+            <LoaderCircle
+              className="mx-auto animate-spin text-blue-600"
+              size={24}
+            />
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              Loading greetings...
+            </p>
+          </div>
+        ) : greetings.length === 0 ? (
+          <div className="p-8 text-center">
+            <Mail
+              className="mx-auto text-slate-300 dark:text-slate-600"
+              size={30}
+            />
+            <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
+              No greetings found
+            </p>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Create your first greeting or yearly occasion calendar.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Mobile / tablet: cards */}
+            <div className="divide-y divide-slate-100 dark:divide-slate-800 lg:hidden">
+              {greetings.map((greeting) => (
+                <div key={greeting.id} className="space-y-3 p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <GreetingThumb greeting={greeting} />
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-slate-900 dark:text-white">
+                          {greeting.occasion_name}
+                        </p>
+                        <p className="mt-0.5 truncate text-sm font-medium text-slate-500 dark:text-slate-400">
+                          {greeting.email_subject}
+                        </p>
+                      </div>
+                    </div>
+                    <StatusBadge status={greeting.status} />
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-950 sm:grid-cols-3">
+                    <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                      <CalendarDays size={15} className="shrink-0" />
+                      <span className="min-w-0 break-words">
+                        {formatDateTime(greeting.send_at)}
+                      </span>
+                    </div>
+                    <div className="capitalize text-slate-600 dark:text-slate-300">
+                      <span className="text-slate-400">Repeat: </span>
+                      {String(greeting.repeat_type || "one_time").replace(
+                        "_",
+                        " ",
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3 font-medium">
+                      <span className="text-emerald-600 dark:text-emerald-400">
+                        {greeting.sent_count || 0} sent
+                      </span>
+                      <span className="text-red-600 dark:text-red-400">
+                        {greeting.failed_count || 0} failed
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex justify-end gap-1.5">
+                    <GreetingActions
+                      greeting={greeting}
+                      onView={setViewGreeting}
+                      onEdit={openEditModal}
+                      onCancel={cancelGreeting}
+                      onDelete={deleteGreeting}
                     />
-                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                      Loading greetings...
-                    </p>
-                  </td>
-                </tr>
-              ) : greetings.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="p-8 text-center">
-                    <Mail
-                      className="mx-auto text-slate-300 dark:text-slate-600"
-                      size={30}
-                    />
-                    <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                      No greetings found
-                    </p>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                      Create your first greeting or yearly occasion calendar.
-                    </p>
-                  </td>
-                </tr>
-              ) : (
-                greetings.map((greeting) => {
-                  const canEdit = [
-                    "draft",
-                    "scheduled",
-                    "failed",
-                    "cancelled",
-                    "sent",
-                    "partially_sent",
-                  ].includes(greeting.status);
-                  const canCancel = ["draft", "scheduled"].includes(
-                    greeting.status,
-                  );
-                  const canDelete = ["draft", "failed", "cancelled"].includes(
-                    greeting.status,
-                  );
-                  return (
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop: table */}
+            <div className="hidden overflow-x-auto lg:block">
+              <table className="w-full min-w-[900px] text-sm">
+                <thead className="bg-blue-50/70 text-blue-800 dark:bg-blue-950/30 dark:text-blue-200">
+                  <tr>
+                    <th className="p-4 text-left text-sm font-semibold">
+                      Occasion
+                    </th>
+                    <th className="p-4 text-left text-sm font-semibold">
+                      Schedule
+                    </th>
+                    <th className="p-4 text-left text-sm font-semibold">
+                      Repeat
+                    </th>
+                    <th className="p-4 text-left text-sm font-semibold">
+                      Delivery
+                    </th>
+                    <th className="p-4 text-left text-sm font-semibold">
+                      Status
+                    </th>
+                    <th className="p-4 text-right text-sm font-semibold">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white dark:bg-slate-900">
+                  {greetings.map((greeting) => (
                     <tr
                       key={greeting.id}
                       className="border-t border-slate-100 transition hover:bg-blue-50/30 dark:border-slate-800 dark:hover:bg-slate-800/50"
                     >
                       <td className="p-4">
                         <div className="flex items-center gap-3">
-                          {greeting.banner_path ? (
-                            <img
-                              src={getAssetUrl(greeting.banner_path)}
-                              alt={greeting.occasion_name}
-                              className="h-11 w-11 shrink-0 rounded-xl border border-slate-200 object-cover dark:border-slate-700"
-                            />
-                          ) : (
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
-                              <Mail size={19} />
-                            </div>
-                          )}
+                          <GreetingThumb greeting={greeting} />
                           <div className="min-w-0">
                             <p className="max-w-56 truncate font-semibold text-slate-900 dark:text-white">
                               {greeting.occasion_name}
@@ -783,59 +952,25 @@ function Greetings() {
                       </td>
                       <td className="p-4">
                         <div className="flex justify-end gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setViewGreeting(greeting)}
-                            className="rounded-lg bg-blue-50 p-2 text-blue-600 transition hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300"
-                            title="View"
-                            aria-label="View"
-                          >
-                            <Eye size={17} />
-                          </button>
-                          {canEdit ? (
-                            <button
-                              type="button"
-                              onClick={() => openEditModal(greeting)}
-                              className="rounded-lg bg-indigo-50 p-2 text-indigo-600 transition hover:bg-indigo-100 dark:bg-indigo-950/40 dark:text-indigo-300"
-                              title="Edit"
-                              aria-label="Edit"
-                            >
-                              <Edit3 size={17} />
-                            </button>
-                          ) : null}
-                          {canCancel ? (
-                            <button
-                              type="button"
-                              onClick={() => cancelGreeting(greeting)}
-                              className="rounded-lg bg-amber-50 p-2 text-amber-700 transition hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300"
-                              title="Cancel"
-                              aria-label="Cancel"
-                            >
-                              <XCircle size={17} />
-                            </button>
-                          ) : null}
-                          {canDelete ? (
-                            <button
-                              type="button"
-                              onClick={() => deleteGreeting(greeting)}
-                              className="rounded-lg bg-red-50 p-2 text-red-600 transition hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300"
-                              title="Delete"
-                              aria-label="Delete"
-                            >
-                              <Trash2 size={17} />
-                            </button>
-                          ) : null}
+                          <GreetingActions
+                            greeting={greeting}
+                            onView={setViewGreeting}
+                            onEdit={openEditModal}
+                            onCancel={cancelGreeting}
+                            onDelete={deleteGreeting}
+                          />
                         </div>
                       </td>
                     </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-        <div className="flex flex-col gap-3 border-t border-slate-200 p-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        <div className="flex flex-col gap-3 border-t border-slate-200 p-3 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+          <p className="text-center text-sm font-medium text-slate-500 dark:text-slate-400 sm:text-left">
             Page {page} of {pagination.totalPages} · {pagination.total} total
           </p>
           <div className="flex gap-2">
@@ -843,7 +978,7 @@ function Greetings() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((current) => current - 1)}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 sm:flex-none"
             >
               <ChevronLeft size={16} /> Previous
             </button>
@@ -851,7 +986,7 @@ function Greetings() {
               type="button"
               disabled={page >= pagination.totalPages}
               onClick={() => setPage((current) => current + 1)}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 sm:flex-none"
             >
               Next <ChevronRight size={16} />
             </button>
@@ -918,7 +1053,7 @@ function Greetings() {
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
+            <div className="min-w-0">
               <label className={LABEL_CLASS}>Sending date and time</label>
               <input
                 type="datetime-local"
@@ -932,7 +1067,7 @@ function Greetings() {
                 className={INPUT_CLASS}
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <label className={LABEL_CLASS}>Repeat</label>
               <select
                 value={form.repeat_type}
@@ -956,7 +1091,7 @@ function Greetings() {
                 <img
                   src={getAssetUrl(form.banner_path)}
                   alt="Greeting banner"
-                  className="h-44 w-full object-cover"
+                  className="h-36 w-full object-cover sm:h-44"
                 />
                 <button
                   type="button"
@@ -973,7 +1108,7 @@ function Greetings() {
                 </button>
               </div>
             ) : (
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 px-4 py-8 text-center transition hover:border-blue-400 hover:bg-blue-50/50 dark:border-slate-700 dark:hover:bg-blue-950/20">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center transition hover:border-blue-400 hover:bg-blue-50/50 dark:border-slate-700 dark:hover:bg-blue-950/20 sm:py-8">
                 {uploadingBanner === "single" ? (
                   <LoaderCircle
                     className="animate-spin text-blue-600"
@@ -1033,6 +1168,7 @@ function Greetings() {
           </div>
         </div>
       </Modal>
+
       {/* BULK MODAL */}
       <Modal
         open={bulkModalOpen}
@@ -1049,7 +1185,7 @@ function Greetings() {
           {bulkRows.map((row, index) => (
             <div
               key={row.localId}
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950"
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-950 sm:p-4"
             >
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -1066,8 +1202,8 @@ function Greetings() {
                   <Trash2 size={17} />
                 </button>
               </div>
-              <div className="grid gap-4 lg:grid-cols-12">
-                <div className="lg:col-span-3">
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-12">
+                <div className="col-span-2 min-w-0 lg:col-span-3">
                   <label className={LABEL_CLASS}>Occasion name</label>
                   <input
                     value={row.occasion_name}
@@ -1082,7 +1218,7 @@ function Greetings() {
                     className={INPUT_CLASS}
                   />
                 </div>
-                <div className="lg:col-span-5">
+                <div className="col-span-2 min-w-0 lg:col-span-5">
                   <label className={LABEL_CLASS}>Email subject</label>
                   <input
                     value={row.email_subject}
@@ -1097,7 +1233,7 @@ function Greetings() {
                     className={INPUT_CLASS}
                   />
                 </div>
-                <div className="lg:col-span-2">
+                <div className="col-span-1 min-w-0 lg:col-span-2">
                   <label className={LABEL_CLASS}>Date</label>
                   <input
                     type="date"
@@ -1108,7 +1244,7 @@ function Greetings() {
                     className={INPUT_CLASS}
                   />
                 </div>
-                <div className="lg:col-span-2">
+                <div className="col-span-1 min-w-0 lg:col-span-2">
                   <label className={LABEL_CLASS}>Time</label>
                   <input
                     type="time"
@@ -1119,7 +1255,7 @@ function Greetings() {
                     className={INPUT_CLASS}
                   />
                 </div>
-                <div className="lg:col-span-10">
+                <div className="col-span-2 min-w-0 lg:col-span-10">
                   <label className={LABEL_CLASS}>Greeting message</label>
                   <textarea
                     rows={3}
@@ -1135,7 +1271,7 @@ function Greetings() {
                     className={`${INPUT_CLASS} resize-y`}
                   />
                 </div>
-                <div className="lg:col-span-2">
+                <div className="col-span-2 min-w-0 lg:col-span-2">
                   <label className={LABEL_CLASS}>Banner</label>
                   {row.banner_path ? (
                     <div className="flex items-center gap-2">
@@ -1180,11 +1316,12 @@ function Greetings() {
               </div>
             </div>
           ))}
+
           <button
             type="button"
             onClick={addBulkRow}
             disabled={bulkRows.length >= 100}
-            className="inline-flex items-center gap-2 rounded-xl border border-dashed border-blue-300 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-300"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-blue-300 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-300 sm:w-auto"
           >
             <Plus size={17} /> Add Occasion
           </button>
@@ -1221,6 +1358,7 @@ function Greetings() {
           </div>
         </div>
       </Modal>
+
       {/* VIEW MODAL */}
       <Modal
         open={Boolean(viewGreeting)}
@@ -1266,18 +1404,18 @@ function Greetings() {
             </div>
             <div>
               <p className={VIEW_LABEL_CLASS}>Email subject</p>
-              <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="mt-2 break-words text-sm font-semibold text-slate-900 dark:text-white">
                 {viewGreeting.email_subject}
               </p>
             </div>
             <div>
               <p className={VIEW_LABEL_CLASS}>Message</p>
-              <p className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-200 p-4 text-sm leading-6 text-slate-600 dark:border-slate-700 dark:text-slate-300">
+              <p className="mt-2 whitespace-pre-wrap break-words rounded-xl border border-slate-200 p-4 text-sm leading-6 text-slate-600 dark:border-slate-700 dark:text-slate-300">
                 {viewGreeting.email_message}
               </p>
             </div>
             {viewGreeting.last_error ? (
-              <div className="rounded-2xl border border-red-100 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/25 dark:text-red-300">
+              <div className="break-words rounded-2xl border border-red-100 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/25 dark:text-red-300">
                 <strong className="font-semibold">Last error:</strong>{" "}
                 {viewGreeting.last_error}
               </div>
@@ -1288,4 +1426,5 @@ function Greetings() {
     </div>
   );
 }
+
 export default Greetings;

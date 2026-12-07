@@ -270,8 +270,9 @@ function RolePermissions() {
       <header className="flex flex-col justify-between gap-4 py-1 xl:flex-row xl:items-center">
         <div className="flex items-start gap-4">
           <div>
-            <p className="mb-1 text-sm font-medium text-slate-600 dark:text-blue-300">
-              Settings / Access control
+            <p className="mb-1 flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400">
+              <ShieldCheck size={16} className="shrink-0" />
+              <span>Settings / Access control</span>
             </p>
             <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
               Role Permissions

@@ -82,13 +82,7 @@ const STATUS_TABS = [
   { value: "admin_not_assigned", label: "Admin Not Assigned" },
 ];
 
-const TABLE_HEADINGS = [
-  "Company",
-  "GST / PAN",
-  "Contact",
-  "Status",
-  "Actions",
-];
+const TABLE_HEADINGS = ["Company", "GST / PAN", "Contact", "Status", "Actions"];
 
 /* ---- Tailwind class strings that are used in many places ---- */
 
@@ -600,7 +594,7 @@ function Company() {
 
     toast(
       (t) => (
-        <div className="flex min-w-[280px] flex-col gap-3">
+        <div className="flex min-w-[240px] max-w-full flex-col gap-3 sm:min-w-[280px]">
           <div>
             <p className="font-semibold text-slate-900 dark:text-white">
               Change Company Status?
@@ -660,17 +654,20 @@ function Company() {
   /* -------------------------------- Screen -------------------------------- */
 
   return (
-    <div className="company-workspace w-full min-w-0 space-y-5 text-[15px] text-slate-700 dark:text-slate-200">
+    <div className="company-workspace w-full min-w-0 max-w-full space-y-4 overflow-x-hidden text-[15px] text-slate-700 dark:text-slate-200 sm:space-y-5">
       {/* Page heading */}
-      <header className="flex flex-col justify-between gap-4 py-1 sm:flex-row sm:items-center">
-        <div>
-          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
-            {isSuperAdmin
-              ? "Administration / Companies"
-              : "Business / Company Profile"}
-          </p>
+      <header className="flex flex-col justify-between gap-4 px-1 py-1 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <div className="mb-2 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+            <Building2 size={16} className="shrink-0" />
+            <span>
+              {isSuperAdmin
+                ? "Administration / Companies"
+                : "Business / Company Profile"}
+            </span>
+          </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             {isSuperAdmin ? "Manage Companies" : "Manage Company Profile"}
           </h1>
 
@@ -683,7 +680,7 @@ function Company() {
           <button
             type="button"
             onClick={openCreateModal}
-            className={`${PRIMARY_BUTTON} w-fit`}
+            className={`${PRIMARY_BUTTON} w-full shrink-0 whitespace-nowrap sm:w-fit`}
           >
             <Plus size={17} />
             Add Company
@@ -694,7 +691,7 @@ function Company() {
           <button
             type="button"
             onClick={() => setIsEditMode(true)}
-            className={`${PRIMARY_BUTTON} w-fit`}
+            className={`${PRIMARY_BUTTON} w-full shrink-0 whitespace-nowrap sm:w-fit`}
           >
             <Pencil size={17} />
             Update Settings
@@ -705,7 +702,7 @@ function Company() {
       {/* ---------- Super admin: stats + company table ---------- */}
       {isSuperAdmin && (
         <>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
             <StatsCard
               title="Total Companies"
               value={stats.total}
@@ -736,10 +733,10 @@ function Company() {
             />
           </div>
 
-          <div className={`overflow-hidden ${CARD}`}>
+          <div className={`min-w-0 overflow-hidden ${CARD}`}>
             <StatusTabs value={statusFilter} onChange={changeStatusFilter} />
 
-            <div className="border-b border-slate-100 p-4 dark:border-slate-800">
+            <div className="border-b border-slate-100 p-3 dark:border-slate-800 sm:p-4">
               <div className="relative">
                 <Search
                   size={17}
@@ -790,7 +787,7 @@ function Company() {
       {/* ---------- Company admin: edit form ---------- */}
       {isCompanyAdmin && isEditMode && (
         <div className={`overflow-hidden ${CARD}`}>
-          <div className="border-b border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="border-b border-slate-200 bg-slate-50 px-4 py-4 dark:border-slate-800 dark:bg-slate-900 sm:px-5">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
               Update Company Settings
             </h2>
@@ -799,7 +796,7 @@ function Company() {
             </p>
           </div>
 
-          <div className="bg-white p-5 dark:bg-slate-900">
+          <div className="bg-white p-4 dark:bg-slate-900 sm:p-5">
             <CompanyForm
               formData={formData}
               errors={formErrors}
@@ -878,7 +875,7 @@ function StatsCard({ title, value, hint, icon, tone = "blue" }) {
 function StatusTabs({ value, onChange }) {
   return (
     <div
-      className="flex flex-wrap gap-x-5 border-b border-slate-100 px-4 pt-3 dark:border-slate-800 sm:px-5"
+      className="flex gap-x-5 overflow-x-auto border-b border-slate-100 px-4 pt-3 [scrollbar-width:none] dark:border-slate-800 sm:px-5 [&::-webkit-scrollbar]:hidden"
       aria-label="Company status"
     >
       {STATUS_TABS.map((tab) => {
@@ -890,7 +887,7 @@ function StatusTabs({ value, onChange }) {
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(tab.value)}
-            className={`whitespace-nowrap border-b-2 py-2 text-sm font-medium ${
+            className={`shrink-0 whitespace-nowrap border-b-2 py-2 text-sm font-medium ${
               isActive
                 ? "border-blue-600 text-blue-700 dark:text-blue-300"
                 : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
@@ -905,78 +902,178 @@ function StatusTabs({ value, onChange }) {
 }
 
 function CompanyTable({ companies, onView, onEdit, onDelete }) {
+  if (companies.length === 0) {
+    return (
+      <div className="p-6 text-center sm:p-10">
+        <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-950 sm:p-6">
+          <Building2 className="mx-auto text-slate-400" size={34} />
+          <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
+            No companies found
+          </p>
+          <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
+            Try changing search or status filter.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[740px] table-auto text-left text-sm">
-        <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <tr>
-            {TABLE_HEADINGS.map((heading) => (
-              <th
-                key={heading}
-                scope="col"
-                className="px-3 py-3 text-left text-sm font-semibold "
-              >
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
+    <>
+      {/* Mobile / tablet: cards */}
+      <div className="divide-y divide-slate-100 dark:divide-slate-800 lg:hidden">
+        {companies.map((company) => (
+          <CompanyCard
+            key={company.id}
+            company={company}
+            onView={onView}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        ))}
+      </div>
 
-        <tbody>
-          {companies.map((company) => (
-            <CompanyRow
-              key={company.id}
-              company={company}
-              onView={onView}
-              onEdit={onEdit}
-              onDelete={onDelete}
-            />
-          ))}
-
-          {/* Empty state */}
-          {companies.length === 0 && (
+      {/* Desktop: table */}
+      <div className="hidden overflow-x-auto lg:block">
+        <table className="w-full min-w-[740px] table-auto text-left text-sm">
+          <thead className="bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
             <tr>
-              <td colSpan={TABLE_HEADINGS.length} className="p-10 text-center">
-                <div className="mx-auto max-w-sm rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-950">
-                  <Building2 className="mx-auto text-slate-400" size={34} />
-                  <p className="mt-3 font-semibold text-slate-700 dark:text-slate-200">
-                    No companies found
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">
-                    Try changing search or status filter.
-                  </p>
-                </div>
-              </td>
+              {TABLE_HEADINGS.map((heading) => (
+                <th
+                  key={heading}
+                  scope="col"
+                  className="px-3 py-3 text-left text-sm font-semibold "
+                >
+                  {heading}
+                </th>
+              ))}
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {companies.map((company) => (
+              <CompanyRow
+                key={company.id}
+                company={company}
+                onView={onView}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+// Logo box (shared by table row and mobile card)
+function CompanyLogo({ company }) {
+  return (
+    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+      {company.logo ? (
+        <img
+          src={getLogoUrl(company.logo)}
+          alt="Logo"
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <Building2 size={19} />
+      )}
     </div>
   );
 }
 
-function CompanyRow({ company, onView, onEdit, onDelete }) {
+// View / Edit / Active-Inactive buttons (shared by table row and mobile card)
+function CompanyActions({ company, onView, onEdit, onDelete }) {
   const isInactive =
     String(company.status || "")
       .trim()
       .toLowerCase() === "inactive";
 
   return (
+    <div className="inline-flex flex-nowrap items-center gap-1">
+      <IconButton
+        label="View company"
+        icon={<Eye size={16} />}
+        className="bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300"
+        onClick={() => onView(company)}
+      />
+
+      <IconButton
+        label="Edit company"
+        icon={<Pencil size={16} />}
+        className="bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300"
+        onClick={() => onEdit(company)}
+      />
+
+      <button
+        type="button"
+        onClick={() => onDelete(company)}
+        aria-label={`Set company ${isInactive ? "Active" : "Inactive"}`}
+        className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition ${
+          isInactive
+            ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
+            : "bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300"
+        }`}
+      >
+        {isInactive ? "Active" : "Inactive"}
+      </button>
+    </div>
+  );
+}
+
+// Mobile / tablet version of one company row
+function CompanyCard({ company, onView, onEdit, onDelete }) {
+  return (
+    <div className="space-y-3 p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <CompanyLogo company={company} />
+
+          <div className="min-w-0">
+            <h3 className="break-words font-semibold text-slate-900 dark:text-white">
+              {company.name || "-"}
+            </h3>
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Currency: {company.currency || "INR"}
+            </p>
+          </div>
+        </div>
+
+        <StatusBadge status={company.status} />
+      </div>
+
+      <div className="grid grid-cols-1 gap-2 rounded-xl bg-slate-50 p-3 text-sm font-medium text-slate-600 dark:bg-slate-950 dark:text-slate-300 sm:grid-cols-2">
+        <div className="min-w-0 [overflow-wrap:anywhere]">
+          <p>GST: {company.gst_number || "-"}</p>
+          <p>PAN: {company.pan_number || "-"}</p>
+        </div>
+        <div className="min-w-0 [overflow-wrap:anywhere]">
+          <p>{company.email || "-"}</p>
+          <p>{company.phone || "-"}</p>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <CompanyActions
+          company={company}
+          onView={onView}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
+      </div>
+    </div>
+  );
+}
+
+function CompanyRow({ company, onView, onEdit, onDelete }) {
+  return (
     <tr className="border-t border-slate-100 transition hover:bg-blue-50/30 dark:border-slate-800 dark:hover:bg-slate-800/40">
       {/* Logo + name */}
       <td className={TABLE_CELL}>
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
-            {company.logo ? (
-              <img
-                src={getLogoUrl(company.logo)}
-                alt="Logo"
-                className="h-full w-full object-contain"
-              />
-            ) : (
-              <Building2 size={19} />
-            )}
-          </div>
+          <CompanyLogo company={company} />
 
           <div className="min-w-0">
             <h3 className="break-words font-semibold text-slate-900 dark:text-white">
@@ -1008,34 +1105,12 @@ function CompanyRow({ company, onView, onEdit, onDelete }) {
 
       {/* Actions */}
       <td className={TABLE_CELL}>
-        <div className="inline-flex flex-nowrap items-center gap-1">
-          <IconButton
-            label="View company"
-            icon={<Eye size={16} />}
-            className="bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300"
-            onClick={() => onView(company)}
-          />
-
-          <IconButton
-            label="Edit company"
-            icon={<Pencil size={16} />}
-            className="bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300"
-            onClick={() => onEdit(company)}
-          />
-
-          <button
-            type="button"
-            onClick={() => onDelete(company)}
-            aria-label={`Set company ${isInactive ? "Active" : "Inactive"}`}
-            className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-md font-medium transition ${
-              isInactive
-                ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"
-                : "bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300"
-            }`}
-          >
-            {isInactive ? "Active" : "Inactive"}
-          </button>
-        </div>
+        <CompanyActions
+          company={company}
+          onView={onView}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
       </td>
     </tr>
   );
@@ -1050,12 +1125,12 @@ function Pagination({
   setCurrentPage,
 }) {
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+    <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950 sm:p-4 md:flex-row md:items-center md:justify-between">
+      <p className="text-center text-sm font-semibold text-slate-500 dark:text-slate-400 md:text-left">
         Total Companies: {totalCompanies}
       </p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
         <select
           value={limit}
           onChange={(e) => {
@@ -1080,7 +1155,7 @@ function Pagination({
           Prev
         </button>
 
-        <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <span className="whitespace-nowrap text-sm font-semibold text-slate-600 dark:text-slate-300">
           Page {currentPage} of {totalPages}
         </span>
 
@@ -1119,24 +1194,24 @@ function CompanyFormModal({
   }, [onClose]);
 
   return createPortal(
-    <div className="company-workspace fixed inset-0 z-[50000] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6">
+    <div className="company-workspace fixed inset-0 z-[50000] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-6">
       <section
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+        className="flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:max-h-[92dvh] sm:rounded-2xl"
       >
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 px-4 py-4 dark:border-slate-800 sm:px-6">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 sm:h-11 sm:w-11">
               {icon}
             </span>
 
             <div className="min-w-0">
-              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
                 Company Workspace
               </p>
-              <h2 className="break-words text-xl font-semibold text-slate-900 dark:text-white">
+              <h2 className="break-words text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                 {title}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -1155,7 +1230,7 @@ function CompanyFormModal({
           </button>
         </header>
 
-        <div className="min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {children}
         </div>
       </section>
@@ -1182,7 +1257,7 @@ function CompanyViewModal({ company, onClose }) {
       icon={icon}
       onClose={onClose}
     >
-      <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 sm:gap-y-5 xl:grid-cols-4">
         <ViewField label="Company Name" value={company.name} />
         <ViewField
           label="Status"
@@ -1221,8 +1296,8 @@ function CompanyAdminView({
   onLogoUpload,
 }) {
   return (
-    <div className={`${CARD} p-4`}>
-      <div className="mb-5">
+    <div className={`${CARD} p-3 sm:p-4`}>
+      <div className="mb-4 sm:mb-5">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
           Saved Company Details
         </h2>
@@ -1232,10 +1307,10 @@ function CompanyAdminView({
       </div>
 
       {/* Logo preview + upload */}
-      <div className="mb-5 rounded-xl border border-blue-100 bg-blue-50/50 p-4 dark:border-slate-700 dark:bg-slate-950">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+      <div className="mb-4 rounded-xl border border-blue-100 bg-blue-50/50 p-3 dark:border-slate-700 dark:bg-slate-950 sm:mb-5 sm:p-4">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 sm:h-20 sm:w-20">
               {formData.logo ? (
                 <img
                   src={getLogoUrl(formData.logo)}
@@ -1247,7 +1322,7 @@ function CompanyAdminView({
               )}
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Company Logo
               </h3>
@@ -1256,27 +1331,27 @@ function CompanyAdminView({
               </p>
 
               {logoFile && (
-                <p className="mt-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+                <p className="mt-1 break-all text-xs font-semibold text-blue-700 dark:text-blue-300">
                   Selected: {logoFile.name}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
             <input
               ref={logoInputRef}
               type="file"
               accept="image/png,image/jpeg,image/jpg,image/webp"
               onChange={(e) => setLogoFile(e.target.files?.[0] || null)}
-              className="block w-full text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800 dark:file:bg-slate-700 dark:hover:file:bg-slate-600 sm:w-72"
+              className="block w-full min-w-0 text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800 dark:file:bg-slate-700 dark:hover:file:bg-slate-600 sm:w-72"
             />
 
             <button
               type="button"
               onClick={onLogoUpload}
               disabled={logoUploading}
-              className={PRIMARY_BUTTON}
+              className={`${PRIMARY_BUTTON} w-full shrink-0 sm:w-auto`}
             >
               <Upload size={16} />
               {logoUploading ? "Uploading..." : "Upload"}
@@ -1357,6 +1432,7 @@ function CompanyForm({
           icon={<Building2 size={16} />}
           required
           disabled={lockLegalFields}
+          placeholder="Enter company name"
           {...fieldProps("name")}
         />
 
@@ -1364,6 +1440,7 @@ function CompanyForm({
           label="GST Number"
           icon={<BadgePercent size={16} />}
           disabled={lockLegalFields}
+          placeholder="Enter GST number"
           {...fieldProps("gst_number")}
         />
 
@@ -1371,6 +1448,7 @@ function CompanyForm({
           label="PAN Number"
           icon={<Landmark size={16} />}
           disabled={lockLegalFields}
+          placeholder="Enter PAN number"
           {...fieldProps("pan_number")}
         />
 
@@ -1387,42 +1465,49 @@ function CompanyForm({
           icon={<Mail size={16} />}
           type="email"
           required
+          placeholder="Enter company email"
           {...fieldProps("email")}
         />
 
         <TextField
           label="Phone"
           icon={<Phone size={16} />}
+          placeholder="Enter phone number"
           {...fieldProps("phone")}
         />
 
         <TextField
           label="Website"
           icon={<Globe size={16} />}
+          placeholder="Enter website URL"
           {...fieldProps("website")}
         />
 
         <TextField
           label="City"
           icon={<MapPin size={16} />}
+          placeholder="Enter city"
           {...fieldProps("city")}
         />
 
         <TextField
           label="State"
           icon={<MapPin size={16} />}
+          placeholder="Enter state"
           {...fieldProps("state")}
         />
 
         <TextField
           label="Country"
           icon={<MapPin size={16} />}
+          placeholder="Enter country"
           {...fieldProps("country")}
         />
 
         <TextField
           label="Zip Code"
           icon={<MapPin size={16} />}
+          placeholder="Enter zip code"
           {...fieldProps("zip_code")}
         />
 
@@ -1484,11 +1569,11 @@ function CompanyForm({
       </div>
 
       {/* Buttons */}
-      <div className="mt-6 flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 dark:border-slate-800 sm:flex-row sm:justify-end">
+      <div className="mt-5 flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 dark:border-slate-800 sm:mt-6 sm:flex-row sm:justify-end sm:pt-5">
         <button
           type="button"
           onClick={onCancel}
-          className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white sm:w-auto"
         >
           <X size={16} />
           Cancel
@@ -1497,7 +1582,7 @@ function CompanyForm({
         <button
           type="submit"
           disabled={submitting}
-          className={`${PRIMARY_BUTTON} px-5`}
+          className={`${PRIMARY_BUTTON} w-full px-5 sm:w-auto`}
         >
           {isEditing ? <Save size={17} /> : <Plus size={17} />}
           {submitText}
@@ -1565,7 +1650,7 @@ function TextField({
 // Read-only box that shows one value ("-" if empty)
 function ViewField({ label, value, full }) {
   return (
-    <div className={full ? "md:col-span-2 xl:col-span-4" : ""}>
+    <div className={`min-w-0 ${full ? "md:col-span-2 xl:col-span-4" : ""}`}>
       <p className="mb-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
         {label}
       </p>
@@ -1584,7 +1669,7 @@ function IconButton({ icon, label, className, onClick }) {
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`rounded-xl p-2 shadow-sm transition-all duration-200 ${className}`}
+      className={`shrink-0 rounded-xl p-2 shadow-sm transition-all duration-200 ${className}`}
     >
       {icon}
     </button>
@@ -1602,7 +1687,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-md font-medium shadow-sm ${style}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium shadow-sm sm:px-3 sm:text-sm ${style}`}
     >
       {label}
     </span>

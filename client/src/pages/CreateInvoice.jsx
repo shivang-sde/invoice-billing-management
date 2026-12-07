@@ -2552,6 +2552,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               label="Customer Name"
               required
               name="customer_name"
+              placeholder="Enter customer name"
               value={customerForm.customer_name}
               onChange={handleCustomerFormChange}
             />
@@ -2560,6 +2561,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Building2 size={16} />}
               label="Company Name"
               name="company_name"
+              placeholder="Enter company name"
               value={customerForm.company_name}
               onChange={handleCustomerFormChange}
             />
@@ -2606,6 +2608,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Tag size={16} />}
               label="Customer Group"
               name="customer_group"
+              placeholder="Enter customer group"
               value={customerForm.customer_group}
               onChange={handleCustomerFormChange}
             />
@@ -2635,6 +2638,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Mail size={16} />}
               label="Email"
               name="email"
+              placeholder="Enter customer email"
               type="email"
               value={customerForm.email}
               onChange={handleCustomerFormChange}
@@ -2644,6 +2648,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Phone size={16} />}
               label="Phone"
               name="phone"
+              placeholder="Enter 10-digit phone number"
               value={customerForm.phone}
               onChange={handleCustomerFormChange}
             />
@@ -2657,6 +2662,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<BadgePercent size={16} />}
               label="GSTIN"
               name="gstin"
+              placeholder="Enter GSTIN"
               value={customerForm.gstin}
               onChange={handleCustomerFormChange}
             />
@@ -2690,6 +2696,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Landmark size={16} />}
               label="Currency"
               name="currency"
+              placeholder="Enter currency code (e.g. INR)"
               value={customerForm.currency}
               onChange={handleCustomerFormChange}
             />
@@ -2698,6 +2705,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Wallet size={16} />}
               label="Opening Balance"
               name="opening_balance"
+              placeholder="Enter opening balance"
               type="number"
               value={customerForm.opening_balance}
               onChange={handleCustomerFormChange}
@@ -2707,6 +2715,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<CreditCard size={16} />}
               label="Credit Limit"
               name="credit_limit"
+              placeholder="Enter credit limit"
               type="number"
               value={customerForm.credit_limit}
               onChange={handleCustomerFormChange}
@@ -2718,6 +2727,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="Billing Address"
               name="billing_address"
+              placeholder="Enter billing address"
               value={customerForm.billing_address}
               onChange={handleCustomerFormChange}
             />
@@ -2726,6 +2736,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="Shipping Address"
               name="shipping_address"
+              placeholder="Enter shipping address"
               value={customerForm.shipping_address}
               onChange={handleCustomerFormChange}
             />
@@ -2737,6 +2748,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
             </label>
             <textarea
               name="notes"
+              placeholder="Enter customer notes (optional)"
               value={customerForm.notes}
               onChange={handleCustomerFormChange}
               className="input"
@@ -2814,6 +2826,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
                 icon={<Package size={16} />}
                 label="Product Name"
                 name="product_name"
+                placeholder="Enter product name"
                 value={productForm.product_name}
                 onChange={handleProductFormChange}
                 error={productErrors.product_name}
@@ -2889,6 +2902,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Barcode size={16} />}
               label="SKU"
               name="sku"
+              placeholder="Enter product SKU"
               value={productForm.sku}
               onChange={handleProductFormChange}
               error={productErrors.sku}
@@ -2924,6 +2938,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Tag size={16} />}
               label="Category"
               name="category"
+              placeholder="Enter category"
               value={productForm.category}
               onChange={handleProductFormChange}
               error={productErrors.category}
@@ -3083,6 +3098,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
                             <input
                               type="text"
                               className="input"
+                              placeholder="Enter variant SKU"
                               value={variant.sku}
                               onChange={(event) =>
                                 setNewProductVariants((prev) =>
@@ -3105,6 +3121,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
                               min="0"
                               step="0.01"
                               className="input"
+                              placeholder="Enter variant price"
                               value={variant.unit_price}
                               onChange={(event) =>
                                 setNewProductVariants((prev) =>
@@ -3127,6 +3144,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
                               min="0"
                               step="1"
                               className="input"
+                              placeholder="Enter variant stock"
                               value={variant.quantity}
                               onChange={(event) =>
                                 setNewProductVariants((prev) =>
@@ -3255,6 +3273,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
                     : "Unit Price"
                 }
                 name="unit_price"
+                placeholder="Enter unit price"
                 type="number"
                 disabled={variantMode}
                 value={
@@ -3273,6 +3292,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
                 icon={<Percent size={16} />}
                 label="Tax Rate %"
                 name="tax_rate"
+                placeholder="Enter tax rate (%)"
                 type="number"
                 value={productForm.tax_rate}
                 onChange={handleProductFormChange}
@@ -3283,6 +3303,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
                 icon={<Boxes size={16} />}
                 label={variantMode ? "Total Active Variant Stock" : "Quantity"}
                 name="quantity"
+                placeholder="Enter quantity"
                 type="number"
                 disabled={variantMode}
                 value={
@@ -3341,6 +3362,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
 
             <textarea
               name="description"
+              placeholder="Enter product description"
               value={productForm.description}
               onChange={handleProductFormChange}
               rows="3"
@@ -3381,6 +3403,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<BadgePercent size={16} />}
               label="Tax Name"
               name="tax_name"
+              placeholder="Enter tax name"
               value={taxForm.tax_name}
               onChange={handleTaxChange}
               error={taxErrors.tax_name}
@@ -3420,6 +3443,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Percent size={16} />}
               label="Tax Percentage"
               name="tax_percentage"
+              placeholder="Enter tax percentage"
               type="number"
               value={taxForm.tax_percentage}
               onChange={handleTaxChange}
@@ -3431,6 +3455,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Hash size={16} />}
               label="HSN / SAC Code"
               name="hsn_sac_code"
+              placeholder="Enter 4 to 8 digit code"
               value={taxForm.hsn_sac_code}
               onChange={handleTaxChange}
               error={taxErrors.hsn_sac_code}
@@ -3474,6 +3499,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
 
               <textarea
                 name="description"
+                placeholder="Enter tax rule description"
                 value={taxForm.description}
                 onChange={handleTaxChange}
                 rows="3"
@@ -3515,6 +3541,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Building2 size={16} />}
               label="Branch Name"
               name="branch_name"
+              placeholder="Enter branch name"
               value={branchForm.branch_name}
               onChange={handleBranchFormChange}
               required
@@ -3524,6 +3551,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Hash size={16} />}
               label="Branch Code"
               name="branch_code"
+              placeholder="Enter branch code"
               value={branchForm.branch_code}
               onChange={handleBranchFormChange}
               required
@@ -3533,6 +3561,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Mail size={16} />}
               label="Email"
               name="email"
+              placeholder="Enter branch email"
               type="email"
               value={branchForm.email}
               onChange={handleBranchFormChange}
@@ -3542,6 +3571,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Phone size={16} />}
               label="Phone"
               name="phone"
+              placeholder="Enter 10-digit phone number"
               value={branchForm.phone}
               onChange={handleBranchFormChange}
             />
@@ -3550,6 +3580,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<BadgePercent size={16} />}
               label="GST Number"
               name="gst_number"
+              placeholder="Enter GST number"
               value={branchForm.gst_number}
               onChange={handleBranchFormChange}
             />
@@ -3558,6 +3589,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="City"
               name="city"
+              placeholder="Enter city"
               value={branchForm.city}
               onChange={handleBranchFormChange}
             />
@@ -3566,6 +3598,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<MapPin size={16} />}
               label="State"
               name="state"
+              placeholder="Enter state"
               value={branchForm.state}
               onChange={handleBranchFormChange}
             />
@@ -3574,6 +3607,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Globe size={16} />}
               label="Country"
               name="country"
+              placeholder="Enter country"
               value={branchForm.country}
               onChange={handleBranchFormChange}
             />
@@ -3582,6 +3616,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               icon={<Hash size={16} />}
               label="ZIP Code"
               name="zip_code"
+              placeholder="Enter ZIP code"
               value={branchForm.zip_code}
               onChange={handleBranchFormChange}
             />
@@ -3612,6 +3647,7 @@ function CreateInvoice({ modalMode = false, onClose, onCreated }) {
               </label>
               <textarea
                 name="address"
+                placeholder="Enter branch address"
                 value={branchForm.address}
                 onChange={handleBranchFormChange}
                 rows="3"
