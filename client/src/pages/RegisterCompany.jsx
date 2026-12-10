@@ -140,11 +140,14 @@ function RegisterCompany() {
     if (!validateStepOne()) return;
     setStep(2);
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateStepTwo()) return;
+
     try {
       setLoading(true);
+
       const payload = {
         company_name: cleanString(formData.company_name),
         company_email: normalizeEmail(formData.company_email),
@@ -156,28 +159,29 @@ function RegisterCompany() {
         password: formData.password,
         confirm_password: formData.confirm_password,
       };
-      const { data } = await api.post("/auth/company-register", payload);
-      toast.success(data.message || "Company registered successfully");
+
+      await api.post("/auth/company-register", payload);
+
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      if (data.token) localStorage.setItem("kyc_token", data.token);
-      if (data.user)
-        localStorage.setItem("kyc_user", JSON.stringify(data.user));
-      localStorage.setItem("pending_company_id", data.company_id);
-      localStorage.setItem("pending_admin_email", payload.admin_email);
-      navigate(`/kyc-verification/${data.company_id}`, {
-        replace: true,
-        state: {
-          email: payload.admin_email,
-          companyId: data.company_id,
-        },
-      });
+      localStorage.removeItem("kyc_token");
+      localStorage.removeItem("kyc_user");
+      localStorage.removeItem("pending_company_id");
+      localStorage.removeItem("pending_admin_email");
+
+      navigate("/", { replace: true });
+
+      toast.success(
+        "Company registered. Contact SuperAdmin to register your login IP. After approval, log in from that IP to complete KYC.",
+        { duration: 10000 },
+      );
     } catch (error) {
       toast.error(error.response?.data?.message || "Registration failed");
     } finally {
       setLoading(false);
     }
   };
+
   return (
     <div className="h-dvh overflow-hidden bg-slate-50 p-2 sm:p-4 lg:p-5">
       <div className="mx-auto grid h-full w-full max-w-6xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl lg:grid-cols-[1.05fr_.95fr]">

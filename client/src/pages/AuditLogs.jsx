@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import api from "../services/api";
 import toast from "react-hot-toast";
 import {
@@ -710,12 +711,12 @@ function LogViewModal({
   getActionIcon,
   onClose,
 }) {
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[50000] flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-3">
       <div className="flex max-h-[94dvh] w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.45)] dark:border-slate-700 dark:bg-slate-900 sm:max-h-[90dvh] sm:rounded-2xl">
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5">
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 sm:h-16 sm:w-16">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:h-16 sm:w-16">
               <Activity size={24} />
             </div>
             <div className="min-w-0">
@@ -775,7 +776,8 @@ function LogViewModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 function ViewField({ label, value, full = false }) {
@@ -894,63 +896,66 @@ function CustomSelect({
           }`}
         />
       </button>
-      {open && dropdownStyle && (
-        <div
-          ref={dropdownRef}
-          style={dropdownStyle}
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
-        >
-          {searchable && (
-            <div className="border-b border-slate-100 p-2 dark:border-slate-800">
-              <div className="relative">
-                <Search
-                  size={15}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
-                />
-                <input
-                  type="text"
-                  value={selectSearch}
-                  onChange={(event) => setSelectSearch(event.target.value)}
-                  placeholder="Search..."
-                  autoFocus
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-700 outline-none focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:bg-slate-900 dark:focus:ring-blue-950/50"
-                />
-              </div>
-            </div>
-          )}
-          <div className="max-h-56 overflow-y-auto p-2">
-            {filteredOptions.map((option) => {
-              const active = String(option.value) === String(value);
-              return (
-                <button
-                  key={option.value || "all"}
-                  type="button"
-                  onClick={() => handleSelect(option.value)}
-                  className={`w-full rounded-xl px-3 py-2 text-left transition ${
-                    active
-                      ? "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
-                      : "text-slate-700 hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-800"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="truncate text-sm font-normal">
-                      {option.label}
-                    </p>
-                    {active && (
-                      <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-            {filteredOptions.length === 0 && (
-              <div className="px-3 py-5 text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
-                No option found
+      {open &&
+        dropdownStyle &&
+        createPortal(
+          <div
+            ref={dropdownRef}
+            style={dropdownStyle}
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+          >
+            {searchable && (
+              <div className="border-b border-slate-100 p-2 dark:border-slate-800">
+                <div className="relative">
+                  <Search
+                    size={15}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                  />
+                  <input
+                    type="text"
+                    value={selectSearch}
+                    onChange={(event) => setSelectSearch(event.target.value)}
+                    placeholder="Search..."
+                    autoFocus
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-700 outline-none focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:bg-slate-900 dark:focus:ring-blue-950/50"
+                  />
+                </div>
               </div>
             )}
-          </div>
-        </div>
-      )}
+            <div className="max-h-56 overflow-y-auto p-2">
+              {filteredOptions.map((option) => {
+                const active = String(option.value) === String(value);
+                return (
+                  <button
+                    key={option.value || "all"}
+                    type="button"
+                    onClick={() => handleSelect(option.value)}
+                    className={`w-full rounded-xl px-3 py-2 text-left transition ${
+                      active
+                        ? "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
+                        : "text-slate-700 hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="truncate text-sm font-normal">
+                        {option.label}
+                      </p>
+                      {active && (
+                        <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+              {filteredOptions.length === 0 && (
+                <div className="px-3 py-5 text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  No option found
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

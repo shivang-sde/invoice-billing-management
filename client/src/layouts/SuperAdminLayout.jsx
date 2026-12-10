@@ -13,6 +13,7 @@ import {
   Bell,
   Crown,
   ShieldCheck,
+  Network,
   ChevronDown,
   Moon,
   Sun,
@@ -44,6 +45,11 @@ const MENU_ITEMS = [
     name: "Company Admins",
     path: "/superadmin/admins",
     icon: <Users size={19} />,
+  },
+  {
+    name: "Login IP Addresses",
+    path: "/superadmin/login-ips",
+    icon: <Network size={19} />,
   },
   {
     name: "Company KYC",

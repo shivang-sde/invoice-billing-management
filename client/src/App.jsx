@@ -43,6 +43,7 @@ import RolePermissions from "./pages/RolePermissions";
 import CompanyKyc from "./pages/CompanyKyc";
 import ForgotPassword from "./pages/ForgotPassword";
 import Greetings from "./pages/Greetings";
+import SuperAdminLoginIPs from "./pages/LoginIps";
 
 function App() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -408,6 +409,7 @@ function App() {
           <Route path="dashboard" element={<SuperAdminDashboard />} />
           <Route path="companies" element={<Company />} />
           <Route path="admins" element={<Admin />} />
+          <Route path="login-ips" element={<SuperAdminLoginIPs />} />
           <Route path="company-kyc" element={<CompanyKyc />} />
           <Route path="kyc/:companyId/manual" element={<KycVerification />} />
           <Route path="subscriptions" element={<Subscriptions />} />

@@ -13,6 +13,7 @@ import {
   Landmark,
   Mail,
   MapPin,
+  Network,
   Pencil,
   Phone,
   Plus,
@@ -288,6 +289,10 @@ function Company() {
   /* ---- State: create / edit form ---- */
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [formErrors, setFormErrors] = useState({});
+  const [savedLoginIps, setSavedLoginIps] = useState([]); // IPs already saved on server (edit)
+  const [loginIpsLoading, setLoginIpsLoading] = useState(false);
+  const [loginIpsError, setLoginIpsError] = useState("");
+  const loginIpsRequestRef = useRef(0);
   const [editingId, setEditingId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [crmApiKey, setCrmApiKey] = useState("");
@@ -404,11 +409,43 @@ function Company() {
   /* ---------------------------- Form open/close --------------------------- */
 
   const openCreateModal = () => {
+    loginIpsRequestRef.current += 1;
     setEditingId(null);
     setFormData(EMPTY_FORM);
     setFormErrors({});
+    setSavedLoginIps([]);
+    setLoginIpsLoading(false);
+    setLoginIpsError("");
     setSubmitting(false);
+    setCrmApiKey("");
+    setCrmApiKeyConfigured(false);
     setShowFormModal(true);
+  };
+
+  // Edit popup: show the saved login IPs without allowing changes here
+  const loadCompanyLoginIps = async (companyId) => {
+    const requestId = ++loginIpsRequestRef.current;
+
+    setLoginIpsLoading(true);
+    setLoginIpsError("");
+    setSavedLoginIps([]);
+
+    try {
+      const { data } = await api.get("/company-login-ips");
+      if (requestId !== loginIpsRequestRef.current) return;
+
+      const companyIps = (data?.ips || []).filter(
+        (item) => String(item.company_id) === String(companyId),
+      );
+
+      setSavedLoginIps(companyIps);
+      setLoginIpsLoading(false);
+    } catch (error) {
+      if (requestId !== loginIpsRequestRef.current) return;
+      setLoginIpsLoading(false);
+      setLoginIpsError("Unable to load login IP addresses");
+      toast.error(error.response?.data?.message || "Failed to load login IPs");
+    }
   };
 
   const openEditModal = (company) => {
@@ -419,13 +456,18 @@ function Company() {
     setCrmApiKey("");
     setCrmApiKeyConfigured(Boolean(company?.crm_api_key_configured));
     setShowFormModal(true);
+    loadCompanyLoginIps(company.id);
   };
 
   const closeFormModal = () => {
+    loginIpsRequestRef.current += 1; // ignore any IP request still running
     setShowFormModal(false);
     setEditingId(null);
     setFormData(EMPTY_FORM);
     setFormErrors({});
+    setSavedLoginIps([]);
+    setLoginIpsLoading(false);
+    setLoginIpsError("");
     setSubmitting(false);
     setCrmApiKey("");
     setCrmApiKeyConfigured(false);
@@ -824,6 +866,10 @@ function Company() {
             onChange={handleChange}
             onSubmit={handleSubmit}
             onCancel={closeFormModal}
+            companyId={editingId}
+            savedLoginIps={savedLoginIps}
+            loginIpsLoading={loginIpsLoading}
+            loginIpsError={loginIpsError}
             isEditing={Boolean(editingId)}
             submitting={submitting}
             crmApiKey={crmApiKey}
@@ -1203,7 +1249,7 @@ function CompanyFormModal({
       >
         <header className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 px-4 py-4 dark:border-slate-800 sm:px-6">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 sm:h-11 sm:w-11">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:h-11 sm:w-11">
               {icon}
             </span>
 
@@ -1240,6 +1286,37 @@ function CompanyFormModal({
 }
 
 function CompanyViewModal({ company, onClose }) {
+  const [loginIps, setLoginIps] = useState([]);
+  const [loginIpsLoading, setLoginIpsLoading] = useState(true);
+  const [loginIpsError, setLoginIpsError] = useState("");
+
+  useEffect(() => {
+    let mounted = true;
+    setLoginIps([]);
+    setLoginIpsLoading(true);
+    setLoginIpsError("");
+
+    api
+      .get("/company-login-ips")
+      .then(({ data }) => {
+        if (!mounted) return;
+        const allIps = Array.isArray(data?.ips) ? data.ips : [];
+        setLoginIps(
+          allIps.filter((ip) => String(ip.company_id) === String(company.id)),
+        );
+      })
+      .catch(() => {
+        if (mounted) setLoginIpsError("Unable to load login IP addresses.");
+      })
+      .finally(() => {
+        if (mounted) setLoginIpsLoading(false);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, [company.id]);
+
   const icon = company.logo ? (
     <img
       src={getLogoUrl(company.logo)}
@@ -1250,6 +1327,9 @@ function CompanyViewModal({ company, onClose }) {
     <Building2 size={22} />
   );
 
+  // The real CRM key is never shown. We only show **** if a key is saved.
+  const crmKeyDisplay = company.crm_api_key_configured ? "********" : "-";
+
   return (
     <CompanyFormModal
       title={company.name || "Company Details"}
@@ -1259,22 +1339,56 @@ function CompanyViewModal({ company, onClose }) {
     >
       <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 sm:gap-y-5 xl:grid-cols-4">
         <ViewField label="Company Name" value={company.name} />
-        <ViewField
-          label="Status"
-          value={<StatusBadge status={company.status} />}
-        />
         <ViewField label="GST Number" value={company.gst_number} />
         <ViewField label="PAN Number" value={company.pan_number} />
         <ViewField label="Email" value={company.email} />
         <ViewField label="Phone" value={company.phone} />
         <ViewField label="Website" value={company.website} />
         <ViewField label="Currency" value={company.currency || "INR"} />
-        <ViewField label="Head Office Code" value={company.hq_branch_code} />
         <ViewField label="City" value={company.city} />
         <ViewField label="State" value={company.state} />
         <ViewField label="Country" value={company.country} />
         <ViewField label="Zip Code" value={company.zip_code} />
 
+        <div className="min-w-0">
+          <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <Network size={16} /> Login IP Addresses
+          </p>
+          <div className="min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+            {loginIpsLoading ? (
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                Loading IP addresses...
+              </p>
+            ) : loginIpsError ? (
+              <p className="text-sm text-red-600 dark:text-red-400">
+                {loginIpsError}
+              </p>
+            ) : loginIps.length === 0 ? (
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                No login IP addresses.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {loginIps.map((ip) => (
+                  <span
+                    key={ip.id}
+                    className="inline-flex max-w-full items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-sm dark:border-slate-700 dark:bg-slate-900"
+                  >
+                    <span className="break-all font-medium text-slate-900 dark:text-white">
+                      {ip.ip_address}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <ViewField
+          label="Status"
+          value={<StatusBadge status={company.status} />}
+        />
+        <ViewField label="Head Office Code" value={company.hq_branch_code} />
+        <ViewField label="CRM API Key" value={crmKeyDisplay} />
         <div className="sm:col-span-2 xl:col-span-4">
           <ViewField label="Address" value={company.address} />
         </div>
@@ -1393,10 +1507,14 @@ function CompanyForm({
   isCompanyAdmin = false,
   isKycApproved = false,
   isEditing = false,
+  companyId = null,
   submitting = false,
   crmApiKey = "",
   setCrmApiKey,
   crmApiKeyConfigured = false,
+  savedLoginIps = [],
+  loginIpsLoading = false,
+  loginIpsError = "",
 }) {
   // After KYC approval a company admin can't change name / GST / PAN
   const lockLegalFields = isCompanyAdmin && isKycApproved;
@@ -1523,13 +1641,33 @@ function CompanyForm({
 
         {/* Only super admin can change the status */}
         {!isCompanyAdmin && isEditing && (
-          <Field label="Status">
-            <CustomSelect
-              value={formData.status}
-              onChange={(value) => changeSelect("status", value)}
-              options={STATUS_OPTIONS}
-            />
-          </Field>
+          <>
+            <Field label="Status">
+              <CustomSelect
+                value={formData.status}
+                onChange={(value) => changeSelect("status", value)}
+                options={STATUS_OPTIONS}
+              />
+            </Field>
+          </>
+        )}
+
+        {!isCompanyAdmin && isEditing && companyId && (
+          <div className="min-w-0 md:col-span-1 xl:col-span-3">
+            <Field label="Login IP Addresses" icon={<Network size={16} />}>
+              <div className="input min-h-[42px] break-all" aria-live="polite">
+                {loginIpsLoading
+                  ? "Loading IP addresses..."
+                  : loginIpsError
+                    ? loginIpsError
+                    : savedLoginIps.length
+                      ? savedLoginIps
+                          .map((ip) => `${ip.ip_address} (${ip.status})`)
+                          .join(", ")
+                      : "No IP registered"}
+              </div>
+            </Field>
+          </div>
         )}
 
         {/* CRM API key (super admin, edit only) and address share one row */}

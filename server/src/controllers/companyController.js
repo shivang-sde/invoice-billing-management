@@ -534,6 +534,7 @@ export const createCompany = async (req, res) => {
     if (headOfficeResult.affectedRows !== 1) {
       throw new Error("Head Office branch could not be created");
     }
+    
     await connection.commit();
     transactionStarted = false;
 

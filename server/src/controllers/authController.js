@@ -10,6 +10,7 @@ import {
 import crypto from "crypto";
 import transporter from "../utils/emailService.js";
 import { passwordResetTemplate } from "../utils/emailTemplates.js";
+import { normalizeLoginIp } from "../utils/companyLoginIp.js";
 
 const getUserAgent = (req) => req.headers["user-agent"] || null;
 
@@ -155,6 +156,7 @@ const getCompanySubscriptionAccess = async (companyId, role) => {
 };
 
 export const login = async (req, res) => {
+
   try {
     const { email, password } = req.body;
     const userEmail = normalizeEmail(email);
@@ -305,6 +307,50 @@ export const login = async (req, res) => {
       });
     }
 
+    // Company Admin, Accountant aur Sales User: KYC se pehle IP check
+    if (COMPANY_SUBSCRIPTION_ROLES.includes(user.role) && user.company_id) {
+      const loginIp = normalizeLoginIp(req.ip);
+
+      console.log({ socket: req.socket.remoteAddress, ip: req.ip, forwarded: req.headers["x-forwarded-for"] })
+      console.log("LOGIN IP:", {
+        companyId: user.company_id,
+        requestIp: req.ip,
+        normalizedIp: loginIp,
+      });
+
+      const [allowedIps] = loginIp
+        ? await db.query(
+            `SELECT id
+         FROM tbl_company_login_ips
+         WHERE company_id = ?
+           AND ip_address = ?
+           AND status = 'active'
+         LIMIT 1`,
+            [user.company_id, loginIp],
+          )
+        : [[]];
+
+      if (allowedIps.length === 0) {
+        await createAuditLog({
+          company_id: user.company_id,
+          user_id: user.id,
+          role: user.role,
+          action: "LOGIN_FAILED",
+          module_name: "Auth",
+          record_id: user.id,
+          description: `Login blocked: unapproved IP ${loginIp || "unknown"}`,
+          ip_address: req.ip,
+          user_agent: getUserAgent(req),
+        });
+
+        return res.status(403).json({
+          code: "IP_NOT_ALLOWED",
+          message:
+            "This login IP is not registered for your company. Contact SuperAdmin to add IP Address.",
+        });
+      }
+    }
+
     /*
      * Block Company Admin when KYC is rejected or blocked.
      */
@@ -323,7 +369,7 @@ export const login = async (req, res) => {
             kyc_status: user.kyc_status,
           },
           process.env.JWT_SECRET,
-          { expiresIn: "3h" },
+          { expiresIn: "10m" },
         );
 
         await createAuditLog({
@@ -502,7 +548,7 @@ export const login = async (req, res) => {
         subscription_required: subscriptionRequired,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "1d" },
+      { expiresIn: "10m" },
     );
 
     await db.query(
@@ -900,19 +946,19 @@ export const registerCompany = async (req, res) => {
 
     const [hqBranchResult] = await connection.query(
       `
-  INSERT INTO tbl_company_branches
-  (
-    company_id,
-    branch_name,
-    branch_code,
-    email,
-    phone,
-    gst_number,
-    status,
-    is_main
-  )
-  VALUES (?, ?, ?, ?, ?, ?, 'active', 1)
-  `,
+      INSERT INTO tbl_company_branches
+      (
+        company_id,
+        branch_name,
+        branch_code,
+        email,
+        phone,
+        gst_number,
+        status,
+        is_main
+      )
+      VALUES (?, ?, ?, ?, ?, ?, 'active', 1)
+      `,
       [
         companyId,
         normalizedHqBranchName,
@@ -981,7 +1027,6 @@ export const registerCompany = async (req, res) => {
 
     await connection.commit();
 
-    // Notify SuperAdmins only after company registration is committed.
     try {
       await notifySuperAdmins({
         type: "company",
@@ -1014,35 +1059,11 @@ export const registerCompany = async (req, res) => {
       );
     }
 
-    const kycToken = jwt.sign(
-      {
-        id: userResult.insertId,
-        role: "company_admin",
-        company_id: companyId,
-        branch_id: hqBranchId,
-        permissions: {},
-        kyc_only: true,
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: "2h" },
-    );
-
     return res.status(201).json({
       message:
-        "Company registered successfully. Please complete KYC verification.",
+        "Company registered. Contact SuperAdmin to register your login IP. Log in from the approved IP to complete KYC.",
       company_id: companyId,
-      kyc_required: true,
-      token: kycToken,
-      user: {
-        id: userResult.insertId,
-        name: normalizedAdminName,
-        email: normalizedAdminEmail,
-        role: "company_admin",
-        company_id: companyId,
-        branch_id: hqBranchId,
-        branch_name: normalizedHqBranchName,
-        branch_code: normalizedHqBranchCode,
-      },
+      ip_approval_required: true,
     });
   } catch (error) {
     await connection.rollback();

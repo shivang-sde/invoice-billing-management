@@ -575,7 +575,7 @@ function QuickInsights({ bestMonth, bestCustomer, highestBranch, summary }) {
               {item.title}
             </p>
 
-            <h3 className="mt-1 break-words text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+            <h3 className="mt-1 break-words text-[17px] font-semibold leading-snug text-slate-900 dark:text-white">
               {item.value}
             </h3>
 
@@ -612,7 +612,7 @@ function SummaryCard({ title, value, subtitle, icon, color, onClick }) {
         <span className="block text-sm text-slate-500 dark:text-slate-400">
           {title}
         </span>
-        <span className="mt-1 block break-words text-2xl font-semibold leading-tight text-slate-900 dark:text-white">
+        <span className="mt-1 block break-words text-xl font-semibold leading-tight text-slate-900 dark:text-white">
           {value}
         </span>
         <span className="mt-0.5 block text-sm text-slate-500 dark:text-slate-400">
@@ -670,7 +670,7 @@ function InvoiceStatusAnalytics({ summary }) {
         {rows.map((row) => (
           <div key={row.label} className={`rounded-2xl p-4 ${row.className}`}>
             <p className="text-sm font-semibold">{row.label} Invoices</p>
-            <h3 className="mt-1 text-2xl font-semibold">{row.count}</h3>
+            <h3 className="mt-1 text-xl font-semibold">{row.count}</h3>
             <p className="mt-1 text-sm font-semibold">
               {formatAmount(row.amount)}
             </p>
@@ -710,6 +710,8 @@ function ChartCard({ title, subtitle, data, dataKey }) {
     </div>
   );
 }
+
+
 function TopCustomers({ customers }) {
   const list = getList(customers);
   return (
@@ -733,6 +735,8 @@ function TopCustomers({ customers }) {
     </DataCard>
   );
 }
+
+
 function TopProducts({ products }) {
   const list = getList(products);
   return (
@@ -758,6 +762,8 @@ function TopProducts({ products }) {
     </DataCard>
   );
 }
+
+
 function BranchPerformance({ branches }) {
   const list = getList(branches);
   return (
@@ -785,6 +791,8 @@ function BranchPerformance({ branches }) {
     </DataCard>
   );
 }
+
+
 function OutstandingCollection({ collections }) {
   const list = getList(collections);
   return (
@@ -807,6 +815,8 @@ function OutstandingCollection({ collections }) {
     </DataCard>
   );
 }
+
+
 function TaxReport({ taxReport, summary }) {
   const list = getList(taxReport);
   const fallbackRows = [
@@ -836,6 +846,8 @@ function TaxReport({ taxReport, summary }) {
     </DataCard>
   );
 }
+
+
 function RecentInvoices({ invoices, onView, onViewAll }) {
   const list = getList(invoices);
   const latestInvoices = [...list]
@@ -864,6 +876,8 @@ function RecentInvoices({ invoices, onView, onViewAll }) {
     </DataCard>
   );
 }
+
+
 function RecentPayments({ payments, onViewAll }) {
   const list = getList(payments);
   return (
@@ -887,6 +901,8 @@ function RecentPayments({ payments, onViewAll }) {
     </DataCard>
   );
 }
+
+
 function ExportCenter({ report, downloadCSV }) {
   const exports = [
     ["Invoice CSV", "invoices.csv", report.recentInvoices || []],
@@ -929,6 +945,8 @@ function ExportCenter({ report, downloadCSV }) {
     </div>
   );
 }
+
+
 function CardDetailsModal({ type, summary, report, onClose }) {
   const topCustomer = report.topCustomers?.[0];
   const topProduct = report.topProducts?.[0];
@@ -1044,6 +1062,9 @@ function CardDetailsModal({ type, summary, report, onClose }) {
     </BaseModal>
   );
 }
+
+
+
 function AllInvoicesModal({ invoices, onClose, onView }) {
   const list = getList(invoices);
   const [page, setPage] = useState(1);
@@ -1119,6 +1140,8 @@ function AllInvoicesModal({ invoices, onClose, onView }) {
     </BaseModal>
   );
 }
+
+
 function AllPaymentsModal({ payments, onClose }) {
   const list = getList(payments);
   const [page, setPage] = useState(1);
@@ -1144,6 +1167,9 @@ function AllPaymentsModal({ payments, onClose }) {
     </BaseModal>
   );
 }
+
+
+
 function InvoiceModal({ invoice, onClose }) {
   return (
     <BaseModal
@@ -1324,6 +1350,8 @@ function PaymentTable({ payments }) {
     </div>
   );
 }
+
+
 function DataCard({ title, subtitle, icon, action, children }) {
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -1347,6 +1375,8 @@ function DataCard({ title, subtitle, icon, action, children }) {
     </div>
   );
 }
+
+
 function RankRow({ rank, title, subtitle, value }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-slate-950 p-3 dark:bg-slate-800">

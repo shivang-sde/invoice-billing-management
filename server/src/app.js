@@ -22,12 +22,16 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 import kycRoutes from "./routes/kycRoutes.js";
 import hsnSacRoutes from "./routes/hsnSacRoutes.js";
 import greetingRoutes from "./routes/greetingRoutes.js";
+import companyLoginIpRoutes from "./routes/companyLoginIpRoutes.js";
+
 
 import authMiddleware, {
   kycAccessMiddleware,
 } from "./middlewares/authMiddleware.js";
 
 const app = express();
+
+app.set("trust proxy", 1);
 
 const uploadPath = path.join(process.cwd(), "upload");
 
@@ -54,6 +58,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/kyc", kycRoutes);
 app.use("/api/superadmin", superAdminRoutes);
+app.use("/api/company-login-ips", companyLoginIpRoutes);
 
 /* ==========================================================
    GLOBAL AUTH + KYC CHECK
