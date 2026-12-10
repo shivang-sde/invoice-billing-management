@@ -156,7 +156,7 @@ const getCompanySubscriptionAccess = async (companyId, role) => {
 };
 
 export const login = async (req, res) => {
-
+  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
   try {
     const { email, password } = req.body;
     const userEmail = normalizeEmail(email);
@@ -166,7 +166,7 @@ export const login = async (req, res) => {
         action: "LOGIN_FAILED",
         module_name: "Auth",
         description: "Login failed because email or password was missing",
-        ip_address: req.ip,
+        ip_address: loginIp,
         user_agent: getUserAgent(req),
       });
 
@@ -220,7 +220,7 @@ export const login = async (req, res) => {
         action: "LOGIN_FAILED",
         module_name: "Auth",
         description: `Failed login attempt for ${userEmail}`,
-        ip_address: req.ip,
+        ip_address: loginIp,
         user_agent: getUserAgent(req),
       });
 
@@ -242,7 +242,7 @@ export const login = async (req, res) => {
         module_name: "Auth",
         record_id: user.id,
         description: `Invalid password attempt for ${user.email}`,
-        ip_address: req.ip,
+        ip_address: loginIp,
         user_agent: getUserAgent(req),
       });
 
@@ -309,9 +309,9 @@ export const login = async (req, res) => {
 
     // Company Admin, Accountant aur Sales User: KYC se pehle IP check
     if (COMPANY_SUBSCRIPTION_ROLES.includes(user.role) && user.company_id) {
-      const loginIp = normalizeLoginIp(req.headers["x-real-ip"]);
+    
 
-      console.log({ socket: req.socket.remoteAddress, ip: req.ip, real_ip: req.headers["x-real-ip"] })
+      console.log({ socket: req.socket.remoteAddress, ip: req.ip, real_ip: req.headers["x-forwarded-for"] })
       console.log("LOGIN IP:", {
         companyId: user.company_id,
         requestIp: req.ip,
@@ -339,7 +339,7 @@ export const login = async (req, res) => {
           module_name: "Auth",
           record_id: user.id,
           description: `Login blocked: unapproved IP ${loginIp || "unknown"}`,
-          ip_address: req.ip,
+          ip_address: loginIp,
           user_agent: getUserAgent(req),
         });
 
@@ -382,7 +382,7 @@ export const login = async (req, res) => {
           description: `Company Admin login blocked because KYC status is ${
             user.kyc_status || "unknown"
           }`,
-          ip_address: req.ip,
+          ip_address: loginIp,
           user_agent: getUserAgent(req),
         });
 
@@ -431,7 +431,7 @@ export const login = async (req, res) => {
         module_name: "Auth",
         record_id: user.id,
         description: `Inactive user login attempt: ${user.email}`,
-        ip_address: req.ip,
+        ip_address: loginIp,
         user_agent: getUserAgent(req),
       });
 
@@ -574,7 +574,7 @@ export const login = async (req, res) => {
       module_name: "Auth",
       record_id: user.id,
       description: `${user.name || user.email} logged in successfully`,
-      ip_address: req.ip,
+      ip_address: loginIp,
       user_agent: getUserAgent(req),
     });
 
@@ -613,6 +613,8 @@ export const login = async (req, res) => {
 };
 
 export const logout = async (req, res) => {
+
+  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
   try {
     await createAuditLog({
       company_id: req.user.company_id || null,
@@ -622,7 +624,7 @@ export const logout = async (req, res) => {
       module_name: "Auth",
       record_id: req.user.id,
       description: `${req.user.role} logged out`,
-      ip_address: req.ip,
+      ip_address: loginIp,
       user_agent: getUserAgent(req),
     });
 
@@ -736,6 +738,8 @@ export const getMe = async (req, res) => {
 };
 
 export const registerCompany = async (req, res) => {
+
+  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
   const connection = await db.getConnection();
 
   try {
@@ -1021,7 +1025,7 @@ export const registerCompany = async (req, res) => {
       module_name: "Auth",
       record_id: companyId,
       description: `Company ${normalizedCompanyName} registered via public signup and requires KYC verification`,
-      ip_address: req.ip,
+      ip_address: loginIp,
       user_agent: getUserAgent(req),
     });
 
@@ -1080,6 +1084,7 @@ export const registerCompany = async (req, res) => {
 };
 
 export const forgotPassword = async (req, res) => {
+  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
   try {
     const { email } = req.body;
     const userEmail = normalizeEmail(email);
@@ -1159,7 +1164,7 @@ export const forgotPassword = async (req, res) => {
       module_name: "Auth",
       record_id: user.id,
       description: `${user.role} requested password reset`,
-      ip_address: req.ip,
+      ip_address: loginIp,
       user_agent: getUserAgent(req),
     });
 
@@ -1175,6 +1180,7 @@ export const forgotPassword = async (req, res) => {
 };
 
 export const resetPassword = async (req, res) => {
+  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
   try {
     const token = cleanString(req.params.token);
     const { password, confirm_password } = req.body;
@@ -1239,7 +1245,7 @@ export const resetPassword = async (req, res) => {
       module_name: "Auth",
       record_id: user.id,
       description: `${user.role} reset password successfully`,
-      ip_address: req.ip,
+      ip_address: loginIp,
       user_agent: getUserAgent(req),
     });
 
@@ -1253,6 +1259,9 @@ export const resetPassword = async (req, res) => {
 };
 
 export const changePassword = async (req, res) => {
+
+  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
+
   try {
     const { currentPassword, newPassword, confirmPassword } = req.body;
 
@@ -1325,7 +1334,7 @@ export const changePassword = async (req, res) => {
       module_name: "Auth",
       record_id: user.id,
       description: `${user.email} changed password`,
-      ip_address: req.ip,
+      ip_address: loginIp,
       user_agent: getUserAgent(req),
     });
 
