@@ -156,7 +156,7 @@ const getCompanySubscriptionAccess = async (companyId, role) => {
 };
 
 export const login = async (req, res) => {
- const loginIp = normalizeLoginIp(req.ip);
+  const loginIp = normalizeLoginIp(req.ip);
   try {
     const { email, password } = req.body;
     const userEmail = normalizeEmail(email);
@@ -309,13 +309,18 @@ export const login = async (req, res) => {
 
     // Company Admin, Accountant aur Sales User: KYC se pehle IP check
     if (COMPANY_SUBSCRIPTION_ROLES.includes(user.role) && user.company_id) {
-    
-
-      console.log({ socket: req.socket.remoteAddress, ip: req.ip, real_ip: req.headers["x-forwarded-for"] })
-      console.log("LOGIN IP:", {
-        companyId: user.company_id,
-        requestIp: req.ip,
-        normalizedIp: loginIp,
+      console.log({
+        socket: req.socket.remoteAddress,
+        ip: req.ip,
+        real_ip: req.headers["x-forwarded-for"],
+      });
+      console.log("LOGIN IP DEBUG:", {
+        socket: req.socket.remoteAddress,
+        ip: req.ip,
+        ips: req.ips,
+        xForwardedFor: req.headers["x-forwarded-for"],
+        xRealIp: req.headers["x-real-ip"],
+        normalizedIp: normalizeLoginIp(req.ip),
       });
 
       const [allowedIps] = loginIp
@@ -613,7 +618,6 @@ export const login = async (req, res) => {
 };
 
 export const logout = async (req, res) => {
-
   const loginIp = normalizeLoginIp(req.ip);
   try {
     await createAuditLog({
@@ -738,7 +742,6 @@ export const getMe = async (req, res) => {
 };
 
 export const registerCompany = async (req, res) => {
-
   const loginIp = normalizeLoginIp(req.ip);
   const connection = await db.getConnection();
 
@@ -1259,7 +1262,6 @@ export const resetPassword = async (req, res) => {
 };
 
 export const changePassword = async (req, res) => {
-
   const loginIp = normalizeLoginIp(req.ip);
 
   try {
