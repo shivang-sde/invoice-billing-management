@@ -309,9 +309,9 @@ export const login = async (req, res) => {
 
     // Company Admin, Accountant aur Sales User: KYC se pehle IP check
     if (COMPANY_SUBSCRIPTION_ROLES.includes(user.role) && user.company_id) {
-      const loginIp = normalizeLoginIp(req.ip);
+      const loginIp = normalizeLoginIp(req.headers["x-real-ip"]);
 
-      console.log({ socket: req.socket.remoteAddress, ip: req.ip, forwarded: req.headers["x-forwarded-for"] })
+      console.log({ socket: req.socket.remoteAddress, ip: req.ip, real_ip: req.headers["x-real-ip"] })
       console.log("LOGIN IP:", {
         companyId: user.company_id,
         requestIp: req.ip,
