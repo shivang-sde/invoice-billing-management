@@ -156,7 +156,7 @@ const getCompanySubscriptionAccess = async (companyId, role) => {
 };
 
 export const login = async (req, res) => {
-  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
+ const loginIp = normalizeLoginIp(req.ip);
   try {
     const { email, password } = req.body;
     const userEmail = normalizeEmail(email);
@@ -614,7 +614,7 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
 
-  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
+  const loginIp = normalizeLoginIp(req.ip);
   try {
     await createAuditLog({
       company_id: req.user.company_id || null,
@@ -739,7 +739,7 @@ export const getMe = async (req, res) => {
 
 export const registerCompany = async (req, res) => {
 
-  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
+  const loginIp = normalizeLoginIp(req.ip);
   const connection = await db.getConnection();
 
   try {
@@ -1084,7 +1084,7 @@ export const registerCompany = async (req, res) => {
 };
 
 export const forgotPassword = async (req, res) => {
-  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
+  const loginIp = normalizeLoginIp(req.ip);
   try {
     const { email } = req.body;
     const userEmail = normalizeEmail(email);
@@ -1180,7 +1180,7 @@ export const forgotPassword = async (req, res) => {
 };
 
 export const resetPassword = async (req, res) => {
-  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
+  const loginIp = normalizeLoginIp(req.ip);
   try {
     const token = cleanString(req.params.token);
     const { password, confirm_password } = req.body;
@@ -1260,7 +1260,7 @@ export const resetPassword = async (req, res) => {
 
 export const changePassword = async (req, res) => {
 
-  const loginIp = normalizeLoginIp(req.headers["x-forwarded-for"]);
+  const loginIp = normalizeLoginIp(req.ip);
 
   try {
     const { currentPassword, newPassword, confirmPassword } = req.body;
